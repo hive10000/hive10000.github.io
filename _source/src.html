@@ -421,7 +421,6 @@ footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
       <a href="#templates">Templates</a>
       <a href="#prompts">Prompt book</a>
       <a href="#how">How it works</a>
-      <a href="#alerts">Surplus Alerts</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-amber" href="https://hive10000.gumroad.com/l/jegjor">Get the Office Pack, $59</a>
@@ -767,6 +766,7 @@ footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
 </section>
 
 <!-- NEWSLETTER -->
+<!-- ALERTS-HIDDEN 2026-11-29. Hidden at the owner's request until the signup works (backlog item 6). To restore: delete this comment line and the closing ALERTS-HIDDEN line, and put back the nav link and the footer link to #alerts (see commit 5fd7552).
 <section class="alerts" id="alerts" aria-labelledby="a-h">
   <svg class="honey" aria-hidden="true" style="color:rgba(14,29,51,.16)"><rect width="100%" height="100%" fill="url(#hex)"/></svg>
   <div class="wrap">
@@ -805,6 +805,7 @@ footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
     </div>
   </div>
 </section>
+ALERTS-HIDDEN -->
 
 <!-- FAQ -->
 <section class="section" id="faq" aria-labelledby="f-h">
@@ -864,8 +865,10 @@ footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
       <p>Hive10000 ("we") collects as little as possible. This page explains what we collect and why.</p>
       <h3>Purchases</h3>
       <p>Template purchases are processed by Gumroad. Gumroad collects your payment details and email address under its own privacy policy. We receive your email address and order details so we can deliver the file, answer support questions and process refunds. We do not see or store your card number.</p>
+      <!-- ALERTS-HIDDEN privacy paragraph, restore with the section
       <h3>Surplus Equipment Alerts</h3>
       <p>If you sign up for the alerts, we store your email address and ZIP code to send you a weekly email of surplus listings near you. We do not sell, rent or share this list with anyone. Every email includes a one-click unsubscribe link; unsubscribing removes you from the list.</p>
+      ALERTS-HIDDEN -->
       <h3>Website</h3>
       <p>This site does not use advertising trackers or third-party analytics cookies. Our hosting provider may keep standard server logs (IP address, browser type, pages requested) for security and uptime. Fonts are loaded from Google Fonts, which may record the request under Google's privacy policy.</p>
       <h3>Your choices</h3>
@@ -923,7 +926,6 @@ footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
         <ul>
           <li><a href="mailto:admin@hive10000.com">admin@hive10000.com</a></li>
           <li>Tampa Bay, Florida</li>
-          <li><a href="#alerts">Surplus Equipment Alerts</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#privacy">Privacy Policy</a></li>
           <li><a href="#terms">Terms of Use</a></li>
@@ -959,7 +961,7 @@ footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
 
   // Newsletter form
   var form=document.getElementById('subform'),msg=document.getElementById('submsg'),done=document.getElementById('subdone'),btn=document.getElementById('subbtn');
-  form.addEventListener('submit',function(ev){
+  if(form)form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var email=form.email.value.trim(),zip=form.zip.value.trim();
     msg.className='form-msg';msg.textContent='';
