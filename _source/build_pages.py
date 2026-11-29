@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Build the multi-page Hive10000 site into ./dist : index.html, one page per product, robots.txt, sitemap.xml, assets/."""
+import re, os, shutil, json, html, datetime, base64
+HERE=os.path.dirname(os.path.abspath(__file__)); DIST=os.path.join(HERE,'dist')
+src=open(os.path.join(HERE,'src.html'),encoding='utf-8').read()
+TODAY=datetime.date.today().isoformat()
+shutil.rmtree(DIST,ignore_errors=True); os.makedirs(os.path.join(DIST,'assets'))
+for f in os.listdir(os.path.join(HERE,'assets')): shutil.copy(os.path.join(HERE,'assets',f),os.path.join(DIST,'assets',f))
+shutil.copy(os.path.join(HERE,'prompts-sample.pdf'),os.path.join(DIST,'prompts-sample.pdf'))
+
+def inline(s): # home page keeps images inline so it stays one self-contained file
+    return re.sub(r"\{\{IMG:([\w-]+)\}\}",lambda m:"data:image/jpeg;base64,"+base64.b64encode(open(os.path.join(HERE,'assets',m.group(1)+'.jpg'),'rb').read()).decode(),s)
+
+style=re.search(r'<style>.*?</style>',src,re.S).group(0)
+sprite=re.search(r'<body>\s*(.*?)<header class="nav">',src,re.S).group(1)
+header=re.search(r'<header class="nav">.*?</header>',src,re.S).group(0)
+footer=re.search(r'<footer>.*?</footer>',src,re.S).group(0)
+fonts=''.join(re.findall(r'<link rel="preconnect"[^>]*>\n?|<link href="https://fonts[^>]*>\n?',src))
+icon=re.search(r'<link rel="icon"[^>]*>',src).group(0)
+# nav/footer anchors must point back to the home page from sub-pages
+def rehome(s): return re.sub(r'href="#(\w+)"',r'href="/#\1"',s)
+header_p=rehome(header); footer_p=rehome(footer)
+
+PRODUCTS=[
+ dict(slug='estimate-bid-sheet-template',gum='rlfmhv',img='p-estimate',price=19,kind='xlsx',
+      h1='Contractor Estimate and Bid Sheet Template for Excel',
+      title='Contractor Estimate & Bid Sheet Template (Excel) | Hive10000',
+      desc='Excel estimate and bid sheet for small trades contractors: materials, labor with burden, equipment and subs, markup, overhead and profit, plus a printable one-page client estimate. $19, no subscription.'),
+ dict(slug='job-costing-tracker-template',gum='hzhpaf',img='p-jobcost',price=19,kind='xlsx',
+      h1='Job Costing Tracker Template for Contractors (Excel)',
+      title='Job Costing Tracker Template for Contractors (Excel) | Hive10000',
+      desc='Excel job costing tracker: estimate vs actual by category, cost log, projected cost at completion and a jobs dashboard that flags over-budget work. $19, no subscription.'),
+ dict(slug='change-order-log-template',gum='oavzfx',img='p-changeorder',price=19,kind='xlsx',
+      h1='Change Order Log and Printable Change Order Form (Excel)',
+      title='Change Order Log Template + Printable CO Form (Excel) | Hive10000',
+      desc='Excel change order log for contractors: numbered COs, status, cost and schedule impact, running approved totals per job, and a signature-ready one-page change order form. $19.'),
+ dict(slug='invoice-payment-tracker-template',gum='fhhice',img='p-invoice',price=19,kind='xlsx',
+      h1='Invoice and Payment Tracker with AR Aging for Contractors (Excel)',
+      title='Contractor Invoice & Payment Tracker with AR Aging (Excel) | Hive10000',
+      desc='Excel invoice and payment tracker for contractors: aging buckets, days past due, retainage, an editable lien-notice reminder and an AR summary by client. $19, no subscription.'),
+ dict(slug='crew-schedule-template',gum='vzowr',img='p-crew',price=19,kind='xlsx',
+      h1='Weekly Crew Schedule Template with Job Codes and Overtime Flags (Excel)',
+      title='Weekly Crew Schedule Template with Overtime Flags (Excel) | Hive10000',
+      desc='Excel weekly crew schedule for contractors: job code dropdowns, hours per day, regular vs overtime split, overtime flags and hours rolled up by job. $19, no subscription.'),
+]
+cards=re.findall(r'<article class="card rv[^"]*">.*?</article>',src,re.S)
+assert len(cards)==5
+def card_parts(c):
+    name=re.search(r'<h3>(.*?)</h3>',c).group(1)
+    fname=re.search(r'<div class="file">(.*?)</div>',c).group(1)
+    alt=re.search(r'alt="(.*?)"',c).group(1); w,h=re.search(r'width="(\d+)" height="(\d+)"',c).groups()
+    inside=re.search(r'<div class="in">(.*?)</div>\s*</details>',c,re.S).group(1).strip()
+    return name,fname,alt,w,h,inside
+faq_edit=re.search(r'<summary>What can I edit in the workbooks\?</summary>\s*<div class="a">(.*?)</div>',src,re.S).group(1)
+faq_fmt=re.search(r'<summary>What file format do I get\?</summary>\s*<div class="a">(.*?)</div>',src,re.S).group(1)
+faq_gs=re.search(r'<summary>Does it work in Google Sheets\?</summary>\s*<div class="a">(.*?)</div>',src,re.S).group(1)
+faq_ref=re.search(r'<summary>What is your refund policy\?</summary>\s*<div class="a">(.*?)</div>',src,re.S).group(1)
+EXTRA_CSS='''<style>
+.pp{padding:clamp(28px,5vw,64px) 0}
+.pp .crumb{font-size:14px;color:var(--ink-3);margin-bottom:18px}.pp .crumb a{color:var(--navy-700);font-weight:600;text-decoration:none}
+.pp-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.pp-grid{grid-template-columns:1fr}}
+.pp h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;line-height:1.08}
+.pp .file{margin-top:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--ink-3)}
+.pp .shotbig{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#E9ECF1;box-shadow:var(--shadow-md)}
+.pp .shotbig img{display:block;width:100%;height:auto}
+.pp .copy{margin-top:22px;color:var(--ink-2);font-size:16.5px}.pp .copy p+ul,.pp .copy p+p{margin-top:14px}
+.pp .copy ul{display:grid;gap:9px;padding-left:22px;list-style:disc}.pp .copy li::marker{color:var(--amber-600)}
+.pp .buybox{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+.pp .buybox .price b{font-size:34px}
+.pp .fine{margin-top:16px}
+.pp h2{font-size:22px;margin:38px 0 6px}
+.pp .others{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.pp .others a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--white);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.pp .others a span{display:block;font-weight:500;color:var(--ink-3);font-size:13px;margin-top:3px}
+.rv{opacity:1!important;transform:none!important}
+</style>'''
+def page(p,c):
+    name,fname,alt,w,h,inside=card_parts(c); url=f"https://hive10000.com/{p['slug']}.html"; buy=f"https://hive10000.gumroad.com/l/{p['gum']}"
+    ld={"@context":"https://schema.org","@type":"Product","name":p['h1'],"description":p['desc'],"image":f"https://hive10000.com/assets/{p['img']}.jpg","brand":{"@type":"Brand","name":"Hive10000"},
+        "offers":{"@type":"Offer","price":f"{p['price']}.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":buy}}
+    others=''.join(f'<a href="/{o["slug"]}.html">{card_parts(cards[i])[0]}<span>${o["price"]}, Excel</span></a>' for i,o in enumerate(PRODUCTS) if o is not p)
+    others+='<a href="/contractor-book-of-prompts.html">The Contractor\'s Book of Prompts<span>$29, PDF</span></a><a href="/#templates">Contractor Office Pack<span>$59, all five workbooks</span></a>'
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(p['title'])}</title>
+<meta name="description" content="{html.escape(p['desc'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="product"><meta property="og:site_name" content="Hive10000"><meta property="og:title" content="{html.escape(p['h1'])}"><meta property="og:description" content="{html.escape(p['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://hive10000.com/assets/{p['img']}.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12263F">
+{icon}
+{fonts}<script type="application/ld+json">{json.dumps(ld)}</script>
+{style}
+{EXTRA_CSS}
+</head><body>
+{sprite}{header_p}
+<main><section class="pp"><div class="wrap">
+<div class="crumb"><a href="/">Hive10000</a> / <a href="/#templates">Templates</a> / {name}</div>
+<div class="pp-grid">
+<div><div class="shotbig"><img src="/assets/{p['img']}.jpg" width="{w}" height="{h}" alt="{alt}"></div></div>
+<div>
+<h1>{html.escape(p['h1'])}</h1>
+<div class="file">{fname}</div>
+<div class="buybox"><div class="price"><b>${p['price']}</b><span>one-time</span></div><a class="btn btn-navy" href="{buy}">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+<ul class="fine"><li><svg aria-hidden="true"><use href="#chk"/></svg>Instant download from Gumroad</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Excel, LibreOffice, Google Sheets</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Refund within 7 days</li></ul>
+<div class="copy">{inside}</div>
+</div></div>
+<h2>Questions</h2>
+<div class="faq-list">
+<details><summary>What can I edit?</summary><div class="a">{faq_edit}</div></details>
+<details><summary>What file format do I get?</summary><div class="a">{faq_fmt}</div></details>
+<details><summary>Does it work in Google Sheets?</summary><div class="a">{faq_gs}</div></details>
+<details><summary>What is the refund policy?</summary><div class="a">{faq_ref}</div></details>
+</div>
+<p style="margin-top:18px;color:var(--ink-3);font-size:14px">Built with the assistance of AI tools and reviewed for formula accuracy. Sample data is fictional. Licensed to the purchaser's business; no resale. Not accounting, legal or tax advice.</p>
+<h2>More from Hive10000</h2><div class="others">{others}</div>
+</div></section></main>
+{footer_p}
+</body></html>'''
+urls=['https://hive10000.com/']
+for p,c in zip(PRODUCTS,cards):
+    open(os.path.join(DIST,p['slug']+'.html'),'w',encoding='utf-8').write(page(p,c)); urls.append(f"https://hive10000.com/{p['slug']}.html")
+# prompt book page
+pb=re.search(r'<article class="pb rv".*?</article>',src,re.S).group(0)
+pb_p=re.search(r'<h3 id="pb-h">.*?</h3>\s*<p>(.*?)</p>',pb,re.S).group(1)
+faq_pb=re.search(r"<summary>What is The Contractor's Book of Prompts\?</summary>\s*<div class=\"a\">(.*?)</div>",src,re.S).group(1)
+P=dict(title="The Contractor's Book of Prompts: 100 AI Prompts for Trades Businesses (PDF) | Hive10000",h1="The Contractor's Book of Prompts: 100 Copy-and-Paste AI Prompts for Trades Businesses",
+  desc="100 copy-and-paste AI prompts for contractors: scopes, exclusions, change orders, payment reminders, job ads, toolbox talks and marketing copy. 201-page PDF, works in ChatGPT, Claude, Gemini or Copilot. $29.")
+url="https://hive10000.com/contractor-book-of-prompts.html"; buy="https://hive10000.gumroad.com/l/zjwjvk"
+ld={"@context":"https://schema.org","@type":"Product","name":P['h1'],"description":P['desc'],"image":"https://hive10000.com/assets/p-prompts.jpg","brand":{"@type":"Brand","name":"Hive10000"},"offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":buy}}
+chapters=["Estimates and bids","Winning the job","Change orders","Getting paid","Customers","Crew and hiring","Safety","Money and the office","Marketing","Working with AI well"]
+others=''.join(f'<a href="/{o["slug"]}.html">{card_parts(cards[i])[0]}<span>${o["price"]}, Excel</span></a>' for i,o in enumerate(PRODUCTS))
+open(os.path.join(DIST,'contractor-book-of-prompts.html'),'w',encoding='utf-8').write(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(P['title'])}</title><meta name="description" content="{html.escape(P['desc'])}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="product"><meta property="og:site_name" content="Hive10000"><meta property="og:title" content="{html.escape(P['h1'])}"><meta property="og:description" content="{html.escape(P['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://hive10000.com/assets/p-prompts.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12263F">
+{icon}
+{fonts}<script type="application/ld+json">{json.dumps(ld)}</script>
+{style}
+{EXTRA_CSS}
+</head><body>
+{sprite}{header_p}
+<main><section class="pp"><div class="wrap">
+<div class="crumb"><a href="/">Hive10000</a> / The Contractor's Book of Prompts</div>
+<div class="pp-grid">
+<div><div class="shotbig"><img src="/assets/p-prompts.jpg" width="1280" height="720" alt="Cover of The Contractor's Book of Prompts, a 201-page PDF of 100 copy-and-paste AI prompts for trades businesses"></div></div>
+<div>
+<h1>{html.escape(P['h1'])}</h1>
+<div class="file">PDF, 201 pages, US Letter</div>
+<div class="buybox"><div class="price"><b>$29</b><span>one-time, PDF</span></div><a class="btn btn-navy" href="{buy}">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a><a href="/prompts-sample.pdf" style="color:var(--navy-700);font-weight:700;font-size:14.5px">Read a free sample (PDF)</a></div>
+<ul class="fine"><li><svg aria-hidden="true"><use href="#chk"/></svg>Instant download from Gumroad</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Works in ChatGPT, Claude, Gemini or Copilot</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Refund within 7 days</li></ul>
+<div class="copy"><p>{pb_p}</p><p>Every prompt sets the AI's role, format and limits, with bracket fields for your details, a worked example from a fictional job and a "Watch for" note on what to verify before it goes out. The lien, employment, safety and money prompts produce drafts for your review and tell you to check your own state's rule.</p>
+<p><strong>Ten chapters, ten prompts each:</strong></p><ul>{''.join('<li>'+c+'</li>' for c in chapters)}</ul></div>
+</div></div>
+<h2>Questions</h2><div class="faq-list">
+<details><summary>What is it, exactly?</summary><div class="a">{faq_pb}</div></details>
+<details><summary>What is the refund policy?</summary><div class="a">{faq_ref}</div></details></div>
+<p style="margin-top:18px;color:var(--ink-3);font-size:14px">These prompts and examples were created with the assistance of AI tools and reviewed by a human. Licensed to one business. Nothing in the book is legal, tax or accounting advice.</p>
+<h2>Excel templates from Hive10000</h2><div class="others">{others}<a href="/#templates">Contractor Office Pack<span>$59, all five workbooks</span></a></div>
+</div></section></main>
+{footer_p}
+</body></html>''')
+urls.append(url)
+# home page: add "Full details" links on each card and the prompt block, then inline images
+home=src
+for p in PRODUCTS:
+    a=f'<a class="btn btn-navy" href="https://hive10000.gumroad.com/l/{p["gum"]}">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a>\n          </div>'
+    assert home.count(a)==1,p['slug']
+    home=home.replace(a,a+f'\n          <a href="/{p["slug"]}.html" style="font-size:14px;font-weight:700;color:var(--navy-700)">Full details</a>')
+a='<a class="sample" href="prompts-sample.pdf">Read a free sample (PDF)</a>'
+assert home.count(a)==1; home=home.replace(a,a+'\n          <a class="sample" href="/contractor-book-of-prompts.html">Full details</a>')
+open(os.path.join(DIST,'index.html'),'w',encoding='utf-8').write(inline(home))
+open(os.path.join(DIST,'robots.txt'),'w').write("User-agent: *\nAllow: /\n\nSitemap: https://hive10000.com/sitemap.xml\n")
+open(os.path.join(DIST,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+open(os.path.join(DIST,'CNAME'),'w').write('hive10000.com\n')
+print('\n'.join(sorted(os.listdir(DIST)))); print(len(urls),'urls')

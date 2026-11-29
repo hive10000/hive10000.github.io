@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive10000 | Excel Tools for the Trades: Estimate, Job Cost, Change Orders, Invoicing, Crew Schedule</title>
+<meta name="description" content="No-subscription Excel templates built for small trades contractors and subcontractors: Estimate &amp; Bid Sheet, Job Costing Tracker, Change Order Log, Invoice &amp; Payment Tracker with AR aging, and Weekly Crew Schedule. $19 each or $59 for all five. One-time purchase, no macros.">
+<link rel="canonical" href="https://hive10000.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hive10000">
+<meta property="og:title" content="Hive10000 | Tools for the Trades">
+<meta property="og:description" content="Bid it. Track it. Get paid. Five Excel templates built for people who run crews. $19 each, $59 for the Contractor Office Pack. No subscription, no macros.">
+<meta property="og:url" content="https://hive10000.com/">
+<meta property="og:image" content="https://hive10000.com/assets/hero-estimate.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hive10000 | Tools for the Trades">
+<meta name="twitter:description" content="Five Excel templates built for trades contractors. $19 each, $59 for all five. No subscription, no macros.">
+<meta name="theme-color" content="#12263F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpolygon points='120,0 224,60 224,180 120,240 16,180 16,60' fill='%231E3A5F'/%3E%3Cpolygon points='86,70 110,84 110,112 86,126 62,112 62,84' fill='%23F6B21B'/%3E%3Cpolygon points='154,70 178,84 178,112 154,126 130,112 130,84' fill='%23F6B21B'/%3E%3Cpolygon points='86,114 110,128 110,156 86,170 62,156 62,128' fill='%23F6B21B'/%3E%3Cpolygon points='154,114 178,128 178,156 154,170 130,156 130,128' fill='%23F6B21B'/%3E%3Crect x='100' y='110' width='40' height='20' fill='%23F6B21B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hive10000.com/#org",
+      "name": "Hive10000",
+      "url": "https://hive10000.com/",
+      "slogan": "Tools for the Trades",
+      "email": "admin@hive10000.com",
+      "address": {"@type": "PostalAddress", "addressRegion": "FL", "addressLocality": "Tampa Bay", "addressCountry": "US"},
+      "description": "Practical, no-subscription Excel tools built for small trades contractors, subcontractors and the people who run crews."
+    },
+    {
+      "@type": "Product",
+      "name": "Hive10000 Contractor Office Pack (5 Excel Templates)",
+      "description": "Five Excel workbooks for small trades contractors: Estimate & Bid Sheet, Job Costing Tracker, Change Order Log with printable CO form, Invoice & Payment Tracker with AR aging, and Weekly Crew Schedule with overtime flags. No macros. Works in Excel 2010+, LibreOffice Calc and Google Sheets (import). One-time purchase.",
+      "brand": {"@type": "Brand", "name": "Hive10000"},
+      "image": "https://hive10000.com/assets/hero-estimate.jpg",
+      "category": "Business & Finance > Spreadsheets / Templates",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://hive10000.gumroad.com/l/jegjor",
+        "price": "59.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "seller": {"@id": "https://hive10000.com/#org"}
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --navy-950:#0A1628;
+  --navy-900:#0E1D33;
+  --navy-800:#12263F;
+  --navy-700:#1E3A5F;
+  --navy-600:#2C4C78;
+  --amber:#F6B21B;
+  --amber-600:#E09B10;
+  --amber-700:#D98E00;
+  --paper:#F7F5EF;
+  --paper-2:#EFEBE1;
+  --white:#FFFFFF;
+  --ink:#14213D;
+  --ink-2:#3C4A5E;
+  --ink-3:#5A6B80;
+  --line:#DCD8CE;
+  --cell-yellow:#FFF7CC;
+  --cell-blue:#1F45D1;
+  --green:#157A3A;
+  --red:#C0392B;
+  --radius:14px;
+  --shadow-lg:0 30px 60px -20px rgba(10,22,40,.45), 0 12px 24px -12px rgba(10,22,40,.25);
+  --shadow-md:0 14px 30px -14px rgba(10,22,40,.28);
+  --max:1180px;
+  --gutter:clamp(16px, 4vw, 40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:800}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-700)}
+.kicker::before{content:"";width:14px;height:16px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.dark .kicker{color:var(--amber)}
+.h2{font-size:clamp(30px,4.2vw,46px);margin-top:12px;max-width:22ch}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:60ch;margin-top:16px}
+.dark .lede{color:#B9C4D4}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn-amber{background:var(--amber);color:var(--navy-900);box-shadow:0 10px 24px -10px rgba(246,178,27,.7)}
+.btn-amber:hover{background:#FFC43A;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(246,178,27,.8)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--white);transform:translateY(-2px)}
+.btn-navy{background:var(--navy-800);color:var(--white)}
+.btn-navy:hover{background:var(--navy-700);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--navy-800);border-color:var(--navy-800)}
+.btn-outline:hover{background:var(--navy-800);color:var(--white);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,29,51,.92);backdrop-filter:saturate(160%) blur(10px);-webkit-backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--white)}
+.logo svg{height:36px;width:auto}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#D6DEEA;text-decoration:none;font-weight:600;font-size:15px;transition:color .15s}
+.nav-links a:hover{color:var(--amber)}
+.nav .btn{padding:10px 16px;font-size:14px}
+@media (max-width:860px){.nav-links{display:none}}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(160deg,var(--navy-700) 0%,var(--navy-800) 38%,var(--navy-950) 100%);color:var(--white);overflow:hidden;isolation:isolate}
+.hero .honey{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:1;pointer-events:none}
+.hero .glow{position:absolute;z-index:-1;width:70vw;height:70vw;max-width:900px;max-height:900px;right:-20vw;top:-25vw;border-radius:50%;background:radial-gradient(closest-side,rgba(246,178,27,.22),rgba(246,178,27,0));pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(64px,9vw,120px)}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px 7px 9px;border-radius:999px;font-size:13px;font-weight:600;color:#E6ECF5}
+.hero-pill b{display:inline-grid;place-items:center;background:var(--amber);color:var(--navy-900);font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:900;letter-spacing:-.035em;line-height:.98;margin-top:22px}
+.hero h1 .amber{color:var(--amber)}
+.hero h1 .dim{color:#8FA3BF}
+.hero .sub{font-size:clamp(17px,1.5vw,21px);color:#C5D0DF;max-width:52ch;margin-top:22px;line-height:1.55}
+.hero .sub strong{color:var(--white);font-weight:700}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:#AFBDD0;font-weight:500}
+.hero .proof li{display:flex;align-items:center;gap:8px}
+.hero .proof svg{width:16px;height:16px;color:var(--amber)}
+
+/* Sheet mock */
+.mock{position:relative;perspective:1600px}
+.mock .tags{display:contents}
+.mock-win{position:relative;background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;transform:rotateY(-7deg) rotateX(3deg);transform-origin:center;border:1px solid rgba(255,255,255,.2);transition:transform .5s ease}
+.mock:hover .mock-win{transform:rotateY(-3deg) rotateX(1deg)}
+.mock-bar{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:#E9ECF1;border-bottom:1px solid #D5DAE2}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#C9CFD8}
+.mock-bar i:nth-child(1){background:#F26B5B}.mock-bar i:nth-child(2){background:#F6B21B}.mock-bar i:nth-child(3){background:#45C26C}
+.mock-bar span{margin-left:auto;font-size:11px;font-weight:600;color:#5A6B80;letter-spacing:.02em;background:#fff;padding:3px 10px;border-radius:6px;border:1px solid #D5DAE2}
+.mock-fx{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;background:#F8F9FB;border-bottom:1px solid #E1E5EB;font-size:11px;color:#3C4A5E;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mock-fx b{background:#fff;border:1px solid #D5DAE2;padding:2px 8px;border-radius:4px;color:var(--navy-800);font-weight:700}
+.mock-fx em{font-style:normal;color:var(--ink-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock-win img{width:100%}
+.tag{position:absolute;background:var(--navy-900);color:var(--white);font-size:13px;font-weight:600;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12)}
+.tag .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
+.tag-1{left:-28px;top:34%}
+.tag-2{right:-22px;bottom:22%}
+.tag-1 .sw{background:var(--cell-yellow)}
+.tag-2 .sw{background:#fff}
+.tag-2 code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--amber);font-size:12px}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+  .mock-win{transform:none}
+  .mock:hover .mock-win{transform:none}
+  .mock{display:flex;flex-direction:column;gap:12px;max-width:640px}
+  .tag{position:static}
+  .mock .tags{display:flex;flex-wrap:wrap;gap:10px}
+}
+@media (max-width:520px){.tag{font-size:12px;padding:8px 11px}.tag-2 code{font-size:11px}}
+
+/* Trades strip */
+.trades{background:var(--navy-950);color:var(--white);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.trades .wrap{display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.trades .lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.trades ul{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:700;font-size:15px;letter-spacing:.01em;color:#DCE4EF}
+.trades li{display:flex;align-items:center;gap:9px}
+.trades li::before{content:"";width:9px;height:10px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.9}
+.trades .tail{margin-left:auto;font-size:14px;color:#8FA3BF}
+@media (max-width:760px){.trades .tail{margin-left:0}}
+
+/* Sections */
+.section{padding:clamp(64px,8vw,112px) 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#C9C3B5}
+.card .shot{position:relative;aspect-ratio:16/10;background:#E9ECF1;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transform:scale(1.001);transition:transform .5s ease}
+.card:hover .shot img{transform:scale(1.03)}
+.card .shot .num{position:absolute;left:12px;top:12px;width:34px;height:38px;display:grid;place-items:center;background:var(--navy-800);color:var(--amber);font-weight:800;font-size:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1;gap:14px}
+.card h3{font-size:21px;letter-spacing:-.015em}
+.card .file{font-size:12.5px;color:var(--ink-3);font-weight:600;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:4px}
+.bul{display:grid;gap:8px;color:var(--ink-2);font-size:15px}
+.bul li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.bul li::before{content:"";flex:none;margin-top:7px;width:8px;height:9px;background:var(--amber-600);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.price{display:flex;flex-direction:column;line-height:1}
+.price b{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.price span{font-size:12px;color:var(--ink-3);font-weight:600;margin-top:4px}
+.card .btn{padding:12px 18px;font-size:15px}
+details.inside{border-top:1px solid var(--line);margin:0 -22px -20px;padding:0 22px}
+details.inside summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-weight:700;font-size:14px;color:var(--navy-700);user-select:none}
+details.inside summary::-webkit-details-marker{display:none}
+details.inside summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--navy-700);border-bottom:2px solid var(--navy-700);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.inside[open] summary::after{transform:rotate(-135deg)}
+details.inside .in{padding:0 0 20px;font-size:14.5px;color:var(--ink-2)}
+details.inside .in p{margin-bottom:12px}
+details.inside .in ul{display:grid;gap:6px}
+details.inside .in li{padding-left:16px;position:relative}
+details.inside .in li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--navy-700);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card.bundle{background:linear-gradient(160deg,var(--navy-700),var(--navy-900));color:var(--white);border-color:var(--navy-700);grid-column:span 1}
+.card.bundle .honeycell{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.card.bundle .body{position:relative;padding:26px 24px 24px}
+.card.bundle .bul{color:#C9D3E1}
+.card.bundle .bul li::before{background:var(--amber)}
+.card.bundle .price span{color:#AFBDD0}
+.card.bundle .buy{border-top-color:rgba(255,255,255,.18)}
+.card.bundle .save{display:inline-flex;align-self:flex-start;background:var(--amber);color:var(--navy-900);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.card.bundle h3{font-size:26px}
+.card.bundle .stack{display:grid;gap:6px;margin-top:4px}
+.card.bundle .stack span{display:flex;align-items:center;gap:10px;font-size:14px;color:#E1E8F2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:8px 12px;border-radius:8px}
+.card.bundle .stack span::before{content:"";width:10px;height:11px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card.bundle details.inside{border-top-color:rgba(255,255,255,.18)}
+.card.bundle details.inside summary{color:var(--amber)}
+.card.bundle details.inside summary::after{border-color:var(--amber)}
+.card.bundle details.inside .in{color:#C9D3E1}
+.card.bundle details.inside .in li::before{background:var(--amber)}
+.fine{margin-top:28px;font-size:14px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 28px}
+.fine li{display:flex;gap:8px;align-items:center}
+.fine svg{width:16px;height:16px;color:var(--green)}
+
+/* Prompt book feature */
+.pb{margin-top:26px;display:grid;grid-template-columns:1.25fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm,0 1px 2px rgba(16,32,56,.06))}
+.pb .pb-img{background:linear-gradient(135deg,#0B1A2F,#1E3A5F);display:flex;align-items:center}
+.pb .pb-img img{width:100%;height:auto;display:block}
+.pb .pb-body{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.pb .pb-tag{align-self:flex-start;background:var(--amber);color:var(--navy-900);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.pb h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.015em}
+.pb p{color:var(--ink-2);font-size:15.5px}
+.pb .pb-buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.pb .sample{color:var(--navy-700);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.pb{grid-template-columns:1fr}}
+
+/* How it works */
+.how{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;position:relative}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:28px 26px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);transition:transform .22s ease,box-shadow .22s ease}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.step .n{width:54px;height:60px;display:grid;place-items:center;background:var(--navy-800);color:var(--amber);font-weight:900;font-size:22px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:18px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--ink-2);font-size:15.5px}
+.step .meta{margin-top:16px;font-size:13px;font-weight:600;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.step .meta svg{width:15px;height:15px;color:var(--amber-700)}
+
+/* Color system */
+.colors{background:var(--navy-900);color:var(--white)}
+.colors .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:900px){.colors .wrap{grid-template-columns:1fr}}
+.legend{display:grid;gap:14px;margin-top:28px}
+.legend li{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:16px 18px;border-radius:12px}
+.legend .sw{flex:none;width:46px;height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.25);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace}
+.legend .sw.y{background:var(--cell-yellow);color:var(--cell-blue)}
+.legend .sw.w{background:#fff;color:#111}
+.legend .sw.g{background:#fff;color:var(--green)}
+.legend b{display:block;font-size:16px;margin-bottom:2px}
+.legend p{font-size:14.5px;color:#B9C4D4}
+.sheet{background:#fff;color:#111;border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;font-size:13.5px;border:1px solid rgba(255,255,255,.2)}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sheet th,.sheet td{border:1px solid #D5D9E0;padding:8px 10px;text-align:left;height:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet thead th{background:#EEF1F5;color:#5A6B80;font-weight:600;font-size:11px;text-align:center;height:26px;padding:3px}
+.sheet td.rh{background:#EEF1F5;color:#5A6B80;font-size:11px;text-align:center;width:34px;padding:3px;font-weight:600}
+.sheet th.col-a{width:34px}
+.sheet .hdr td{background:var(--navy-700);color:#fff;font-weight:700}
+.sheet td.y{background:var(--cell-yellow);color:var(--cell-blue);text-align:right;font-weight:500}
+.sheet td.y.l{text-align:left}
+.sheet td.f{text-align:right;color:#111;position:relative;cursor:help}
+.sheet td.f.b{font-weight:800}
+.sheet td.g{color:var(--green);text-align:left}
+.sheet td.f[data-fx]:hover::after{content:attr(data-fx);position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;background:var(--navy-900);color:var(--amber);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600}
+.sheet .fxbar{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;background:#F8F9FB;border-bottom:1px solid #E1E5EB;font-size:12px;color:#3C4A5E;font-family:ui-monospace,Menlo,Consolas,monospace}
+.sheet .fxbar b{background:#fff;border:1px solid #D5DAE2;padding:2px 8px;border-radius:4px;color:var(--navy-800)}
+.sheet .fxbar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hint{margin-top:12px;font-size:13px;color:#8FA3BF;display:flex;align-items:center;gap:8px}
+.hint svg{width:14px;height:14px;color:var(--amber)}
+@media (max-width:560px){.sheet{font-size:12px}.sheet th,.sheet td{padding:6px 7px;height:34px}.sheet .cc{display:none}.sheet col:nth-child(4){width:16%!important}.sheet col:nth-child(2){width:30%!important}}
+
+/* Newsletter */
+.alerts{position:relative;background:linear-gradient(135deg,var(--amber) 0%,#F5A500 60%,var(--amber-700) 100%);color:var(--navy-900);overflow:hidden}
+.alerts .honey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.alerts .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+@media (max-width:900px){.alerts .wrap{grid-template-columns:1fr}}
+.alerts .kicker{color:var(--navy-800)}
+.alerts .kicker::before{background:var(--navy-800)}
+.alerts h2{font-size:clamp(32px,4.6vw,54px);max-width:14ch}
+.alerts .lede{color:#3A2E05;max-width:48ch}
+.alerts .free{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--navy-900);color:var(--amber);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:7px}
+.alerts .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.alerts .chips span{background:rgba(14,29,51,.1);border:1px solid rgba(14,29,51,.22);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.form-card{background:var(--white);color:var(--ink);border-radius:16px;padding:28px;box-shadow:var(--shadow-lg)}
+.form-card h3{font-size:22px;margin-bottom:6px}
+.form-card .sub{font-size:14.5px;color:var(--ink-2);margin-bottom:20px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+.field input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);border-radius:10px;background:#FBFAF7;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field input:focus{outline:none;border-color:var(--navy-700);box-shadow:0 0 0 4px rgba(30,58,95,.15);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 130px;gap:12px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.form-card .btn{width:100%;margin-top:4px}
+.form-card .note{margin-top:14px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.form-msg{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;font-size:15px;font-weight:600}
+.form-msg.ok{display:block;background:#E8F6EC;color:#13582B;border:1px solid #BFE3CA}
+.form-msg.err{display:block;background:#FDECEA;color:#8B2A20;border:1px solid #F5C6C0}
+.form-done{display:none;text-align:center;padding:24px 8px}
+.form-done svg{width:56px;height:56px;color:var(--green);margin:0 auto 12px}
+.form-done h3{font-size:24px}
+.form-done p{color:var(--ink-2);margin-top:8px;font-size:15px}
+
+/* FAQ */
+.faq-list{margin-top:36px;border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.01em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy-800);background-image:linear-gradient(var(--amber),var(--amber)),linear-gradient(var(--amber),var(--amber));background-size:12px 2px,2px 12px;background-position:center;background-repeat:no-repeat;transition:transform .2s}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list .a{padding:0 0 24px;color:var(--ink-2);max-width:72ch;font-size:16px}
+.faq-list .a p+p{margin-top:10px}
+.faq-list a{color:var(--navy-700);font-weight:600}
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr}}
+.faq-side{position:sticky;top:92px}
+.faq-side .contact{margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:15px;color:var(--ink-2)}
+.faq-side .contact b{display:block;color:var(--ink);margin-bottom:6px}
+.faq-side .contact a{color:var(--navy-700);font-weight:700;text-decoration:none;word-break:break-all}
+@media (max-width:900px){.faq-side{position:static}}
+
+/* Legal */
+.legal{background:var(--white);border-top:1px solid var(--line)}
+.legal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+@media (max-width:860px){.legal .wrap{grid-template-columns:1fr}}
+.legal h2{font-size:24px;margin-bottom:14px}
+.legal h3{font-size:15px;margin:18px 0 6px;letter-spacing:0}
+.legal p{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.legal p+p{margin-top:8px}
+.legal .upd{font-size:12.5px;color:var(--ink-3);margin-top:16px}
+
+/* Footer */
+footer{background:var(--navy-950);color:#AFBDD0;padding:52px 0 32px}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+@media (max-width:760px){footer .top{grid-template-columns:1fr}}
+footer .logo svg{height:40px}
+footer p{font-size:14.5px;margin-top:14px;max-width:46ch}
+footer h4{color:var(--white);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+footer ul{display:grid;gap:9px;font-size:15px}
+footer a{color:#D6DEEA;text-decoration:none}
+footer a:hover{color:var(--amber)}
+footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:24px;font-size:13.5px}
+footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .btn,.card,.step,.mock-win,.card .shot img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6B21B"/><stop offset="1" stop-color="#D98E00"/></linearGradient>
+    <linearGradient id="g-navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A5F"/><stop offset="1" stop-color="#12263F"/></linearGradient>
+    <linearGradient id="g-navy-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4C78"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 240 240">
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="url(#g-navy)"/>
+      <polygon points="86,70 110,84 110,112 86,126 62,112 62,84" fill="url(#g-amber)"/>
+      <polygon points="154,70 178,84 178,112 154,126 130,112 130,84" fill="url(#g-amber)"/>
+      <polygon points="86,114 110,128 110,156 86,170 62,156 62,128" fill="url(#g-amber)"/>
+      <polygon points="154,114 178,128 178,156 154,170 130,156 130,128" fill="url(#g-amber)"/>
+      <rect x="100" y="110" width="40" height="20" fill="url(#g-amber)"/>
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#2C4C78" stroke-width="3"/>
+    </symbol>
+    <symbol id="mark-dark" viewBox="0 0 240 240">
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="url(#g-navy-light)"/>
+      <polygon points="86,70 110,84 110,112 86,126 62,112 62,84" fill="url(#g-amber)"/>
+      <polygon points="154,70 178,84 178,112 154,126 130,112 130,84" fill="url(#g-amber)"/>
+      <polygon points="86,114 110,128 110,156 86,170 62,156 62,128" fill="url(#g-amber)"/>
+      <polygon points="154,114 178,128 178,156 154,170 130,156 130,128" fill="url(#g-amber)"/>
+      <rect x="100" y="110" width="40" height="20" fill="url(#g-amber)"/>
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#5C7CA8" stroke-width="3"/>
+    </symbol>
+    <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(1.6)">
+      <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L56 80 L56 112 M28 64 L0 80 L0 112" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </pattern>
+    <symbol id="chk" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Hive10000 home">
+      <svg viewBox="0 0 1200 320" role="img" aria-label="Hive10000, Tools for the Trades">
+        <use href="#mark-dark" x="60" y="40" width="240" height="240"/>
+        <text x="330" y="178" font-family="Inter Display, Inter, Arial, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#FFFFFF">HIVE<tspan fill="#F6B21B">10000</tspan></text>
+        <text x="336" y="238" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="9" fill="#8FA3BF">TOOLS FOR THE TRADES</text>
+      </svg>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#templates">Templates</a>
+      <a href="#prompts">Prompt book</a>
+      <a href="#how">How it works</a>
+      <a href="#alerts">Surplus Alerts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-amber" href="https://hive10000.gumroad.com/l/jegjor">Get the Office Pack, $59</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero dark" aria-labelledby="hero-h">
+  <svg class="honey" aria-hidden="true" style="color:rgba(246,178,27,.13)"><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="hero-pill rv"><b>$19</b> each, or all five for $59. One-time. No subscription.</span>
+      <h1 id="hero-h" class="rv d1">Bid it.<br>Track it.<br><span class="amber">Get paid.</span></h1>
+      <p class="sub rv d2">Five Excel templates that run the office side of a small trades business. <strong>Built for people who run crews.</strong></p>
+      <div class="cta rv d3">
+        <a class="btn btn-amber" href="https://hive10000.gumroad.com/l/jegjor">Get the Office Pack, $59 <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn btn-ghost" href="#templates">See the templates</a>
+      </div>
+      <ul class="proof rv d4" aria-label="Product facts">
+        <li><svg aria-hidden="true"><use href="#chk"/></svg>No macros</li>
+        <li><svg aria-hidden="true"><use href="#chk"/></svg>Excel 2010 and later</li>
+        <li><svg aria-hidden="true"><use href="#chk"/></svg>LibreOffice and Google Sheets</li>
+        <li><svg aria-hidden="true"><use href="#chk"/></svg>Yours to keep</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-win">
+        <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>Estimate_and_Bid_Sheet.xlsx</span></div>
+        <div class="mock-fx" aria-hidden="true"><b>F22</b><em>=SUM(F18:F21)</em></div>
+        <img src="{{IMG:hero-estimate}}" width="760" height="720" alt="The printable Client Estimate page from the Estimate and Bid Sheet, showing a sample electrical bid with scope, line totals and a $17,805.73 total estimate" fetchpriority="high">
+      </div>
+      <div class="tags">
+        <div class="tag tag-1" aria-hidden="true"><span class="sw"></span>Yellow cells: you type here</div>
+        <div class="tag tag-2" aria-hidden="true"><span class="sw"></span>Black cells: <code>=formula</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRADES STRIP -->
+<section class="trades" aria-label="Built for these trades">
+  <div class="wrap">
+    <span class="lbl">Built for</span>
+    <ul>
+      <li>Electrical</li><li>Plumbing</li><li>HVAC</li><li>Roofing</li><li>Drywall</li><li>Installers</li>
+    </ul>
+    <span class="tail">and every sub who bids work and waits on checks</span>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="templates" aria-labelledby="t-h">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <span class="kicker">The templates</span>
+        <h2 class="h2" id="t-h">Five workbooks. One office.</h2>
+        <p class="lede">Each one opens in Excel, LibreOffice Calc or Google Sheets, comes with a Read Me sheet and fictional sample data you can clear, and is built with AI assistance then reviewed for formula accuracy.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <article class="card rv">
+        <div class="shot"><span class="num" aria-hidden="true">1</span><img src="{{IMG:p-estimate}}" width="725" height="370" alt="Bid Summary sheet showing direct cost, markup and price by category with overhead, profit and total bid" loading="lazy"></div>
+        <div class="body">
+          <div><h3>Estimate &amp; Bid Sheet</h3><div class="file">Estimate_and_Bid_Sheet.xlsx</div></div>
+          <ul class="bul">
+            <li>Materials, Labor, Equipment and Subs sheets with per-row markup and burden overrides</li>
+            <li>Overhead % and profit % inputs with live totals and margin metrics on the Summary sheet</li>
+            <li>Printable one-page client-facing estimate with scope, terms, exclusions and signatures</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>$19</b><span>one-time</span></div>
+            <a class="btn btn-navy" href="https://hive10000.gumroad.com/l/rlfmhv">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+          <details class="inside">
+            <summary>What's inside</summary>
+            <div class="in">
+              <p>Stop bidding from memory. Enter materials with quantity, unit and unit cost; crew roles with hours, rates and labor burden; equipment rentals; and subcontractor quotes. Set your markup, overhead and profit percentages once and every line updates live. The Summary sheet shows direct cost, markup, overhead, profit and total bid with gross margin and bid-per-labor-hour metrics. A one-page Client Estimate sheet spreads overhead and profit across the categories so customers see prices rather than your margins, and prints clean with scope, terms, exclusions and signature lines.</p>
+              <ul>
+                <li>Materials, Labor, Equipment and Subs sheets with per-row markup and burden overrides</li>
+                <li>Overhead % and profit % inputs with live totals and margin metrics on the Summary sheet</li>
+                <li>Printable one-page client-facing estimate with scope, terms, exclusions and signatures</li>
+                <li>Blue-on-yellow input cells; black formula cells; nothing hardcoded</li>
+                <li>Realistic fictional sample bid you can clear and reuse</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card rv d1">
+        <div class="shot"><span class="num" aria-hidden="true">2</span><img src="{{IMG:p-jobcost}}" width="630" height="460" alt="Job cost sheet showing estimate, committed and actual-to-date by category plus a profit snapshot with a Trending Over budget status" loading="lazy"></div>
+        <div class="body">
+          <div><h3>Job Costing Tracker</h3><div class="file">Job_Costing_Tracker.xlsx</div></div>
+          <ul class="bul">
+            <li>Per-job estimate vs actual by category with variance $, variance % and % complete</li>
+            <li>Projected cost at completion and projected margin on every job</li>
+            <li>Jobs Dashboard with conditional formatting for over-budget and trending-over jobs</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>$19</b><span>one-time</span></div>
+            <a class="btn btn-navy" href="https://hive10000.gumroad.com/l/hzhpaf">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+          <details class="inside">
+            <summary>What's inside</summary>
+            <div class="in">
+              <p>Know which jobs make money before they finish. Each job gets a dedicated sheet where you enter the estimate by category (materials, labor, equipment, subcontractors, permits, other), log costs as they arrive, and watch actual cost, variance, percent spent and projected cost at completion update automatically. The Dashboard pulls all jobs into one table with a budget status that turns red for over-budget jobs, amber for jobs trending over and green for jobs on track. Five job sheets are included and the Read Me explains how to add more in under a minute.</p>
+              <ul>
+                <li>Per-job estimate vs actual by category with variance $, variance % and % complete</li>
+                <li>Built-in cost log that feeds actuals by category (or type actuals directly)</li>
+                <li>Projected cost at completion and projected margin on every job</li>
+                <li>Jobs Dashboard with conditional formatting for over-budget and trending-over jobs</li>
+                <li>Portfolio totals: contract value, projected profit, blended margin, count of jobs at risk</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card rv d2">
+        <div class="shot"><span class="num" aria-hidden="true">3</span><img src="{{IMG:p-changeorder}}" width="810" height="630" alt="Printable change order form showing CO details and a contract adjustment table with the revised contract value" loading="lazy"></div>
+        <div class="body">
+          <div><h3>Change Order Log + CO Form</h3><div class="file">Change_Order_Log.xlsx</div></div>
+          <ul class="bul">
+            <li>Numbered CO log for 100 change orders with status dropdown and color coding</li>
+            <li>Running approved totals overall and per job, plus a live status summary</li>
+            <li>Printable one-page CO form driven by a single dropdown</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>$19</b><span>one-time</span></div>
+            <a class="btn btn-navy" href="https://hive10000.gumroad.com/l/oavzfx">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+          <details class="inside">
+            <summary>What's inside</summary>
+            <div class="in">
+              <p>Unapproved extras are where contractor profit disappears. Every CO is numbered, dated and tied to a job, with the description, who requested it, cost impact, schedule impact in days, and a Pending, Approved or Rejected status from a dropdown. Running approved totals update automatically across all jobs and per job. The Job Summary sheet rolls up each job's original contract value, approved and pending COs, revised contract value and added schedule days. Pick any CO number on the CO Form sheet and a signature-ready change order prints on one page with the contract adjustment math already done.</p>
+              <ul>
+                <li>Numbered CO log for 100 change orders with status dropdown and color coding</li>
+                <li>Running approved totals overall and per job, plus a live status summary</li>
+                <li>Job Summary with revised contract value and CO % of original contract</li>
+                <li>Printable one-page CO form driven by a single dropdown</li>
+                <li>Credits handled with negative cost impact; schedule impact tracked in days</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="shot"><span class="num" aria-hidden="true">4</span><img src="{{IMG:p-invoice}}" width="1100" height="467" alt="Accounts receivable summary showing balances by aging bucket, billing and collection totals, and open balances by client" loading="lazy"></div>
+        <div class="body">
+          <div><h3>Invoice &amp; Payment Tracker</h3><div class="file">Invoice_and_Payment_Tracker.xlsx</div></div>
+          <ul class="bul">
+            <li>Aging buckets and days past due computed by formula from an as-of date (today or override)</li>
+            <li>Lien-notice deadline reminder with editable day count and warning window</li>
+            <li>AR Summary by bucket and by client with color-coded alerts</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>$19</b><span>one-time</span></div>
+            <a class="btn btn-navy" href="https://hive10000.gumroad.com/l/fhhice">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+          <details class="inside">
+            <summary>What's inside</summary>
+            <div class="in">
+              <p>See exactly who owes you, how late they are and when your lien-notice window closes. Enter each invoice with its date, terms, gross amount, retainage percent and payments received; the workbook computes due date, retainage held, net amount due, balance, days past due and the aging bucket (Current, 1-30, 31-60, 61-90, 90+). A lien-notice deadline column adds an editable number of days (default 45; you set it to match the rule that applies to you) to the invoice date and flags SEND NOTICE or DEADLINE PASSED on open invoices. Freeze the as-of date for month-end snapshots.</p>
+              <ul>
+                <li>Aging buckets and days past due computed by formula from an as-of date (today or override)</li>
+                <li>Retainage % per invoice with retainage held and net due calculated</li>
+                <li>Lien-notice deadline reminder with editable day count and warning window</li>
+                <li>AR Summary by bucket and by client with color-coded alerts</li>
+                <li>100-row invoice register with filters, column totals and a frozen header</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card rv d1">
+        <div class="shot"><span class="num" aria-hidden="true">5</span><img src="{{IMG:p-crew}}" width="1200" height="413" alt="Weekly crew schedule grid with job codes and hours per day, total and overtime hours per person, and OT flags highlighted" loading="lazy"></div>
+        <div class="body">
+          <div><h3>Weekly Crew Schedule</h3><div class="file">Crew_Schedule.xlsx</div></div>
+          <ul class="bul">
+            <li>Mon to Sun grid for 15 crew members with job code dropdown and hours per day</li>
+            <li>Overtime flag with editable weekly threshold and conditional highlighting</li>
+            <li>Hours and crew-days per job from the jobs legend, plus unassigned-hours check</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>$19</b><span>one-time</span></div>
+            <a class="btn btn-navy" href="https://hive10000.gumroad.com/l/vzowr">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+          <details class="inside">
+            <summary>What's inside</summary>
+            <div class="in">
+              <p>Schedule your crew for the week in one grid and know where every hour goes. List your jobs on the Jobs Legend with short codes, then assign a job code and hours to each crew member for each day using dropdowns. Total, regular and overtime hours calculate for every person, anyone over your threshold (default 40) is flagged OT and highlighted, and daily totals show hours and headcount per day. The Hours by Job table rolls up hours and crew-days for every job so billing and job costing line up with the schedule. Copy the sheet each week, change the Monday date and go. Prints landscape on one page.</p>
+              <ul>
+                <li>Mon to Sun grid for 15 crew members with job code dropdown and hours per day</li>
+                <li>Automatic totals per person and per day, regular vs overtime split</li>
+                <li>Overtime flag with editable weekly threshold and conditional highlighting</li>
+                <li>Hours and crew-days per job from the jobs legend, plus unassigned-hours check</li>
+                <li>Date headers update from a single week-start cell; one-page landscape print</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card bundle rv d2">
+        <svg class="honeycell" aria-hidden="true" style="color:rgba(246,178,27,.14)"><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+        <div class="body">
+          <span class="save">Save $36</span>
+          <div><h3>Contractor Office Pack</h3><div class="file" style="color:#AFBDD0">All five workbooks</div></div>
+          <div class="stack" aria-label="Included workbooks">
+            <span>Estimate &amp; Bid Sheet</span>
+            <span>Job Costing Tracker</span>
+            <span>Change Order Log + CO Form</span>
+            <span>Invoice &amp; Payment Tracker</span>
+            <span>Weekly Crew Schedule</span>
+          </div>
+          <ul class="bul">
+            <li>Same yellow-input, black-formula color system in every file</li>
+            <li>Printable client-facing estimate and change order forms</li>
+            <li>Works in Excel, LibreOffice and Google Sheets; one-time purchase</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>$59</b><span>one-time, all five</span></div>
+            <a class="btn btn-amber" href="https://hive10000.gumroad.com/l/jegjor">Get the pack <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+          <details class="inside">
+            <summary>What's inside</summary>
+            <div class="in">
+              <p>Run the office side of a small trades business from five connected Excel templates. Price the work with the Estimate &amp; Bid Sheet, then track it with the Job Costing Tracker so you know which jobs are earning. Log extras in the Change Order Log and print a signature-ready CO form. Bill and collect with the Invoice &amp; Payment Tracker, with aging buckets, retainage and lien-notice reminders computed for you. Put the crew where they need to be with the Weekly Crew Schedule, with overtime flagged and hours rolled up by job. Sample data is fictional and easy to clear. No macros, no subscriptions.</p>
+              <ul>
+                <li>Five workbooks: estimating, job costing, change orders, invoicing and AR, crew scheduling</li>
+                <li>Consistent input/formula color coding and a Read Me sheet in every file</li>
+                <li>Printable client-facing estimate and change order forms</li>
+                <li>Dashboards with conditional formatting for over-budget jobs and overdue invoices</li>
+                <li>Works in Excel, LibreOffice and Google Sheets; one-time purchase</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </div>
+
+    <article class="pb rv" id="prompts" aria-labelledby="pb-h">
+      <div class="pb-img"><img src="{{IMG:p-prompts}}" width="1280" height="720" alt="Cover of The Contractor's Book of Prompts, a 201-page PDF of 100 copy-and-paste AI prompts for trades businesses" loading="lazy"></div>
+      <div class="pb-body">
+        <span class="pb-tag">New: PDF guide</span>
+        <h3 id="pb-h">The Contractor's Book of Prompts</h3>
+        <p>100 copy-and-paste AI prompts written for owner-operators in the trades. Scopes, exclusions, change orders, payment reminders, job ads, toolbox talks, safety plans and marketing copy, each with fill-in fields, a worked example and a note on what to check before it goes out.</p>
+        <ul class="bul">
+          <li>Works in ChatGPT, Claude, Gemini or Copilot</li>
+          <li>Ten chapters, 201 pages, indexed by situation</li>
+          <li>Drafts for your review, not legal, tax or accounting advice</li>
+        </ul>
+        <div class="pb-buy">
+          <div class="price"><b>$29</b><span>one-time, PDF</span></div>
+          <a class="btn btn-navy" href="https://hive10000.gumroad.com/l/zjwjvk">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="sample" href="prompts-sample.pdf">Read a free sample (PDF)</a>
+        </div>
+      </div>
+    </article>
+
+    <ul class="fine rv" aria-label="Purchase terms">
+      <li><svg aria-hidden="true"><use href="#chk"/></svg>Licensed to your business. No resale.</li>
+      <li><svg aria-hidden="true"><use href="#chk"/></svg>Built with AI assistance, reviewed for formula accuracy.</li>
+      <li><svg aria-hidden="true"><use href="#chk"/></svg>Refund within 7 days: <a href="mailto:admin@hive10000.com" style="color:var(--navy-700);font-weight:600">admin@hive10000.com</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">How it works</span>
+      <h2 class="h2" id="how-h">Three steps. No account. No app.</h2>
+      <p class="lede">Checkout runs through Gumroad. The file is yours the moment payment clears, and it stays yours.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <div class="n">1</div>
+        <h3>Buy</h3>
+        <p>Pick one template for $19, the Contractor Office Pack for $59, or The Contractor's Book of Prompts for $29. Pay once with a card or PayPal on Gumroad. No subscription, nothing to cancel later.</p>
+        <div class="meta"><svg aria-hidden="true"><use href="#chk"/></svg>Secure checkout on Gumroad</div>
+      </div>
+      <div class="step rv d1">
+        <div class="n">2</div>
+        <h3>Download</h3>
+        <p>Gumroad emails your download link right away. Grab your file (.xlsx for templates, PDF for the prompt book), save it to your drive, and keep it. Re-download anytime from your Gumroad library.</p>
+        <div class="meta"><svg aria-hidden="true"><use href="#dl"/></svg>.xlsx, no macros, no installer</div>
+      </div>
+      <div class="step rv d2">
+        <div class="n">3</div>
+        <h3>Open in Excel</h3>
+        <p>Read the Read Me sheet, clear the sample data, type into the yellow cells. Works in Excel 2010 and later, LibreOffice Calc, and Google Sheets by import.</p>
+        <div class="meta"><svg aria-hidden="true"><use href="#chk"/></svg>Excel, LibreOffice, Google Sheets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR SYSTEM -->
+<section class="section colors dark" id="colors" aria-labelledby="c-h">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">One rule, every workbook</span>
+      <h2 class="h2" id="c-h">Yellow cells are yours. Black cells are formulas.</h2>
+      <p class="lede">You never have to guess what to type and what to leave alone. Every Hive10000 workbook uses the same color system, so the second template feels familiar the moment you open it.</p>
+      <ul class="legend">
+        <li><span class="sw y" aria-hidden="true">12</span><div><b>Yellow fill, blue text: input</b><p>Quantities, rates, names, dates, your markup and overhead. These are the only cells you touch.</p></div></li>
+        <li><span class="sw w" aria-hidden="true">=</span><div><b>White fill, black text: formula</b><p>Totals, variances, aging, overtime, projected margin. Leave these alone and they stay right.</p></div></li>
+        <li><span class="sw g" aria-hidden="true">&rarr;</span><div><b>Green text: pulled from another sheet</b><p>Job names, client names and codes that flow in from a setup or legend sheet.</p></div></li>
+      </ul>
+    </div>
+    <div class="rv d2">
+      <div class="sheet" role="img" aria-label="Example spreadsheet rows showing yellow input cells for quantity and unit cost, and white formula cells for extended cost and totals">
+        <div class="fxbar" aria-hidden="true"><b>F6</b><span id="fxlive">=D6*E6</span></div>
+        <table aria-hidden="true">
+          <colgroup><col style="width:34px"><col style="width:33%"><col class="cc" style="width:12%"><col style="width:12%"><col style="width:20%"><col style="width:23%"></colgroup>
+          <thead><tr><th class="col-a"></th><th>B</th><th class="cc">C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+          <tbody>
+            <tr class="hdr"><td class="rh">4</td><td>Item</td><td class="cc">Unit</td><td>Qty</td><td>Unit cost</td><td>Extended</td></tr>
+            <tr><td class="rh">5</td><td class="y l">LED area light, 150W</td><td class="y l cc">ea</td><td class="y">14</td><td class="y">$285.00</td><td class="f" data-fx="=D5*E5">$3,990.00</td></tr>
+            <tr><td class="rh">6</td><td class="y l">Photocell control</td><td class="y l cc">ea</td><td class="y">14</td><td class="y">$32.00</td><td class="f" data-fx="=D6*E6">$448.00</td></tr>
+            <tr><td class="rh">7</td><td class="y l">THHN #10 Cu, 500 ft spool</td><td class="y l cc">spool</td><td class="y">2</td><td class="y">$142.00</td><td class="f" data-fx="=D7*E7">$284.00</td></tr>
+            <tr><td class="rh">8</td><td class="y l">Lift rental</td><td class="y l cc">day</td><td class="y">3</td><td class="y">$310.00</td><td class="f" data-fx="=D8*E8">$930.00</td></tr>
+            <tr><td class="rh">9</td><td class="g">Materials subtotal</td><td class="cc"></td><td></td><td></td><td class="f b" data-fx="=SUM(F5:F8)">$5,652.00</td></tr>
+            <tr><td class="rh">10</td><td>Markup</td><td class="cc"></td><td class="y">12.0%</td><td></td><td class="f" data-fx="=F9*D10">$678.24</td></tr>
+            <tr><td class="rh">11</td><td><b>Materials price</b></td><td class="cc"></td><td></td><td></td><td class="f b" data-fx="=F9+F10">$6,330.24</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint"><svg aria-hidden="true"><use href="#arr"/></svg>Hover or tap any white cell to see the formula behind it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="alerts" id="alerts" aria-labelledby="a-h">
+  <svg class="honey" aria-hidden="true" style="color:rgba(14,29,51,.16)"><rect width="100%" height="100%" fill="url(#hex)"/></svg>
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">Free weekly email</span>
+      <h2 id="a-h">Surplus Equipment Alerts</h2>
+      <p class="lede">Government surplus trucks, trailers and equipment near you, weekly, free. Fleet pickups, enclosed trailers, lifts, generators and tools that agencies auction off when they replace them. Sorted by the ZIP you give us.</p>
+      <span class="free">Free. Unsubscribes in one click.</span>
+      <div class="chips" aria-label="Typical listing types">
+        <span>Pickups and vans</span><span>Enclosed trailers</span><span>Scissor and boom lifts</span><span>Generators</span><span>Shop tools</span>
+      </div>
+    </div>
+    <div class="form-card rv d2">
+      <form id="subform" method="POST" action="/api/subscribe" novalidate>
+        <h3>Get the weekly list</h3>
+        <p class="sub">One email a week. No sales pitch, just what's up for auction near you.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourcompany.com" required>
+          </div>
+          <div class="field">
+            <label for="zip">ZIP code</label>
+            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="33602" pattern="[0-9]{5}" maxlength="5" required>
+          </div>
+        </div>
+        <button class="btn btn-navy" type="submit" id="subbtn">Send me the alerts <svg aria-hidden="true"><use href="#arr"/></svg></button>
+        <div class="form-msg" id="submsg" role="status" aria-live="polite"></div>
+        <p class="note">Free. One click to unsubscribe, in every email. We never sell or share your address.</p>
+      </form>
+      <div class="form-done" id="subdone" role="status" aria-live="polite">
+        <svg aria-hidden="true"><use href="#chk"/></svg>
+        <h3>You're on the list.</h3>
+        <p>Watch for the first Surplus Equipment Alerts email. Every one has a one-click unsubscribe link at the bottom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" aria-labelledby="f-h">
+  <div class="wrap faq-wrap">
+    <div class="faq-side rv">
+      <span class="kicker">Questions</span>
+      <h2 class="h2" id="f-h">Straight answers.</h2>
+      <p class="lede">If yours isn't here, email and a person will answer.</p>
+      <div class="contact">
+        <b>Contact</b>
+        <a href="mailto:admin@hive10000.com">admin@hive10000.com</a><br>
+        Tampa Bay, Florida
+      </div>
+    </div>
+    <div class="faq-list rv d1">
+      <details>
+        <summary>What is your refund policy?</summary>
+        <div class="a"><p>Contact <a href="mailto:admin@hive10000.com">admin@hive10000.com</a> within 7 days of purchase. Tell us which template and what went wrong, and we'll take care of it.</p></div>
+      </details>
+      <details>
+        <summary>What file format do I get?</summary>
+        <div class="a"><p>Every template is a standard Excel workbook (.xlsx). No macros, no add-ins, no installer. It works in Excel 2010 and later on Windows and Mac, and in LibreOffice Calc.</p></div>
+      </details>
+      <details>
+        <summary>Does it work in Google Sheets?</summary>
+        <div class="a"><p>Yes, by import. Upload the .xlsx to Google Drive and open it with Google Sheets, or use File, Import inside Sheets. Formulas, color coding, dropdowns and conditional formatting carry over. Print layouts may need a quick adjustment because Sheets handles page setup differently than Excel.</p></div>
+      </details>
+      <details>
+        <summary>How is it licensed? Can my whole crew use it?</summary>
+        <div class="a"><p>Each purchase is licensed for use by the purchaser's business. Use it on as many of your own machines as you need and share it with the people who work for you. Resale or redistribution is not permitted.</p></div>
+      </details>
+      <details>
+        <summary>Were these built with AI?</summary>
+        <div class="a"><p>Yes, in part. Each template was built with the assistance of AI tools and then reviewed for formula accuracy. The sample data (company names, clients, jobs, people and amounts) is fictional.</p></div>
+      </details>
+      <details>
+        <summary>Is there a subscription or an account?</summary>
+        <div class="a"><p>No. You pay once on Gumroad, download the file, and it is yours. There is no login, no monthly fee and nothing to cancel.</p></div>
+      </details>
+      <details>
+        <summary>What can I edit in the workbooks?</summary>
+        <div class="a"><p>Every yellow input cell is yours to edit: your rates, jobs, crew, clients, markups and settings. The formula cells that do the calculating are protected, so a stray keystroke cannot break a total and the calculation engine stays intact. Each Read Me sheet explains how to enter jobs, crew members and invoices.</p></div>
+      </details>
+      <details>
+        <summary>What is The Contractor's Book of Prompts?</summary>
+        <div class="a"><p>A 201-page PDF of 100 prompts you paste into an AI assistant you already use, such as ChatGPT, Claude, Gemini or Copilot. The prompts and examples were created with the assistance of AI tools and reviewed by a human. The output is a draft for you to check; nothing in the book is legal, tax or accounting advice. You can <a href="prompts-sample.pdf">read a free sample</a> first.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="section legal" aria-label="Policies">
+  <div class="wrap">
+    <div id="privacy" class="rv">
+      <h2>Privacy Policy</h2>
+      <p>Hive10000 ("we") collects as little as possible. This page explains what we collect and why.</p>
+      <h3>Purchases</h3>
+      <p>Template purchases are processed by Gumroad. Gumroad collects your payment details and email address under its own privacy policy. We receive your email address and order details so we can deliver the file, answer support questions and process refunds. We do not see or store your card number.</p>
+      <h3>Surplus Equipment Alerts</h3>
+      <p>If you sign up for the alerts, we store your email address and ZIP code to send you a weekly email of surplus listings near you. We do not sell, rent or share this list with anyone. Every email includes a one-click unsubscribe link; unsubscribing removes you from the list.</p>
+      <h3>Website</h3>
+      <p>This site does not use advertising trackers or third-party analytics cookies. Our hosting provider may keep standard server logs (IP address, browser type, pages requested) for security and uptime. Fonts are loaded from Google Fonts, which may record the request under Google's privacy policy.</p>
+      <h3>Your choices</h3>
+      <p>Email <a href="mailto:admin@hive10000.com">admin@hive10000.com</a> to ask what we hold about you, correct it or have it deleted. We respond within 10 business days.</p>
+      <p class="upd">Last updated November 2026.</p>
+    </div>
+    <div id="terms" class="rv d1">
+      <h2>Terms of Use</h2>
+      <h3>License</h3>
+      <p>When you buy a Hive10000 template you receive a non-exclusive, perpetual license to use it within the purchasing business, on any number of that business's devices and by its employees and contractors. You may modify it for your own use. You may not resell, redistribute, publish, sublicense or share the template files, modified or not, outside your business.</p>
+      <h3>Refunds</h3>
+      <p>Contact <a href="mailto:admin@hive10000.com">admin@hive10000.com</a> within 7 days of purchase to request a refund.</p>
+      <h3>No professional advice</h3>
+      <p>The templates are tools for organizing your own numbers. They are not accounting, legal or tax advice. Lien-notice day counts, overtime thresholds, retainage rates and similar settings are defaults you must set to match the rules that apply to your business and jurisdiction. Verify any figure before relying on it.</p>
+      <h3>AI assistance</h3>
+      <p>Templates were built with the assistance of AI tools and reviewed for formula accuracy. Sample data is fictional; any resemblance to real companies or people is coincidental.</p>
+      <h3>Limitation of liability</h3>
+      <p>The templates are provided as is. To the fullest extent permitted by law, Hive10000 is not liable for any loss arising from their use, including lost profits or errors in bids, invoices or schedules prepared with them. Our total liability for any claim is limited to the amount you paid for the product.</p>
+      <h3>Governing law</h3>
+      <p>These terms are governed by the laws of the State of Florida, USA.</p>
+      <p class="upd">Last updated November 2026.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="#top" aria-label="Hive10000 home">
+          <svg viewBox="0 0 1200 320" role="img" aria-label="Hive10000, Tools for the Trades">
+            <use href="#mark-dark" x="60" y="40" width="240" height="240"/>
+            <text x="330" y="178" font-family="Inter Display, Inter, Arial, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#FFFFFF">HIVE<tspan fill="#F6B21B">10000</tspan></text>
+            <text x="336" y="238" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="9" fill="#8FA3BF">TOOLS FOR THE TRADES</text>
+          </svg>
+        </a>
+        <p>Practical, no-subscription tools built for small trades contractors, subcontractors and the people who run crews.</p>
+        <p class="disc">Templates were built with the assistance of AI tools and reviewed for formula accuracy. Sample data is fictional.</p>
+      </div>
+      <div>
+        <h4>Templates</h4>
+        <ul>
+          <li><a href="https://hive10000.gumroad.com/l/rlfmhv">Estimate &amp; Bid Sheet</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/hzhpaf">Job Costing Tracker</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/oavzfx">Change Order Log</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/fhhice">Invoice &amp; Payment Tracker</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/vzowr">Weekly Crew Schedule</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/jegjor">Contractor Office Pack, $59</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="mailto:admin@hive10000.com">admin@hive10000.com</a></li>
+          <li>Tampa Bay, Florida</li>
+          <li><a href="#alerts">Surplus Equipment Alerts</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 Hive10000. All rights reserved.</span>
+      <span>Tools for the Trades</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Reveal on scroll
+  var els=document.querySelectorAll('.rv');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  // Formula bar follows hovered cell in the color-system sheet
+  var fx=document.getElementById('fxlive');
+  document.querySelectorAll('.sheet td.f[data-fx]').forEach(function(td){
+    td.addEventListener('mouseenter',function(){fx.textContent=td.getAttribute('data-fx');});
+    td.addEventListener('click',function(){fx.textContent=td.getAttribute('data-fx');});
+  });
+
+  // Newsletter form
+  var form=document.getElementById('subform'),msg=document.getElementById('submsg'),done=document.getElementById('subdone'),btn=document.getElementById('subbtn');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var email=form.email.value.trim(),zip=form.zip.value.trim();
+    msg.className='form-msg';msg.textContent='';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className='form-msg err';msg.textContent='Enter a valid email address.';form.email.focus();return;}
+    if(!/^\d{5}$/.test(zip)){msg.className='form-msg err';msg.textContent='Enter a 5-digit ZIP code.';form.zip.focus();return;}
+    btn.disabled=true;btn.textContent='Sending...';
+    var body=new URLSearchParams();body.append('email',email);body.append('zip',zip);
+    fetch(form.action,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:body.toString()})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r;})
+    .then(function(){form.style.display='none';done.style.display='block';})
+    .catch(function(){
+      btn.disabled=false;btn.innerHTML='Send me the alerts <svg aria-hidden="true"><use href="#arr"/></svg>';
+      msg.className='form-msg err';msg.textContent='We could not reach the server. Try again in a minute, or email admin@hive10000.com with "Alerts" and your ZIP.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
