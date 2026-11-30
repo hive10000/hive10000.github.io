@@ -1,0 +1,98 @@
+<!--META
+{"order": 3,
+ "slug": "change-order-log-what-to-record",
+ "kicker": "Change orders",
+ "h1": "What goes in a change order log, with a filled-in example",
+ "title": "What Goes in a Change Order Log: Columns and a Filled-In Example | Hive10000",
+ "desc": "The columns a contractor's change order log needs, a filled-in example with approved, pending and rejected changes, and the revised contract math.",
+ "card": "The columns a change order log needs, a filled-in example with approved, pending and rejected changes, and the revised contract math.",
+ "date": "2026-11-30",
+ "product": "change-order-log-template",
+ "cta": "The Change Order Log keeps numbered change orders with a status dropdown, running approved totals per job, a Job Summary with the revised contract value, and a one-page change order form ready for signatures."}
+META-->
+<p>A change order form records one change. A change order log is the single table that lists every change on every job, so you can answer three questions at any time: what is the contract worth today, what is still waiting on a signature, and how many days have been added.</p>
+
+<h2>What a change order has to say</h2>
+<p>AIA Contract Documents, which publishes the G701 change order form, describes a change order as "a written agreement among the owner, contractor, and architect that changes the work, contract sum, contract time, or any combination." It records three things:</p>
+<ul>
+<li>The change in the work</li>
+<li>The adjustment to the contract sum, if any</li>
+<li>The adjustment to the contract time, if any</li>
+</ul>
+<p>Many small jobs have no architect and do not use AIA forms. The same three things still need to be in writing and signed by you and whoever you have the contract with: what changes, what it does to the price, and what it does to the schedule. The log is where those three things are kept for every change, signed or not.</p>
+
+<h2>The columns</h2>
+<div class="tbl"><table>
+<thead><tr><th>Column</th><th>What to enter</th></tr></thead>
+<tbody>
+<tr><td><strong>CO number</strong></td><td>In sequence, never reused. A rejected number stays in the log.</td></tr>
+<tr><td><strong>Job</strong></td><td>The job name or number, so one log covers every job.</td></tr>
+<tr><td><strong>Date requested</strong></td><td>The day the change came up, not the day it was signed.</td></tr>
+<tr><td><strong>Requested by</strong></td><td>Owner, general contractor, architect, inspector, or you.</td></tr>
+<tr><td><strong>Description</strong></td><td>Specific enough that someone who was not there understands it: what, where, how much.</td></tr>
+<tr><td><strong>Cost impact</strong></td><td>Dollars added to the contract. A credit is a negative number.</td></tr>
+<tr><td><strong>Schedule impact</strong></td><td>Days added or removed. Enter 0 when there are none, so the question was asked.</td></tr>
+<tr><td><strong>Status</strong></td><td>Pending, Approved or Rejected.</td></tr>
+<tr><td><strong>Date approved</strong></td><td>The date on the signed change order.</td></tr>
+</tbody></table></div>
+
+<h2>A filled-in example</h2>
+<p>A fictional kitchen remodel with an original contract of $48,500.00. Five changes have come up.</p>
+<div class="tbl"><table class="wide">
+<thead><tr><th>CO</th><th>Requested</th><th>By</th><th>Description</th><th class="n">Cost impact</th><th class="n">Days</th><th>Status</th><th>Approved</th></tr></thead>
+<tbody>
+<tr><td>001</td><td>Sep 8</td><td>Owner</td><td>Add 4 recessed lights in dining room</td><td class="n">$1,180.00</td><td class="n">0</td><td>Approved</td><td>Sep 10</td></tr>
+<tr><td>002</td><td>Sep 15</td><td>Contractor</td><td>Replace rotted subfloor at sink wall, 32 sq ft</td><td class="n">$1,460.00</td><td class="n">2</td><td>Approved</td><td>Sep 16</td></tr>
+<tr><td>003</td><td>Sep 22</td><td>Owner</td><td>Delete tile backsplash; owner will supply and install</td><td class="n">-$900.00</td><td class="n">0</td><td>Approved</td><td>Sep 23</td></tr>
+<tr><td>004</td><td>Sep 29</td><td>Owner</td><td>Add undercabinet LED lighting</td><td class="n">$640.00</td><td class="n">1</td><td>Pending</td><td></td></tr>
+<tr><td>005</td><td>Oct 2</td><td>Owner</td><td>Move range gas line 6 ft</td><td class="n">$1,250.00</td><td class="n">1</td><td>Rejected</td><td></td></tr>
+</tbody></table></div>
+<p class="swipe">Swipe the table sideways to see every column.</p>
+
+<h3>What the log tells you</h3>
+<div class="tbl"><table>
+<tbody>
+<tr><td>Original contract</td><td class="n">$48,500.00</td></tr>
+<tr><td>Approved change orders (001, 002, 003)</td><td class="n">$1,740.00</td></tr>
+<tr class="tot"><td>Revised contract value</td><td class="n">$50,240.00</td></tr>
+<tr><td>Pending change orders (004)</td><td class="n">$640.00</td></tr>
+<tr><td>Revised contract if the pending one is approved</td><td class="n">$50,880.00</td></tr>
+<tr><td>Approved change orders as a share of the original contract</td><td class="n">3.6%</td></tr>
+<tr><td>Schedule days added by approved change orders</td><td class="n">2</td></tr>
+</tbody></table></div>
+<p>Only approved changes move the contract value. The $640.00 that is pending is not revenue yet, and the rejected $1,250.00 never will be. Keeping both in the log shows at a glance what has been agreed and what has not.</p>
+
+<h3>The math on one change order</h3>
+<p>The AIA form builds the new contract amount in five lines. The log supplies every one of them. For CO 003:</p>
+<div class="tbl"><table>
+<tbody>
+<tr><td>Original contract sum</td><td class="n">$48,500.00</td></tr>
+<tr><td>Net change by previously authorized change orders (001 and 002)</td><td class="n">$2,640.00</td></tr>
+<tr><td>Contract sum prior to this change order</td><td class="n">$51,140.00</td></tr>
+<tr><td>Decrease by this change order</td><td class="n">-$900.00</td></tr>
+<tr class="tot"><td>New contract sum</td><td class="n">$50,240.00</td></tr>
+</tbody></table></div>
+<p>The form then states the change in contract time in days and the date of substantial completion.</p>
+
+<h2>Six rules that keep a log useful</h2>
+<ol>
+<li><strong>Log it the day it comes up.</strong> A change that waits for the end of the job is a change you are arguing about from memory.</li>
+<li><strong>Get it in writing before the work starts.</strong> The AIA's own checklist for change orders includes this line: "The change is in writing, and no work has proceeded on a verbal instruction alone."</li>
+<li><strong>Log credits too.</strong> A deleted item changes the contract as surely as an added one. Enter it as a negative number.</li>
+<li><strong>Record days even when the cost is zero.</strong> A change that adds no money can still add time.</li>
+<li><strong>Keep rejected changes.</strong> The record that a change was priced and declined answers the question when it comes back later.</li>
+<li><strong>Bill only what is approved.</strong> The revised contract value is the original contract plus approved change orders, and nothing else.</li>
+</ol>
+
+<h2>Read the change clause in your contract</h2>
+<p>Contracts set their own rules for changes, and some are strict. The law firm Faegre Drinker, writing about the 2017 edition of the AIA general conditions, quotes the rule for a minor change ordered by the architect: a contractor who believes it affects the price or the schedule "shall notify the Architect and shall not proceed to implement the change in the Work." A contractor who does the work without giving that notice first "waives any adjustment to the Contract Sum or extension of the Contract Time."</p>
+<p>Under the same documents an owner can also direct a change before price and time are agreed. AIA calls that a construction change directive. Log one as Pending until the numbers are agreed and signed. The G701 instructions leave changes made by directive out of the "previously authorized" total unless they were later agreed and recorded as a change order.</p>
+<p>Your contract may say something different. Read its change clause before the first change comes up, and ask a construction attorney when the money is large.</p>
+<!--SOURCES-->
+<ul class="src">
+<li><a href="https://learn.aiacontracts.com/articles/6378493-the-fundamentals-of-change-orders-in-construction/">AIA Contract Documents, What is a Construction Change Order and How Do You Use It?</a> (Matt Viator; page updated Nov 20, 2026)</li>
+<li><a href="https://help.aiacontracts.com/hc/en-us/articles/1500009384382-Summary-G701-2017-Change-Order">AIA Contract Documents, Summary: G701-2017, Change Order</a></li>
+<li><a href="https://help.aiacontracts.com/hc/en-us/articles/1500009322061-Instructions-G701-2017-Change-Order">AIA Contract Documents, Instructions: G701-2017, Change Order</a></li>
+<li><a href="https://www.faegredrinker.com/en/insights/publications/2019/5/changes-in-article-7-of-aia-document-a201-2017-what-contractors-need-to-know">Faegre Drinker, Changes in Article 7 of AIA Document A201-2017: what contractors need to know</a> (May 14, 2019)</li>
+<li>The example job, names and amounts are fictional.</li>
+</ul>

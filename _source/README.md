@@ -5,11 +5,12 @@ The Hive 10000 project in Claude holds the same files under site-source/. Keep t
 
 Files
 - src.html: the home page source. Images are placeholders like {{IMG:hero-estimate}}.
-- build_pages.py: builds index.html, the six product pages, robots.txt, sitemap.xml and CNAME into dist/.
+- build_pages.py: builds index.html, the six product pages, the guides (guides/index.html and one page per article), robots.txt, sitemap.xml and CNAME into dist/.
+- articles/: one file per guide. Each starts with a <!--META {json} META--> block (order, slug, kicker, h1, title, desc, card, date, product, cta), then the body HTML. A <!--SOURCES--> line marks where the sources list starts. The product field is a product slug from build_pages.py; the build takes the price and the Buy link from there, so an article never states a price. Added 2026-11-30.
 
 How to build
 1. Make an empty folder outside the repo.
-2. Copy into it: _source/src.html, _source/build_pages.py, the repo's assets/ folder and prompts-sample.pdf.
+2. Copy into it: _source/src.html, _source/build_pages.py, the _source/articles/ folder, the repo's assets/ folder and prompts-sample.pdf.
 3. Run: python3 build_pages.py
 4. Compare dist/ with the repo root. Copy only the files that should change. Do not hand-edit the built HTML.
 5. Commit, push to main, then fetch the live pages and check them.

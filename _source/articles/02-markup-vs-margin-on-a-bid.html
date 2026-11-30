@@ -1,0 +1,95 @@
+<!--META
+{"order": 2,
+ "slug": "markup-vs-margin-on-a-bid",
+ "kicker": "Estimating",
+ "h1": "Markup versus margin on a bid, with the two formulas side by side",
+ "title": "Markup vs Margin on a Contractor Bid: Formulas and Conversion Table | Hive10000",
+ "desc": "Markup is figured on cost, margin on price. Both formulas side by side, a worked bid, a conversion table and the Excel formulas for contractors.",
+ "card": "A 20% markup is a 16.7% margin. Both formulas side by side, a worked bid, a conversion table and the Excel formulas.",
+ "date": "2026-11-30",
+ "product": "estimate-bid-sheet-template",
+ "cta": "In the Estimate &amp; Bid Sheet you enter markup, overhead and profit percentages once, and the Summary sheet shows the total bid with its gross margin."}
+META-->
+<p>Markup and margin describe the same dollars of profit with two different percentages. Markup measures profit against your cost. Margin measures it against your price. Mix them up and a bid comes in lower than you meant it to.</p>
+
+<h2>The two formulas</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Markup</th><th>Margin</th></tr></thead>
+<tbody>
+<tr><td><strong>Measured against</strong></td><td>Cost</td><td>Price</td></tr>
+<tr><td><strong>Formula</strong></td><td>(Price - Cost) / Cost</td><td>(Price - Cost) / Price</td></tr>
+<tr><td><strong>Price from cost</strong></td><td>Cost x (1 + Markup)</td><td>Cost / (1 - Margin)</td></tr>
+<tr><td><strong>Upper limit</strong></td><td>None. Doubling cost is a 100% markup.</td><td>Always under 100% when cost is above zero.</td></tr>
+</tbody></table></div>
+<p>The accounting software company Xero describes the difference this way: "margin divides by revenue, while markup divides by cost."</p>
+
+<h2>One job, both numbers</h2>
+<p>A job has a direct cost of $8,000.00: burdened labor, materials, equipment and subs.</p>
+<ul>
+<li><strong>Add a 25% markup.</strong> Price = $8,000.00 x 1.25 = $10,000.00. Profit is $2,000.00. Margin = $2,000.00 / $10,000.00 = 20%.</li>
+<li><strong>Price for a 25% margin.</strong> Price = $8,000.00 / 0.75 = $10,666.67. Profit is $2,666.67. Markup = $2,666.67 / $8,000.00 = 33.3%.</li>
+</ul>
+<p>Same cost, same "25%", and the two prices are $666.67 apart. Whoever says "25 percent" has to say which one.</p>
+
+<h2>Conversion table</h2>
+<p>To turn one into the other, write the percentages as decimals:</p>
+<p class="formula">Margin = Markup / (1 + Markup)<br>Markup = Margin / (1 - Margin)</p>
+<div class="tbl"><table>
+<thead><tr><th class="n">Markup on cost</th><th class="n">Margin on price</th><th class="n">Price of an $8,000 job</th></tr></thead>
+<tbody>
+<tr><td class="n">10%</td><td class="n">9.1%</td><td class="n">$8,800.00</td></tr>
+<tr><td class="n">15%</td><td class="n">13.0%</td><td class="n">$9,200.00</td></tr>
+<tr><td class="n">20%</td><td class="n">16.7%</td><td class="n">$9,600.00</td></tr>
+<tr><td class="n">25%</td><td class="n">20.0%</td><td class="n">$10,000.00</td></tr>
+<tr><td class="n">30%</td><td class="n">23.1%</td><td class="n">$10,400.00</td></tr>
+<tr><td class="n">35%</td><td class="n">25.9%</td><td class="n">$10,800.00</td></tr>
+<tr><td class="n">40%</td><td class="n">28.6%</td><td class="n">$11,200.00</td></tr>
+<tr><td class="n">50%</td><td class="n">33.3%</td><td class="n">$12,000.00</td></tr>
+<tr><td class="n">60%</td><td class="n">37.5%</td><td class="n">$12,800.00</td></tr>
+<tr><td class="n">75%</td><td class="n">42.9%</td><td class="n">$14,000.00</td></tr>
+<tr><td class="n">100%</td><td class="n">50.0%</td><td class="n">$16,000.00</td></tr>
+</tbody></table></div>
+<p>Going the other way, when you know the margin you want:</p>
+<div class="tbl"><table>
+<thead><tr><th class="n">Margin you want</th><th class="n">Markup to use</th><th class="n">Price of an $8,000 job</th></tr></thead>
+<tbody>
+<tr><td class="n">10%</td><td class="n">11.1%</td><td class="n">$8,888.89</td></tr>
+<tr><td class="n">15%</td><td class="n">17.6%</td><td class="n">$9,411.76</td></tr>
+<tr><td class="n">20%</td><td class="n">25.0%</td><td class="n">$10,000.00</td></tr>
+<tr><td class="n">25%</td><td class="n">33.3%</td><td class="n">$10,666.67</td></tr>
+<tr><td class="n">30%</td><td class="n">42.9%</td><td class="n">$11,428.57</td></tr>
+<tr><td class="n">35%</td><td class="n">53.8%</td><td class="n">$12,307.69</td></tr>
+<tr><td class="n">40%</td><td class="n">66.7%</td><td class="n">$13,333.33</td></tr>
+<tr><td class="n">50%</td><td class="n">100.0%</td><td class="n">$16,000.00</td></tr>
+</tbody></table></div>
+
+<h2>What the mix-up costs over a year</h2>
+<p>Say your plan needs a 20% gross margin, and the bids go out with a 20% markup instead. On $500,000.00 of direct cost for the year:</p>
+<ul>
+<li>20% markup: revenue is $600,000.00 and gross profit is $100,000.00. The margin is 16.7%.</li>
+<li>20% margin: revenue is $625,000.00 and gross profit is $125,000.00.</li>
+</ul>
+<p>The work is the same and the crew is the same. The year ends $25,000.00 short of plan.</p>
+
+<h2>Where overhead fits</h2>
+<p>The margin in these examples is gross margin: price minus the direct cost of the job. Overhead still has to come out of it. Take the $10,000.00 job with $8,000.00 of direct cost and $2,000.00 of gross profit. If overhead runs 15% of revenue, that job owes $1,500.00 toward the office, trucks and insurance, and $500.00 is left. A 20% gross margin became a 5% net margin.</p>
+<p>That is the reason to set the target as a margin. When overhead is measured against revenue, margin is the number that compares with it directly. Markup is the tool for getting from cost to that price.</p>
+
+<h2>The Excel formulas</h2>
+<p>With cost in B2, markup in B3, margin in B4 and price in B5:</p>
+<div class="tbl"><table>
+<thead><tr><th>To get</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Price from a markup</td><td><code>=B2*(1+B3)</code></td></tr>
+<tr><td>Price from a margin</td><td><code>=B2/(1-B4)</code></td></tr>
+<tr><td>Markup on a price</td><td><code>=(B5-B2)/B2</code></td></tr>
+<tr><td>Margin on a price</td><td><code>=(B5-B2)/B5</code></td></tr>
+<tr><td>Margin from a markup</td><td><code>=B3/(1+B3)</code></td></tr>
+<tr><td>Markup from a margin</td><td><code>=B4/(1-B4)</code></td></tr>
+</tbody></table></div>
+<p>Format B3 and B4 as percentages. Before sending a bid, look at the margin line, not only the markup you typed.</p>
+<!--SOURCES-->
+<ul class="src">
+<li><a href="https://www.xero.com/us/glossary/margin-vs-markup/">Xero, Margin vs markup</a> (published July 23, 2026): definitions and both conversion formulas</li>
+<li>Every figure in the tables and examples was recomputed from the formulas before publishing.</li>
+</ul>
