@@ -5,12 +5,16 @@ The Hive 10000 project in Claude holds the same files under site-source/. Keep t
 
 Files
 - src.html: the home page source. Images are placeholders like {{IMG:hero-estimate}}.
-- build_pages.py: builds index.html, the six product pages, the guides (guides/index.html and one page per article), robots.txt, sitemap.xml and CNAME into dist/.
+- build_pages.py: builds index.html, the six product pages, the guides (guides/index.html and one page per article), the free download pages, robots.txt, sitemap.xml and CNAME into dist/, and copies assets/ and downloads/.
 - articles/: one file per guide. Each starts with a <!--META {json} META--> block (order, slug, kicker, h1, title, desc, card, date, product, cta), then the body HTML. A <!--SOURCES--> line marks where the sources list starts. The product field is a product slug from build_pages.py; the build takes the price and the Buy link from there, so an article never states a price. Added 2026-11-30.
+
+- free/: one file per free download page. Same META block as an article plus file, fileline, img, imgw, imgh and alt. The body has an intro (shown beside the picture), a <!--BODY--> line, the main text, a <!--SOURCES--> line and the sources. The build writes /<slug>.html, adds a card on the home page and the guides index, a line on the guides for the same product, and a sitemap entry. The Buy box on the page takes its price and link from the product list in build_pages.py. Added 2026-12-01.
+- make_free_co_form.py: writes Change_Order_Form_Free.xlsx (needs openpyxl). The built file is kept in the repo at downloads/Change_Order_Form_Free.xlsx and is served at /downloads/. Its picture, assets/free-change-order-form.jpg, is page 2 of the workbook printed to PDF by LibreOffice (the Example sheet), cropped and resized to 1000 px wide.
+- test_free_co_form.py: tests that workbook. Recalculates it in LibreOffice, checks the Example sheet against the expected values and 30 random sets of inputs against exact decimal arithmetic, and checks that each sheet prints on one page. Run it after any change to make_free_co_form.py: python3 test_free_co_form.py <file.xlsx> <empty work folder>
 
 How to build
 1. Make an empty folder outside the repo.
-2. Copy into it: _source/src.html, _source/build_pages.py, the _source/articles/ folder, the repo's assets/ folder and prompts-sample.pdf.
+2. Copy into it: _source/src.html, _source/build_pages.py, the _source/articles/ and _source/free/ folders, the repo's assets/ and downloads/ folders and prompts-sample.pdf.
 3. Run: python3 build_pages.py
 4. Compare dist/ with the repo root. Copy only the files that should change. Do not hand-edit the built HTML.
 5. Commit, push to main, then fetch the live pages and check them.
@@ -18,3 +22,5 @@ How to build
 Checked 2026-11-29: a build from these two files reproduced every HTML file, robots.txt, CNAME and the assets in the repo byte for byte. sitemap.xml differed only in the lastmod date.
 
 Folders that start with an underscore are left out of the published site by GitHub Pages (Jekyll default). Not confirmed by fetching the live site.
+
+Checked 2026-12-01: before any change, a build from _source reproduced the deployed site byte for byte except the sitemap dates. After the changes of that day every older page equals the deployed page once three additions are removed: the small-phone header rule in the style block, the footer link to the free form, and the free-form card or line on the home page, the guides index and the change order guide.

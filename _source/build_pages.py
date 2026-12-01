@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the multi-page Hive10000 site into ./dist : index.html, one page per product, robots.txt, sitemap.xml, assets/."""
+"""Build the multi-page Hive10000 site into ./dist : index.html, one page per product, guides, free download pages, robots.txt, sitemap.xml, assets/, downloads/."""
 import re, os, shutil, json, html, datetime, base64
 HERE=os.path.dirname(os.path.abspath(__file__)); DIST=os.path.join(HERE,'dist')
 src=open(os.path.join(HERE,'src.html'),encoding='utf-8').read()
@@ -7,6 +7,7 @@ TODAY=datetime.date.today().isoformat()
 shutil.rmtree(DIST,ignore_errors=True); os.makedirs(os.path.join(DIST,'assets'))
 for f in os.listdir(os.path.join(HERE,'assets')): shutil.copy(os.path.join(HERE,'assets',f),os.path.join(DIST,'assets',f))
 shutil.copy(os.path.join(HERE,'prompts-sample.pdf'),os.path.join(DIST,'prompts-sample.pdf'))
+if os.path.isdir(os.path.join(HERE,'downloads')): shutil.copytree(os.path.join(HERE,'downloads'),os.path.join(DIST,'downloads'))  # free files, served at /downloads/
 
 def inline(s): # home page keeps images inline so it stays one self-contained file
     return re.sub(r"\{\{IMG:([\w-]+)\}\}",lambda m:"data:image/jpeg;base64,"+base64.b64encode(open(os.path.join(HERE,'assets',m.group(1)+'.jpg'),'rb').read()).decode(),s)
@@ -60,6 +61,23 @@ if os.path.isdir(ADIR):
         ARTICLES.append(a)
     ARTICLES.sort(key=lambda a:a['order'])
     os.makedirs(os.path.join(DIST,'guides'))
+# Free downloads. Each file in free/ starts with a META block like an article. The body has three parts:
+# intro (beside the picture), then <!--BODY-->, then the main text, then <!--SOURCES--> and the sources list.
+# The file itself lives in downloads/ and its picture in assets/. The product field names the paid workbook it leads to.
+FREE=[]
+FDIR=os.path.join(HERE,'free')
+if os.path.isdir(FDIR):
+    for f in sorted(os.listdir(FDIR)):
+        if not f.endswith('.html'): continue
+        raw=open(os.path.join(FDIR,f),encoding='utf-8').read()
+        m=re.match(r'\s*<!--META\s*(\{.*?\})\s*META-->\s*',raw,re.S); assert m,f
+        x=json.loads(m.group(1)); x['body']=raw[m.end():].strip()
+        for k in ('order','slug','kicker','h1','title','desc','card','date','product','file','fileline','img','imgw','imgh','alt','cta'): assert k in x,(f,k)
+        assert x['body'].count('<!--BODY-->')==1 and x['body'].count('<!--SOURCES-->')==1,f
+        assert os.path.isfile(os.path.join(HERE,'downloads',x['file'])),x['file']
+        assert os.path.isfile(os.path.join(HERE,'assets',x['img']+'.jpg')),x['img']
+        FREE.append(x)
+    FREE.sort(key=lambda x:x['order'])
 def guide_links(arts): return ''.join(f'<a href="/guides/{a["slug"]}.html">{html.escape(a["h1"])}<span>Guide</span></a>' for a in arts)
 def card_parts(c):
     name=re.search(r'<h3>(.*?)</h3>',c).group(1)
@@ -228,7 +246,7 @@ ARTICLE_CSS='''<style>
 </style>'''
 ART_DISC='This guide was written with the assistance of AI tools and checked against the sources listed. Rates and rules change; confirm any figure before relying on it. Not accounting, legal or tax advice.'
 def long_date(d): x=datetime.date.fromisoformat(d); return f"{x.strftime('%B')} {x.day}, {x.year}"
-def head(title,desc,url,img,ld,ogtype):
+def head(title,desc,url,img,ld,ogtype,extra=''):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
@@ -239,7 +257,7 @@ def head(title,desc,url,img,ld,ogtype):
 {icon}
 {fonts}<script type="application/ld+json">{json.dumps(ld)}</script>
 {style}
-{ARTICLE_CSS}
+{ARTICLE_CSS}{extra}
 </head><body>
 {sprite}{header_p}
 '''
@@ -251,6 +269,7 @@ for a in ARTICLES:
     ld={"@context":"https://schema.org","@type":"Article","headline":a['h1'],"description":a['desc'],"datePublished":a['date'],"dateModified":a.get('updated',a['date']),"author":org,"publisher":org,"mainEntityOfPage":url,"image":img}
     text,sources=a['body'].split('<!--SOURCES-->')
     more=guide_links([o for o in ARTICLES if o is not a])
+    free_line=''.join(f'<p style="margin-top:16px;font-size:15.5px;color:var(--ink-2)">Also on this site: <a href="/{x["slug"]}.html" style="color:var(--navy-700);font-weight:700">{html.escape(x["h1"])}</a>. Direct download, no email.</p>\n' for x in FREE if x['product']==a['product'])
     open(os.path.join(DIST,'guides',a['slug']+'.html'),'w',encoding='utf-8').write(head(a['title'],a['desc'],url,img,ld,'article')+f'''<main><article class="art"><div class="wrap"><div class="col">
 <div class="crumb"><a href="/">Hive10000</a> / <a href="/guides/">Guides</a></div>
 <span class="kicker">{a['kicker']}</span>
@@ -262,7 +281,7 @@ for a in ARTICLES:
 <div class="cta"><h2>{pname}</h2>
 <p>{a['cta']} Excel workbook, no macros, one-time purchase.</p>
 <div class="row"><div class="price"><b>${p['price']}</b><span>one-time</span></div><a class="btn btn-navy" href="{buy}">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="more" href="/{p['slug']}.html">See what is in the workbook</a></div></div>
-<div class="body"><h2>Sources</h2>
+{free_line}<div class="body"><h2>Sources</h2>
 {sources.strip()}
 </div>
 <p class="disc">{ART_DISC}</p>
@@ -276,6 +295,7 @@ if ARTICLES:
     gd='Plain how-to guides for small trades contractors: labor burden, markup versus margin, change order logs. Worked examples with the numbers shown and sources listed.'
     ld={"@context":"https://schema.org","@type":"CollectionPage","name":"Hive10000 Guides","description":gd,"url":url}
     items=''.join(f'<a href="/guides/{a["slug"]}.html"><i>{a["kicker"]}</i><b>{html.escape(a["h1"])}</b><span>{a["card"]}</span></a>' for a in ARTICLES)
+    items+=''.join(f'<a href="/{x["slug"]}.html"><i>{x["kicker"]}</i><b>{html.escape(x["h1"])}</b><span>{x["card"]}</span></a>' for x in FREE)
     open(os.path.join(DIST,'guides','index.html'),'w',encoding='utf-8').write(head(gt,gd,url,'https://hive10000.com/assets/hero-estimate.jpg',ld,'website')+f'''<main><section class="art"><div class="wrap"><div class="col">
 <div class="crumb"><a href="/">Hive10000</a> / Guides</div>
 <span class="kicker">Guides</span>
@@ -287,11 +307,56 @@ if ARTICLES:
 {footer_p}
 </body></html>''')
     urls.insert(urls.index('https://hive10000.com/contractor-book-of-prompts.html')+1,url)
+# free downloads: one page per file in free/
+FREE_CSS='''<style>
+@media (max-width:900px){.pp-grid.fr>div:first-child{order:2}}
+.pp-grid.fr .shotbig{max-width:620px}
+.pp-grid.fr .kicker{margin-bottom:12px}
+@media (max-width:520px){.art th,.art td{padding:9px 9px;font-size:14px}}
+</style>'''
+FREE_DISC='This form was built with the assistance of AI tools and reviewed for formula accuracy. Sample data is fictional. Free to use and change inside your own business; do not resell or republish the file. Not accounting, legal or tax advice.'
+for x in FREE:
+    p,c=PBY[x['product']]; pname=card_parts(c)[0]
+    url=f"https://hive10000.com/{x['slug']}.html"; buy=f"https://hive10000.gumroad.com/l/{p['gum']}"; img=f"https://hive10000.com/assets/{x['img']}.jpg"
+    org={"@type":"Organization","name":"Hive10000","url":"https://hive10000.com/"}
+    ld={"@context":"https://schema.org","@type":"WebPage","name":x['h1'],"description":x['desc'],"url":url,"datePublished":x['date'],"dateModified":x.get('updated',x['date']),"primaryImageOfPage":img,"publisher":org}
+    intro,rest=x['body'].split('<!--BODY-->'); text,sources=rest.split('<!--SOURCES-->')
+    rel=guide_links([a for a in ARTICLES if a['product']==x['product']])
+    open(os.path.join(DIST,x['slug']+'.html'),'w',encoding='utf-8').write(head(x['title'],x['desc'],url,img,ld,'website',EXTRA_CSS+FREE_CSS)+f'''<main><section class="pp"><div class="wrap">
+<div class="crumb"><a href="/">Hive10000</a> / <a href="/#templates">Templates</a> / {html.escape(x['h1'])}</div>
+<div class="pp-grid fr">
+<div><div class="shotbig"><img src="/assets/{x['img']}.jpg" width="{x['imgw']}" height="{x['imgh']}" alt="{html.escape(x['alt'])}"></div></div>
+<div>
+<span class="kicker">{x['kicker']}</span>
+<h1>{html.escape(x['h1'])}</h1>
+<div class="file">{x['fileline']}</div>
+<div class="buybox"><div class="price"><b>Free</b><span>no email</span></div><a class="btn btn-navy" href="/downloads/{x['file']}" download>Download the Excel file <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+<ul class="fine"><li><svg aria-hidden="true"><use href="#chk"/></svg>Direct download, no sign-up</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Prints on one US Letter page</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Standard .xlsx, no macros</li></ul>
+<div class="copy">{intro.strip()}</div>
+</div></div>
+</div></section>
+<article class="art" style="padding-top:0"><div class="wrap"><div class="col">
+<div class="body" style="margin-top:0">
+{text.strip()}
+</div>
+<div class="cta"><h2>{pname}</h2>
+<p>{x['cta']} Excel workbook, no macros, one-time purchase.</p>
+<div class="row"><div class="price"><b>${p['price']}</b><span>one-time</span></div><a class="btn btn-navy" href="{buy}">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="more" href="/{p['slug']}.html">See what is in the workbook</a></div></div>
+<div class="body"><h2>Sources</h2>
+{sources.strip()}
+</div>
+<p class="disc">{FREE_DISC}</p>
+{'<div class="body"><h2>Guides</h2></div><div class="others">'+rel+'</div>' if rel else ''}
+</div></div></article></main>
+{footer_p}
+</body></html>''')
+    urls.insert(urls.index('https://hive10000.com/contractor-book-of-prompts.html')+1,url)
 # home page: add "Full details" links on each card and the prompt block, then inline images
 home=src
 if ARTICLES:
     a='<!-- FAQ -->'; assert home.count(a)==1
     items=''.join(f'<a href="/guides/{g["slug"]}.html" style="display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);text-decoration:none;color:var(--ink)"><b style="display:block;font-size:18px;letter-spacing:-.01em;line-height:1.25">{html.escape(g["h1"])}</b><span style="display:block;color:var(--ink-2);font-size:15px;margin-top:6px">{g["card"]}</span></a>' for g in ARTICLES)
+    items+=''.join(f'<a href="/{x["slug"]}.html" style="display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);text-decoration:none;color:var(--ink)"><i style="display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-700);margin-bottom:6px">{x["kicker"]}</i><b style="display:block;font-size:18px;letter-spacing:-.01em;line-height:1.25">{html.escape(x["h1"])}</b><span style="display:block;color:var(--ink-2);font-size:15px;margin-top:6px">{x["card"]}</span></a>' for x in FREE)
     home=home.replace(a,f'''<!-- GUIDES (built from _source/articles by build_pages.py) -->
 <section class="section" id="guides" aria-labelledby="g-h" style="background:var(--paper-2);border-top:1px solid var(--line)">
   <div class="wrap">
