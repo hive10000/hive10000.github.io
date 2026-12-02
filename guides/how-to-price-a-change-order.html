@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price a Change Order: Cost, Markup and Schedule Days | Hive10000</title>
+<meta name="description" content="How a contractor prices a change order: direct cost line by line, the markup the contract allows, schedule days and credits, with a worked example.">
+<link rel="canonical" href="https://hive10000.com/guides/how-to-price-a-change-order.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Hive10000"><meta property="og:title" content="How to Price a Change Order: Cost, Markup and Schedule Days | Hive10000"><meta property="og:description" content="How a contractor prices a change order: direct cost line by line, the markup the contract allows, schedule days and credits, with a worked example."><meta property="og:url" content="https://hive10000.com/guides/how-to-price-a-change-order.html"><meta property="og:image" content="https://hive10000.com/assets/p-changeorder.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12263F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpolygon points='120,0 224,60 224,180 120,240 16,180 16,60' fill='%231E3A5F'/%3E%3Cpolygon points='86,70 110,84 110,112 86,126 62,112 62,84' fill='%23F6B21B'/%3E%3Cpolygon points='154,70 178,84 178,112 154,126 130,112 130,84' fill='%23F6B21B'/%3E%3Cpolygon points='86,114 110,128 110,156 86,170 62,156 62,128' fill='%23F6B21B'/%3E%3Cpolygon points='154,114 178,128 178,156 154,170 130,156 130,128' fill='%23F6B21B'/%3E%3Crect x='100' y='110' width='40' height='20' fill='%23F6B21B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to price a change order: cost, markup and schedule days", "description": "How a contractor prices a change order: direct cost line by line, the markup the contract allows, schedule days and credits, with a worked example.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "author": {"@type": "Organization", "name": "Hive10000", "url": "https://hive10000.com/"}, "publisher": {"@type": "Organization", "name": "Hive10000", "url": "https://hive10000.com/"}, "mainEntityOfPage": "https://hive10000.com/guides/how-to-price-a-change-order.html", "image": "https://hive10000.com/assets/p-changeorder.jpg"}</script>
+<style>
+:root{
+  --navy-950:#0A1628;
+  --navy-900:#0E1D33;
+  --navy-800:#12263F;
+  --navy-700:#1E3A5F;
+  --navy-600:#2C4C78;
+  --amber:#F6B21B;
+  --amber-600:#E09B10;
+  --amber-700:#D98E00;
+  --paper:#F7F5EF;
+  --paper-2:#EFEBE1;
+  --white:#FFFFFF;
+  --ink:#14213D;
+  --ink-2:#3C4A5E;
+  --ink-3:#5A6B80;
+  --line:#DCD8CE;
+  --cell-yellow:#FFF7CC;
+  --cell-blue:#1F45D1;
+  --green:#157A3A;
+  --red:#C0392B;
+  --radius:14px;
+  --shadow-lg:0 30px 60px -20px rgba(10,22,40,.45), 0 12px 24px -12px rgba(10,22,40,.25);
+  --shadow-md:0 14px 30px -14px rgba(10,22,40,.28);
+  --max:1180px;
+  --gutter:clamp(16px, 4vw, 40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:800}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-700)}
+.kicker::before{content:"";width:14px;height:16px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.dark .kicker{color:var(--amber)}
+.h2{font-size:clamp(30px,4.2vw,46px);margin-top:12px;max-width:22ch}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:60ch;margin-top:16px}
+.dark .lede{color:#B9C4D4}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn-amber{background:var(--amber);color:var(--navy-900);box-shadow:0 10px 24px -10px rgba(246,178,27,.7)}
+.btn-amber:hover{background:#FFC43A;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(246,178,27,.8)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--white);transform:translateY(-2px)}
+.btn-navy{background:var(--navy-800);color:var(--white)}
+.btn-navy:hover{background:var(--navy-700);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--navy-800);border-color:var(--navy-800)}
+.btn-outline:hover{background:var(--navy-800);color:var(--white);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,29,51,.92);backdrop-filter:saturate(160%) blur(10px);-webkit-backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--white)}
+.logo svg{height:36px;width:auto}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#D6DEEA;text-decoration:none;font-weight:600;font-size:15px;transition:color .15s}
+.nav-links a:hover{color:var(--amber)}
+.nav .btn{padding:10px 16px;font-size:14px}
+@media (max-width:860px){.nav-links{display:none}}
+@media (max-width:400px){.nav .wrap{gap:10px}.nav .btn{padding:9px 11px;font-size:13px}.nav .logo svg{height:30px}}
+@media (max-width:345px){.nav .wrap{gap:8px}.nav .btn{padding:8px 9px;font-size:12px}.nav .logo svg{height:26px}}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(160deg,var(--navy-700) 0%,var(--navy-800) 38%,var(--navy-950) 100%);color:var(--white);overflow:hidden;isolation:isolate}
+.hero .honey{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:1;pointer-events:none}
+.hero .glow{position:absolute;z-index:-1;width:70vw;height:70vw;max-width:900px;max-height:900px;right:-20vw;top:-25vw;border-radius:50%;background:radial-gradient(closest-side,rgba(246,178,27,.22),rgba(246,178,27,0));pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(64px,9vw,120px)}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px 7px 9px;border-radius:999px;font-size:13px;font-weight:600;color:#E6ECF5}
+.hero-pill b{display:inline-grid;place-items:center;background:var(--amber);color:var(--navy-900);font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:900;letter-spacing:-.035em;line-height:.98;margin-top:22px}
+.hero h1 .amber{color:var(--amber)}
+.hero h1 .dim{color:#8FA3BF}
+.hero .sub{font-size:clamp(17px,1.5vw,21px);color:#C5D0DF;max-width:52ch;margin-top:22px;line-height:1.55}
+.hero .sub strong{color:var(--white);font-weight:700}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:#AFBDD0;font-weight:500}
+.hero .proof li{display:flex;align-items:center;gap:8px}
+.hero .proof svg{width:16px;height:16px;color:var(--amber)}
+
+/* Sheet mock */
+.mock{position:relative;perspective:1600px}
+.mock .tags{display:contents}
+.mock-win{position:relative;background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;transform:rotateY(-7deg) rotateX(3deg);transform-origin:center;border:1px solid rgba(255,255,255,.2);transition:transform .5s ease}
+.mock:hover .mock-win{transform:rotateY(-3deg) rotateX(1deg)}
+.mock-bar{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:#E9ECF1;border-bottom:1px solid #D5DAE2}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#C9CFD8}
+.mock-bar i:nth-child(1){background:#F26B5B}.mock-bar i:nth-child(2){background:#F6B21B}.mock-bar i:nth-child(3){background:#45C26C}
+.mock-bar span{margin-left:auto;font-size:11px;font-weight:600;color:#5A6B80;letter-spacing:.02em;background:#fff;padding:3px 10px;border-radius:6px;border:1px solid #D5DAE2}
+.mock-fx{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;background:#F8F9FB;border-bottom:1px solid #E1E5EB;font-size:11px;color:#3C4A5E;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mock-fx b{background:#fff;border:1px solid #D5DAE2;padding:2px 8px;border-radius:4px;color:var(--navy-800);font-weight:700}
+.mock-fx em{font-style:normal;color:var(--ink-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock-win img{width:100%}
+.tag{position:absolute;background:var(--navy-900);color:var(--white);font-size:13px;font-weight:600;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12)}
+.tag .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
+.tag-1{left:-28px;top:34%}
+.tag-2{right:-22px;bottom:22%}
+.tag-1 .sw{background:var(--cell-yellow)}
+.tag-2 .sw{background:#fff}
+.tag-2 code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--amber);font-size:12px}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+  .mock-win{transform:none}
+  .mock:hover .mock-win{transform:none}
+  .mock{display:flex;flex-direction:column;gap:12px;max-width:640px}
+  .tag{position:static}
+  .mock .tags{display:flex;flex-wrap:wrap;gap:10px}
+}
+@media (max-width:520px){.tag{font-size:12px;padding:8px 11px}.tag-2 code{font-size:11px}}
+
+/* Trades strip */
+.trades{background:var(--navy-950);color:var(--white);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.trades .wrap{display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.trades .lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.trades ul{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:700;font-size:15px;letter-spacing:.01em;color:#DCE4EF}
+.trades li{display:flex;align-items:center;gap:9px}
+.trades li::before{content:"";width:9px;height:10px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.9}
+.trades .tail{margin-left:auto;font-size:14px;color:#8FA3BF}
+@media (max-width:760px){.trades .tail{margin-left:0}}
+
+/* Sections */
+.section{padding:clamp(64px,8vw,112px) 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#C9C3B5}
+.card .shot{position:relative;aspect-ratio:16/10;background:#E9ECF1;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transform:scale(1.001);transition:transform .5s ease}
+.card:hover .shot img{transform:scale(1.03)}
+.card .shot .num{position:absolute;left:12px;top:12px;width:34px;height:38px;display:grid;place-items:center;background:var(--navy-800);color:var(--amber);font-weight:800;font-size:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1;gap:14px}
+.card h3{font-size:21px;letter-spacing:-.015em}
+.card .file{font-size:12.5px;color:var(--ink-3);font-weight:600;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:4px}
+.bul{display:grid;gap:8px;color:var(--ink-2);font-size:15px}
+.bul li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.bul li::before{content:"";flex:none;margin-top:7px;width:8px;height:9px;background:var(--amber-600);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.price{display:flex;flex-direction:column;line-height:1}
+.price b{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.price span{font-size:12px;color:var(--ink-3);font-weight:600;margin-top:4px}
+.card .btn{padding:12px 18px;font-size:15px}
+details.inside{border-top:1px solid var(--line);margin:0 -22px -20px;padding:0 22px}
+details.inside summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-weight:700;font-size:14px;color:var(--navy-700);user-select:none}
+details.inside summary::-webkit-details-marker{display:none}
+details.inside summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--navy-700);border-bottom:2px solid var(--navy-700);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.inside[open] summary::after{transform:rotate(-135deg)}
+details.inside .in{padding:0 0 20px;font-size:14.5px;color:var(--ink-2)}
+details.inside .in p{margin-bottom:12px}
+details.inside .in ul{display:grid;gap:6px}
+details.inside .in li{padding-left:16px;position:relative}
+details.inside .in li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--navy-700);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card.bundle{background:linear-gradient(160deg,var(--navy-700),var(--navy-900));color:var(--white);border-color:var(--navy-700);grid-column:span 1}
+.card.bundle .honeycell{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.card.bundle .body{position:relative;padding:26px 24px 24px}
+.card.bundle .bul{color:#C9D3E1}
+.card.bundle .bul li::before{background:var(--amber)}
+.card.bundle .price span{color:#AFBDD0}
+.card.bundle .buy{border-top-color:rgba(255,255,255,.18)}
+.card.bundle .save{display:inline-flex;align-self:flex-start;background:var(--amber);color:var(--navy-900);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.card.bundle h3{font-size:26px}
+.card.bundle .stack{display:grid;gap:6px;margin-top:4px}
+.card.bundle .stack span{display:flex;align-items:center;gap:10px;font-size:14px;color:#E1E8F2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:8px 12px;border-radius:8px}
+.card.bundle .stack span::before{content:"";width:10px;height:11px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card.bundle details.inside{border-top-color:rgba(255,255,255,.18)}
+.card.bundle details.inside summary{color:var(--amber)}
+.card.bundle details.inside summary::after{border-color:var(--amber)}
+.card.bundle details.inside .in{color:#C9D3E1}
+.card.bundle details.inside .in li::before{background:var(--amber)}
+.fine{margin-top:28px;font-size:14px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 28px}
+.fine li{display:flex;gap:8px;align-items:center}
+.fine svg{width:16px;height:16px;color:var(--green)}
+
+/* Prompt book feature */
+.pb{margin-top:26px;display:grid;grid-template-columns:1.25fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm,0 1px 2px rgba(16,32,56,.06))}
+.pb .pb-img{background:linear-gradient(135deg,#0B1A2F,#1E3A5F);display:flex;align-items:center}
+.pb .pb-img img{width:100%;height:auto;display:block}
+.pb .pb-body{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.pb .pb-tag{align-self:flex-start;background:var(--amber);color:var(--navy-900);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.pb h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.015em}
+.pb p{color:var(--ink-2);font-size:15.5px}
+.pb .pb-buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.pb .sample{color:var(--navy-700);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.pb{grid-template-columns:1fr}}
+
+/* How it works */
+.how{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;position:relative}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:28px 26px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);transition:transform .22s ease,box-shadow .22s ease}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.step .n{width:54px;height:60px;display:grid;place-items:center;background:var(--navy-800);color:var(--amber);font-weight:900;font-size:22px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:18px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--ink-2);font-size:15.5px}
+.step .meta{margin-top:16px;font-size:13px;font-weight:600;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.step .meta svg{width:15px;height:15px;color:var(--amber-700)}
+
+/* Color system */
+.colors{background:var(--navy-900);color:var(--white)}
+.colors .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:900px){.colors .wrap{grid-template-columns:1fr}}
+.legend{display:grid;gap:14px;margin-top:28px}
+.legend li{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:16px 18px;border-radius:12px}
+.legend .sw{flex:none;width:46px;height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.25);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace}
+.legend .sw.y{background:var(--cell-yellow);color:var(--cell-blue)}
+.legend .sw.w{background:#fff;color:#111}
+.legend .sw.g{background:#fff;color:var(--green)}
+.legend b{display:block;font-size:16px;margin-bottom:2px}
+.legend p{font-size:14.5px;color:#B9C4D4}
+.sheet{background:#fff;color:#111;border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;font-size:13.5px;border:1px solid rgba(255,255,255,.2)}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sheet th,.sheet td{border:1px solid #D5D9E0;padding:8px 10px;text-align:left;height:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet thead th{background:#EEF1F5;color:#5A6B80;font-weight:600;font-size:11px;text-align:center;height:26px;padding:3px}
+.sheet td.rh{background:#EEF1F5;color:#5A6B80;font-size:11px;text-align:center;width:34px;padding:3px;font-weight:600}
+.sheet th.col-a{width:34px}
+.sheet .hdr td{background:var(--navy-700);color:#fff;font-weight:700}
+.sheet td.y{background:var(--cell-yellow);color:var(--cell-blue);text-align:right;font-weight:500}
+.sheet td.y.l{text-align:left}
+.sheet td.f{text-align:right;color:#111;position:relative;cursor:help}
+.sheet td.f.b{font-weight:800}
+.sheet td.g{color:var(--green);text-align:left}
+.sheet td.f[data-fx]:hover::after{content:attr(data-fx);position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;background:var(--navy-900);color:var(--amber);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600}
+.sheet .fxbar{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;background:#F8F9FB;border-bottom:1px solid #E1E5EB;font-size:12px;color:#3C4A5E;font-family:ui-monospace,Menlo,Consolas,monospace}
+.sheet .fxbar b{background:#fff;border:1px solid #D5DAE2;padding:2px 8px;border-radius:4px;color:var(--navy-800)}
+.sheet .fxbar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hint{margin-top:12px;font-size:13px;color:#8FA3BF;display:flex;align-items:center;gap:8px}
+.hint svg{width:14px;height:14px;color:var(--amber)}
+@media (max-width:560px){.sheet{font-size:12px}.sheet th,.sheet td{padding:6px 7px;height:34px}.sheet .cc{display:none}.sheet col:nth-child(4){width:16%!important}.sheet col:nth-child(2){width:30%!important}}
+
+/* Newsletter */
+.alerts{position:relative;background:linear-gradient(135deg,var(--amber) 0%,#F5A500 60%,var(--amber-700) 100%);color:var(--navy-900);overflow:hidden}
+.alerts .honey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.alerts .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+@media (max-width:900px){.alerts .wrap{grid-template-columns:1fr}}
+.alerts .kicker{color:var(--navy-800)}
+.alerts .kicker::before{background:var(--navy-800)}
+.alerts h2{font-size:clamp(32px,4.6vw,54px);max-width:14ch}
+.alerts .lede{color:#3A2E05;max-width:48ch}
+.alerts .free{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--navy-900);color:var(--amber);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:7px}
+.alerts .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.alerts .chips span{background:rgba(14,29,51,.1);border:1px solid rgba(14,29,51,.22);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.form-card{background:var(--white);color:var(--ink);border-radius:16px;padding:28px;box-shadow:var(--shadow-lg)}
+.form-card h3{font-size:22px;margin-bottom:6px}
+.form-card .sub{font-size:14.5px;color:var(--ink-2);margin-bottom:20px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+.field input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);border-radius:10px;background:#FBFAF7;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field input:focus{outline:none;border-color:var(--navy-700);box-shadow:0 0 0 4px rgba(30,58,95,.15);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 130px;gap:12px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.form-card .btn{width:100%;margin-top:4px}
+.form-card .note{margin-top:14px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.form-msg{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;font-size:15px;font-weight:600}
+.form-msg.ok{display:block;background:#E8F6EC;color:#13582B;border:1px solid #BFE3CA}
+.form-msg.err{display:block;background:#FDECEA;color:#8B2A20;border:1px solid #F5C6C0}
+.form-done{display:none;text-align:center;padding:24px 8px}
+.form-done svg{width:56px;height:56px;color:var(--green);margin:0 auto 12px}
+.form-done h3{font-size:24px}
+.form-done p{color:var(--ink-2);margin-top:8px;font-size:15px}
+
+/* FAQ */
+.faq-list{margin-top:36px;border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.01em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy-800);background-image:linear-gradient(var(--amber),var(--amber)),linear-gradient(var(--amber),var(--amber));background-size:12px 2px,2px 12px;background-position:center;background-repeat:no-repeat;transition:transform .2s}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list .a{padding:0 0 24px;color:var(--ink-2);max-width:72ch;font-size:16px}
+.faq-list .a p+p{margin-top:10px}
+.faq-list a{color:var(--navy-700);font-weight:600}
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr}}
+.faq-side{position:sticky;top:92px}
+.faq-side .contact{margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:15px;color:var(--ink-2)}
+.faq-side .contact b{display:block;color:var(--ink);margin-bottom:6px}
+.faq-side .contact a{color:var(--navy-700);font-weight:700;text-decoration:none;word-break:break-all}
+@media (max-width:900px){.faq-side{position:static}}
+
+/* Legal */
+.legal{background:var(--white);border-top:1px solid var(--line)}
+.legal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+@media (max-width:860px){.legal .wrap{grid-template-columns:1fr}}
+.legal h2{font-size:24px;margin-bottom:14px}
+.legal h3{font-size:15px;margin:18px 0 6px;letter-spacing:0}
+.legal p{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.legal p+p{margin-top:8px}
+.legal .upd{font-size:12.5px;color:var(--ink-3);margin-top:16px}
+
+/* Footer */
+footer{background:var(--navy-950);color:#AFBDD0;padding:52px 0 32px}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+@media (max-width:760px){footer .top{grid-template-columns:1fr}}
+footer .logo svg{height:40px}
+footer p{font-size:14.5px;margin-top:14px;max-width:46ch}
+footer h4{color:var(--white);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+footer ul{display:grid;gap:9px;font-size:15px}
+footer a{color:#D6DEEA;text-decoration:none}
+footer a:hover{color:var(--amber)}
+footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:24px;font-size:13.5px}
+footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .btn,.card,.step,.mock-win,.card .shot img{transition:none}
+}
+</style>
+<style>
+.art{padding:clamp(28px,5vw,64px) 0}
+.art .col{max-width:780px}
+.art .crumb{font-size:14px;color:var(--ink-3);margin-bottom:18px}.art .crumb a{color:var(--navy-700);font-weight:600;text-decoration:none}
+.art h1{font-size:clamp(29px,4.2vw,44px);letter-spacing:-.02em;line-height:1.1;margin-top:12px}
+.art .meta{font-size:14px;color:var(--ink-3);margin-top:14px}
+.art .body{margin-top:22px;color:var(--ink-2);font-size:17px;line-height:1.65}
+.art .body p{margin-top:16px}
+.art .body h2{font-size:clamp(22px,2.6vw,27px);color:var(--ink);margin-top:42px;line-height:1.2}
+.art .body h3{font-size:19px;color:var(--ink);margin-top:28px;line-height:1.25;letter-spacing:-.01em}
+.art .body ul,.art .body ol{margin-top:14px;padding-left:24px;display:grid;gap:9px}
+.art .body ul{list-style:disc}.art .body ol{list-style:decimal}
+.art .body li::marker{color:var(--amber-700);font-weight:700}
+.art .body a{color:var(--navy-700);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+.art .body strong{color:var(--ink)}
+.art .tbl{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.art table.wide{min-width:760px}
+.art .swipe{display:none}
+@media (max-width:820px){.art .swipe{display:block;font-size:13px;color:var(--ink-3);margin-top:8px}}
+.art th,.art td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.art tbody tr:last-child td{border-bottom:0}
+.art thead th{background:var(--navy-800);color:var(--white);font-size:13px;font-weight:700;letter-spacing:.01em}
+.art .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.art tr.tot td{font-weight:800;color:var(--ink);background:var(--paper)}
+.art code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--ink)}
+.art .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--amber);padding:12px 16px;border-radius:8px;color:var(--ink);overflow-x:auto}
+.art .cta{margin-top:40px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow-md)}
+.art .cta h2{font-size:21px;margin:0}
+.art .cta p{margin-top:8px;font-size:15.5px;color:var(--ink-2)}
+.art .cta .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:16px}
+.art .cta .more{color:var(--navy-700);font-weight:700;font-size:14.5px}
+.art .src{font-size:14.5px}
+.art .disc{margin-top:22px;color:var(--ink-3);font-size:14px}
+.art .others{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.art .others a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--white);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.art .others a span{display:block;font-weight:500;color:var(--ink-3);font-size:13px;margin-top:3px}
+.art .glist{display:grid;gap:14px;margin-top:28px}
+.art .glist a{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);text-decoration:none;color:var(--ink)}
+.art .glist a:hover{border-color:#C9C3B5;box-shadow:var(--shadow-md)}
+.art .glist b{display:block;font-size:19px;letter-spacing:-.01em;line-height:1.25;margin-top:6px}
+.art .glist span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:6px}
+.art .glist i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-700)}
+.rv{opacity:1!important;transform:none!important}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6B21B"/><stop offset="1" stop-color="#D98E00"/></linearGradient>
+    <linearGradient id="g-navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A5F"/><stop offset="1" stop-color="#12263F"/></linearGradient>
+    <linearGradient id="g-navy-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4C78"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 240 240">
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="url(#g-navy)"/>
+      <polygon points="86,70 110,84 110,112 86,126 62,112 62,84" fill="url(#g-amber)"/>
+      <polygon points="154,70 178,84 178,112 154,126 130,112 130,84" fill="url(#g-amber)"/>
+      <polygon points="86,114 110,128 110,156 86,170 62,156 62,128" fill="url(#g-amber)"/>
+      <polygon points="154,114 178,128 178,156 154,170 130,156 130,128" fill="url(#g-amber)"/>
+      <rect x="100" y="110" width="40" height="20" fill="url(#g-amber)"/>
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#2C4C78" stroke-width="3"/>
+    </symbol>
+    <symbol id="mark-dark" viewBox="0 0 240 240">
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="url(#g-navy-light)"/>
+      <polygon points="86,70 110,84 110,112 86,126 62,112 62,84" fill="url(#g-amber)"/>
+      <polygon points="154,70 178,84 178,112 154,126 130,112 130,84" fill="url(#g-amber)"/>
+      <polygon points="86,114 110,128 110,156 86,170 62,156 62,128" fill="url(#g-amber)"/>
+      <polygon points="154,114 178,128 178,156 154,170 130,156 130,128" fill="url(#g-amber)"/>
+      <rect x="100" y="110" width="40" height="20" fill="url(#g-amber)"/>
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#5C7CA8" stroke-width="3"/>
+    </symbol>
+    <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(1.6)">
+      <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L56 80 L56 112 M28 64 L0 80 L0 112" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </pattern>
+    <symbol id="chk" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/#top" aria-label="Hive10000 home">
+      <svg viewBox="0 0 1200 320" role="img" aria-label="Hive10000, Tools for the Trades">
+        <use href="#mark-dark" x="60" y="40" width="240" height="240"/>
+        <text x="330" y="178" font-family="Inter Display, Inter, Arial, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#FFFFFF">HIVE<tspan fill="#F6B21B">10000</tspan></text>
+        <text x="336" y="238" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="9" fill="#8FA3BF">TOOLS FOR THE TRADES</text>
+      </svg>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/#templates">Templates</a>
+      <a href="/#prompts">Prompt book</a>
+      <a href="/#how">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-amber" href="https://hive10000.gumroad.com/l/jegjor">Get the Office Pack, $59</a>
+  </div>
+</header>
+<main><article class="art"><div class="wrap"><div class="col">
+<div class="crumb"><a href="/">Hive10000</a> / <a href="/guides/">Guides</a></div>
+<span class="kicker">Change orders</span>
+<h1>How to price a change order: cost, markup and schedule days</h1>
+<div class="meta">Published December 2, 2026. For small trades contractors and subcontractors.</div>
+<div class="body">
+<p>A change order price answers three questions: what does the change cost you, what goes on top of cost, and how many days does it add to the job. Leave one out and the change can lose money even when the client signs it without an argument.</p>
+<p>This guide takes the three parts in order and then prices one change from start to finish. The example is the same fictional kitchen remodel used in the <a href="/free-change-order-form-excel.html">free change order form</a> and in the guide <a href="/guides/change-order-log-what-to-record.html">What goes in a change order log</a>.</p>
+
+<h2>Before any number: read the change clause</h2>
+<p>Many contracts say how a change is priced. Some fix the markup, some list the costs you may charge, and some say what the markup already covers. If your contract has rules like these, they decide the price, and the sections below show where each rule lands in the math. If your contract says nothing, the method is yours to set, and the time to explain it to the client is before the first change comes up.</p>
+
+<h2>Part 1: the direct cost of the change</h2>
+<p>List what the change takes, line by line, the way you built the original estimate.</p>
+<div class="tbl"><table>
+<thead><tr><th>Line</th><th>What to enter</th></tr></thead>
+<tbody>
+<tr><td><strong>Labor</strong></td><td>Hours x your burdened hourly cost, not the wage. The guide <a href="/guides/labor-burden-small-crew.html">Labor burden for a small crew</a> shows how to get that number.</td></tr>
+<tr><td><strong>Materials</strong></td><td>Quantity x unit cost, with delivery. Use the price you will pay now, not the price in the original bid.</td></tr>
+<tr><td><strong>Equipment</strong></td><td>Rental for the days the change needs it.</td></tr>
+<tr><td><strong>Subcontractors</strong></td><td>Their written price for their part of the change.</td></tr>
+<tr><td><strong>Fees</strong></td><td>Permit, inspection, dump and similar charges caused by this change.</td></tr>
+<tr><td><strong>Taxes, bonds, insurance</strong></td><td>Only the amount this change adds.</td></tr>
+</tbody></table></div>
+<p>The general conditions published by the American Institute of Architects, A201-2017, show what one widely used contract counts as cost. Section 7.3.4 covers a change the owner directs before the price is settled, when the contractor does not respond or disagrees with the pricing method. The architect then sets the adjustment, and unless the contract says otherwise, cost is limited to five groups:</p>
+<ul>
+<li>Labor, including payroll taxes, fringe benefits and workers' compensation insurance</li>
+<li>Materials, supplies and equipment, including transportation</li>
+<li>Rental of machinery and equipment, not counting hand tools</li>
+<li>Premiums for bonds and insurance, permit fees, and sales, use or similar taxes directly related to the change</li>
+<li>Supervision and field office personnel directly attributable to the change</li>
+</ul>
+<p>Your contract may list more or less. The list is a useful check on your own lines either way.</p>
+
+<h3>The time it takes to price the change</h3>
+<p>Meeting the client, measuring, calling suppliers and writing the change order all take hours. Tim Faller, writing in the Journal of Light Construction, asks: "Last, what about the time that it took to talk to the clients, then figure out the change order estimate?" His answer: "We often don't charge for this, and it is money that we're giving away."</p>
+<p>Whether it can be its own line depends on the contract. The change clause the Department of Veterans Affairs uses in construction contracts counts "estimating and expediting relative to contract changes" as part of the contractor's overhead or fee percentage, so under that clause it is not a separate charge. Where the contract is silent, enter the time as its own line so the client can see it.</p>
+
+<h2>Part 2: markup</h2>
+<p>Markup on a change order pays for the same two things it pays for in the bid: overhead and profit. What you may add depends on which of three cases you are in.</p>
+
+<h3>The contract sets the rate</h3>
+<p>Two examples of what owners write into contracts:</p>
+<ul>
+<li><strong>A federal agency.</strong> The Department of Veterans Affairs clause 852.243-70, dated September 2019, applies to changes of $500,000 or less. It gives "allowances not to exceed 10 percent each for overhead and profit for the party performing the work", on a scale that declines as the change grows: 10 percent on the first $20,000, 7.5 percent on the next $30,000 and 5 percent on a balance over $50,000. Profit is figured on direct cost plus overhead. The percentages are treated as already covering field and office supervisors, the use of small tools, and estimating.</li>
+<li><strong>A university.</strong> A change order pricing exhibit posted on the facilities pages of Case Western Reserve University, revised July 29, 2010, holds markup on self-performed work to "a single markup percentage not-to-exceed ten percent (10%)" of net direct cost and limits markup on work done by subcontractors to five percent. It also says: "In no event will any lump sum or percentage amounts for 'contingency' be allowed to be added as a separate line item in change order estimates."</li>
+</ul>
+<p>On a job with rules like these, the bid is where you recover what the change rate will not. Know the rate before you sign.</p>
+
+<h3>The contract says "reasonable"</h3>
+<p>In the same section 7.3.4, AIA A201-2017 allows an amount for overhead and profit "as set forth in the Agreement", and if the agreement names none, "a reasonable amount". If you work under those conditions, settle the percentage in the agreement before the job starts. A "reasonable amount" worked out in the middle of a disagreement is not a number you control.</p>
+
+<h3>The contract is silent</h3>
+<p>Then the markup is yours to set. Faller's advice in a 2019 Journal of Light Construction article: "Be sure the markup is the same as in the contract." He repeats it in a July 2026 article for Remodelers Advantage: "Use the same markup percentage as your original contract." A change is the same kind of work with the same office behind it. If changes carry a lower markup than the bid did, every change pulls the margin on the whole job down.</p>
+
+<h3>Markup is not margin</h3>
+<p>Say which one your percentage is. On a change with $1,168.00 of direct cost:</p>
+<ul>
+<li><strong>25% markup on cost.</strong> $1,168.00 x 1.25 = $1,460.00. The $292.00 added is 20% of the price.</li>
+<li><strong>25% margin on price.</strong> $1,168.00 / 0.75 = $1,557.33.</li>
+</ul>
+<p>The two prices are $97.33 apart on one small change. The guide <a href="/guides/markup-vs-margin-on-a-bid.html">Markup versus margin on a bid</a> has both formulas and a conversion table.</p>
+
+<h2>Part 3: schedule days</h2>
+<p>Every change order should state days, even when the number is 0. Count two kinds.</p>
+<ul>
+<li><strong>Days of work.</strong> The days the crew spends on the change. Their cost is in the labor line. In Faller's words, "Labor days pick up overhead automatically through your markup."</li>
+<li><strong>Days the job is pushed with nobody working on the change.</strong> Waiting on a special-order part, a re-inspection, or a subcontractor who has to come back. Faller calls these disruption days: "the days not associated with any labor costs, but which hit the job because of the disruption created by the change order".</li>
+</ul>
+<p>His method for the second kind is overhead per day, per job. Take your annual overhead, divide by the working days in the year, then divide by the number of jobs you run at once. In the illustration in his 2026 article, $600,000 of annual overhead over 250 working days is $2,400 a day, and with 4 jobs running that is $600 per day, per job. Three disruption days add $1,800 to that change order.</p>
+<p>The daily figure differs a great deal from one company to the next. His 2024 article uses $350 per day in its example and mentions a company that charges $1,275 a day, per job. Work yours out from your own overhead.</p>
+<p>Two cautions. A daily charge with no labor behind it surprises a client who has never heard of it, so put the rate and the reason in the contract before the job starts. And some contracts have their own rules for delay, time extensions and what you may charge for them. Read those clauses first.</p>
+
+<h2>A worked example</h2>
+<p>A fictional kitchen remodel with an original contract of $48,500.00. After the old base cabinets come out, the subfloor at the sink wall turns out to be rotted. This is change order 002.</p>
+
+<h3>Step 1: direct cost</h3>
+<div class="tbl"><table>
+<thead><tr><th>Item</th><th>Qty and unit cost</th><th class="n">Amount</th></tr></thead>
+<tbody>
+<tr><td>Remove rotted subfloor and haul off, labor</td><td>6 hr at $58.00</td><td class="n">$348.00</td></tr>
+<tr><td>3/4 in. plywood subfloor</td><td>2 sheets at $62.00</td><td class="n">$124.00</td></tr>
+<tr><td>Lumber to sister two floor joists</td><td>2 at $38.00</td><td class="n">$76.00</td></tr>
+<tr><td>Install joists and subfloor, labor</td><td>9 hr at $58.00</td><td class="n">$522.00</td></tr>
+<tr><td>Fasteners, adhesive and moisture barrier</td><td>Lump sum</td><td class="n">$58.00</td></tr>
+<tr><td>Dump fee</td><td>Lump sum</td><td class="n">$40.00</td></tr>
+<tr class="tot"><td colspan="2">Direct cost</td><td class="n">$1,168.00</td></tr>
+</tbody></table></div>
+<p>Labor is 15 hours at $58.00, the burdened hourly cost in this example, for $870.00. Materials are $258.00 and the dump fee is $40.00. No subcontractor, permit or rental is involved, and the time spent pricing the change is left out here.</p>
+
+<h3>Step 2: markup</h3>
+<p>The contract in this example is silent on change order markup, and the original bid used a 25% markup on cost. The change uses the same rate.</p>
+<div class="tbl"><table>
+<tbody>
+<tr><td>Direct cost</td><td class="n">$1,168.00</td></tr>
+<tr><td>Markup on cost, 25%</td><td class="n">$292.00</td></tr>
+<tr class="tot"><td>Price of this change order</td><td class="n">$1,460.00</td></tr>
+</tbody></table></div>
+
+<h3>Step 3: days</h3>
+<p>The 15 hours are two days of work for one carpenter, and the cabinets cannot go back in until the floor is done. The change order adds 2 days. Those are days of work, so the markup on the labor carries their overhead and no daily charge is added.</p>
+
+<h3>Step 4: the contract adjustment</h3>
+<div class="tbl"><table>
+<tbody>
+<tr><td>Original contract amount</td><td class="n">$48,500.00</td></tr>
+<tr><td>Change orders approved before this one (001)</td><td class="n">$1,180.00</td></tr>
+<tr><td>Contract amount before this change order</td><td class="n">$49,680.00</td></tr>
+<tr><td>This change order</td><td class="n">$1,460.00</td></tr>
+<tr class="tot"><td>New contract amount</td><td class="n">$51,140.00</td></tr>
+<tr><td>Days added</td><td class="n">2</td></tr>
+</tbody></table></div>
+
+<h3>If the change had pushed the job further</h3>
+<p>Suppose the cabinet installer could not come back until three working days after the floor was finished. Those are three disruption days. If this company carries $150,000 of overhead a year, works 250 days and runs 3 jobs at once, its overhead per day, per job is $150,000 / 250 / 3 = $200.00. Three days come to $600.00. With a daily rate in the contract, the change order would be priced at $2,060.00, and the days on it would go up by three.</p>
+
+<h3>The same cost under a contract that sets the rate</h3>
+<div class="tbl"><table>
+<thead><tr><th>Rule on $1,168.00 of cost</th><th class="n">Added</th><th class="n">Price</th></tr></thead>
+<tbody>
+<tr><td>Your own 25% markup on cost</td><td class="n">$292.00</td><td class="n">$1,460.00</td></tr>
+<tr><td>VA clause at its maximum: 10% overhead, then 10% profit on cost plus overhead</td><td class="n">$245.28</td><td class="n">$1,413.28</td></tr>
+<tr><td>University exhibit at its maximum: 10% on your own work</td><td class="n">$116.80</td><td class="n">$1,284.80</td></tr>
+</tbody></table></div>
+<p>A kitchen remodel for a homeowner is not a federal or a university job. The table uses the same cost only to show how far the price moves with the rule. Under the VA clause, 10% overhead on $1,168.00 is $116.80, and 10% profit on $1,284.80 is $128.48.</p>
+
+<h2>Credits and deletions</h2>
+<p>A change that removes work gets priced too. Under AIA A201-2017 the credit for a change that lowers the contract is the "actual net cost", and when one change has both additions and credits, overhead and profit "shall be figured on the basis of net increase, if any". The VA clause reaches the same result in its own words: credit items "must be deducted prior to adding overhead and profit".</p>
+<p>The order matters. Take a change that adds $1,200.00 of cost and deletes $500.00 of cost, with a 25% markup:</p>
+<ul>
+<li><strong>Markup on the net.</strong> ($1,200.00 - $500.00) x 1.25 = $875.00</li>
+<li><strong>Markup on the addition, then subtract the credit.</strong> $1,200.00 x 1.25 - $500.00 = $1,000.00</li>
+</ul>
+<p>That is $125.00 apart. Check which way your contract reads before you quote the number.</p>
+
+<h2>What to hand the client</h2>
+<p>An itemized price. A201-2017 describes an acceptable lump sum as one "properly itemized and supported by sufficient substantiating data to permit evaluation". The VA clause asks for a breakdown that includes "materials, quantities, unit prices, labor costs (separated into trades), construction equipment, etc."</p>
+<p>A homeowner does not need that much paper. A line for each cost, the markup as its own line, the days, and the new contract amount let the client see what the number is made of. The <a href="/free-change-order-form-excel.html">free change order form</a> is laid out that way. Get it signed before the work starts, then enter it in your change order log.</p>
+<p>If the original bid came out of a spreadsheet, price the change in the same one, with the same labor rates and the same markup. The <a href="/estimate-bid-sheet-template.html">Estimate &amp; Bid Sheet</a> is the one sold on this site.</p>
+
+<h2>Checklist</h2>
+<ol>
+<li>Read the change clause: who can order a change, how it is priced, what the markup covers.</li>
+<li>List labor at the burdened hourly cost, not the wage.</li>
+<li>List materials at the price you will pay now, with delivery.</li>
+<li>Add equipment, subcontractor prices, permit and dump fees.</li>
+<li>Add the time spent pricing the change, if the contract lets you charge it.</li>
+<li>Apply the markup the contract sets. If it sets none, use the markup from the original bid, and know whether your percentage is markup or margin.</li>
+<li>State the days: days of work, and days the job is pushed.</li>
+<li>Price credits as carefully as additions.</li>
+<li>Show the contract amount before and after.</li>
+<li>Get a signature before the work starts.</li>
+</ol>
+<p>Contracts and state rules differ. Read your own change clause, and ask a construction attorney when the money is large.</p>
+</div>
+<div class="cta"><h2>Change Order Log + CO Form</h2>
+<p>Once a change is priced it needs a number, a status and a signature. The Change Order Log keeps numbered change orders with a status dropdown, running approved totals per job, a Job Summary with the revised contract value, and a one-page change order form ready for signatures. Excel workbook, no macros, one-time purchase.</p>
+<div class="row"><div class="price"><b>$19</b><span>one-time</span></div><a class="btn btn-navy" href="https://hive10000.gumroad.com/l/oavzfx">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="more" href="/change-order-log-template.html">See what is in the workbook</a></div></div>
+<p style="margin-top:16px;font-size:15.5px;color:var(--ink-2)">Also on this site: <a href="/free-change-order-form-excel.html" style="color:var(--navy-700);font-weight:700">Free Change Order Form for Excel</a>. Direct download, no email.</p>
+<div class="body"><h2>Sources</h2>
+<ul class="src">
+<li><a href="https://www.rochesternh.gov/sites/g/files/vyhlif9211/f/bids/att_3_a201_2017_sample.pdf">AIA Document A201-2017, General Conditions of the Contract for Construction</a>, sections 7.3.3, 7.3.4 and 7.3.8, read from a sample copy posted in a City of Rochester, New Hampshire bid packet</li>
+<li><a href="https://www.acquisition.gov/vaar/852.243-70-construction-contract-changes%E2%80%94supplement.">Department of Veterans Affairs Acquisition Regulation, 852.243-70 Construction Contract Changes, Supplement (SEP 2019)</a></li>
+<li><a href="https://case.edu/facilities/sites/default/files/2024-10/410%20Pricing%20of%20Construction%20Contract%20Change%20Orders.pdf">Pricing of Construction Contract Change Orders</a>, document 00410, posted on the facilities pages of Case Western Reserve University (revised July 29, 2010)</li>
+<li><a href="https://www.jlconline.com/business/estimating-job-costing/how-to-accurately-price-change-orders_o/">Tim Faller, How to Accurately Price Change Orders</a>, Journal of Light Construction (January 18, 2024)</li>
+<li><a href="https://www.jlconline.com/business/change-orders-the-right-way_o/">Tim Faller, Change Orders and Unaccounted For Disruption Days</a>, Journal of Light Construction (January 25, 2019)</li>
+<li><a href="https://remodelersadvantage.com/properly-calculate-change-order/">Tim Faller, How to Calculate a Construction Change Order (Without Losing Money on Disruption Days)</a>, Remodelers Advantage (July 3, 2026)</li>
+<li>The example job, names, rates and amounts are fictional.</li>
+</ul>
+</div>
+<p class="disc">This guide was written with the assistance of AI tools and checked against the sources listed. Rates and rules change; confirm any figure before relying on it. Not accounting, legal or tax advice.</p>
+<div class="body"><h2>More guides</h2></div><div class="others"><a href="/guides/labor-burden-small-crew.html">Labor burden for a small crew: what to include and a worked example<span>Guide</span></a><a href="/guides/markup-vs-margin-on-a-bid.html">Markup versus margin on a bid, with the two formulas side by side<span>Guide</span></a><a href="/guides/change-order-log-what-to-record.html">What goes in a change order log, with a filled-in example<span>Guide</span></a></div>
+</div></div></article></main>
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="/#top" aria-label="Hive10000 home">
+          <svg viewBox="0 0 1200 320" role="img" aria-label="Hive10000, Tools for the Trades">
+            <use href="#mark-dark" x="60" y="40" width="240" height="240"/>
+            <text x="330" y="178" font-family="Inter Display, Inter, Arial, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#FFFFFF">HIVE<tspan fill="#F6B21B">10000</tspan></text>
+            <text x="336" y="238" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="9" fill="#8FA3BF">TOOLS FOR THE TRADES</text>
+          </svg>
+        </a>
+        <p>Practical, no-subscription tools built for small trades contractors, subcontractors and the people who run crews.</p>
+        <p class="disc">Templates were built with the assistance of AI tools and reviewed for formula accuracy. Sample data is fictional.</p>
+      </div>
+      <div>
+        <h4>Templates</h4>
+        <ul>
+          <li><a href="https://hive10000.gumroad.com/l/rlfmhv">Estimate &amp; Bid Sheet</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/hzhpaf">Job Costing Tracker</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/oavzfx">Change Order Log</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/fhhice">Invoice &amp; Payment Tracker</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/vzowr">Weekly Crew Schedule</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/jegjor">Contractor Office Pack, $59</a></li>
+          <li><a href="/free-change-order-form-excel.html">Free change order form</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="mailto:admin@hive10000.com">admin@hive10000.com</a></li>
+          <li>Tampa Bay, Florida</li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#privacy">Privacy Policy</a></li>
+          <li><a href="/#terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 Hive10000. All rights reserved.</span>
+      <span>Tools for the Trades</span>
+    </div>
+  </div>
+</footer>
+</body></html>
