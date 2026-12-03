@@ -29,3 +29,5 @@ Checked 2026-12-01: before any change, a build from _source reproduced the deplo
 Checked 2026-12-02: before any change, a build from _source reproduced the deployed site byte for byte except the sitemap dates. After guide 4 was added, each of the 12 older pages equals the deployed page once the link to the new guide is removed.
 
 Checked 2026-12-03: before any change, a build from _source reproduced the deployed site byte for byte except the sitemap dates. After guide 5 was added, each of the 13 older pages equals the deployed page once the one link or card for the new guide is removed (on the Job Costing Tracker page, a new Guides block holding that link).
+
+Changed 2026-12-03 (second commit of the day): the home page no longer depends on its script to show text. The five hero elements lost their rv (fade in on scroll) classes, so the headline shows as soon as the HTML arrives. A second, home-only style and script pair after the shared style block shows every rv element when scripts are off, and after 3 seconds when the page script at the bottom has not run. build_pages.py takes only the first style block for the other pages, so they did not change.

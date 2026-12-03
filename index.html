@@ -375,6 +375,8 @@ footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
   .btn,.card,.step,.mock-win,.card .shot img{transition:none}
 }
 </style>
+<style>html:not(.js) .rv,html.rvall .rv{opacity:1;transform:none}</style>
+<script>document.documentElement.className+=' js';setTimeout(function(){if(!window.__rv)document.documentElement.className+=' rvall'},3000);</script>
 </head>
 <body>
 
@@ -438,14 +440,14 @@ footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <span class="hero-pill rv"><b>$19</b> each, or all five for $59. One-time. No subscription.</span>
-      <h1 id="hero-h" class="rv d1">Bid it.<br>Track it.<br><span class="amber">Get paid.</span></h1>
-      <p class="sub rv d2">Five Excel templates that run the office side of a small trades business. <strong>Built for people who run crews.</strong></p>
-      <div class="cta rv d3">
+      <span class="hero-pill"><b>$19</b> each, or all five for $59. One-time. No subscription.</span>
+      <h1 id="hero-h">Bid it.<br>Track it.<br><span class="amber">Get paid.</span></h1>
+      <p class="sub">Five Excel templates that run the office side of a small trades business. <strong>Built for people who run crews.</strong></p>
+      <div class="cta">
         <a class="btn btn-amber" href="https://hive10000.gumroad.com/l/jegjor">Get the Office Pack, $59 <svg aria-hidden="true"><use href="#arr"/></svg></a>
         <a class="btn btn-ghost" href="#templates">See the templates</a>
       </div>
-      <ul class="proof rv d4" aria-label="Product facts">
+      <ul class="proof" aria-label="Product facts">
         <li><svg aria-hidden="true"><use href="#chk"/></svg>No macros</li>
         <li><svg aria-hidden="true"><use href="#chk"/></svg>Excel 2010 and later</li>
         <li><svg aria-hidden="true"><use href="#chk"/></svg>LibreOffice and Google Sheets</li>
@@ -964,6 +966,7 @@ ALERTS-HIDDEN -->
 <script>
 (function(){
   // Reveal on scroll
+  window.__rv=1;
   var els=document.querySelectorAll('.rv');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
