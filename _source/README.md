@@ -27,3 +27,5 @@ Folders that start with an underscore are left out of the published site by GitH
 Checked 2026-12-01: before any change, a build from _source reproduced the deployed site byte for byte except the sitemap dates. After the changes of that day every older page equals the deployed page once three additions are removed: the small-phone header rule in the style block, the footer link to the free form, and the free-form card or line on the home page, the guides index and the change order guide.
 
 Checked 2026-12-02: before any change, a build from _source reproduced the deployed site byte for byte except the sitemap dates. After guide 4 was added, each of the 12 older pages equals the deployed page once the link to the new guide is removed.
+
+Checked 2026-12-03: before any change, a build from _source reproduced the deployed site byte for byte except the sitemap dates. After guide 5 was added, each of the 13 older pages equals the deployed page once the one link or card for the new guide is removed (on the Job Costing Tracker page, a new Guides block holding that link).

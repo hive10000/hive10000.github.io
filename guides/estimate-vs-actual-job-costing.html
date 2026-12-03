@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate vs Actual: How to Cost a Job in a Spreadsheet | Hive10000</title>
+<meta name="description" content="How a small contractor compares estimated cost with actual cost: categories, a cost log, change orders, variance and percent spent, with a worked example.">
+<link rel="canonical" href="https://hive10000.com/guides/estimate-vs-actual-job-costing.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Hive10000"><meta property="og:title" content="Estimate vs Actual: How to Cost a Job in a Spreadsheet | Hive10000"><meta property="og:description" content="How a small contractor compares estimated cost with actual cost: categories, a cost log, change orders, variance and percent spent, with a worked example."><meta property="og:url" content="https://hive10000.com/guides/estimate-vs-actual-job-costing.html"><meta property="og:image" content="https://hive10000.com/assets/p-jobcost.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12263F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpolygon points='120,0 224,60 224,180 120,240 16,180 16,60' fill='%231E3A5F'/%3E%3Cpolygon points='86,70 110,84 110,112 86,126 62,112 62,84' fill='%23F6B21B'/%3E%3Cpolygon points='154,70 178,84 178,112 154,126 130,112 130,84' fill='%23F6B21B'/%3E%3Cpolygon points='86,114 110,128 110,156 86,170 62,156 62,128' fill='%23F6B21B'/%3E%3Cpolygon points='154,114 178,128 178,156 154,170 130,156 130,128' fill='%23F6B21B'/%3E%3Crect x='100' y='110' width='40' height='20' fill='%23F6B21B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Estimate versus actual: how to cost a job in a spreadsheet", "description": "How a small contractor compares estimated cost with actual cost: categories, a cost log, change orders, variance and percent spent, with a worked example.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "Hive10000", "url": "https://hive10000.com/"}, "publisher": {"@type": "Organization", "name": "Hive10000", "url": "https://hive10000.com/"}, "mainEntityOfPage": "https://hive10000.com/guides/estimate-vs-actual-job-costing.html", "image": "https://hive10000.com/assets/p-jobcost.jpg"}</script>
+<style>
+:root{
+  --navy-950:#0A1628;
+  --navy-900:#0E1D33;
+  --navy-800:#12263F;
+  --navy-700:#1E3A5F;
+  --navy-600:#2C4C78;
+  --amber:#F6B21B;
+  --amber-600:#E09B10;
+  --amber-700:#D98E00;
+  --paper:#F7F5EF;
+  --paper-2:#EFEBE1;
+  --white:#FFFFFF;
+  --ink:#14213D;
+  --ink-2:#3C4A5E;
+  --ink-3:#5A6B80;
+  --line:#DCD8CE;
+  --cell-yellow:#FFF7CC;
+  --cell-blue:#1F45D1;
+  --green:#157A3A;
+  --red:#C0392B;
+  --radius:14px;
+  --shadow-lg:0 30px 60px -20px rgba(10,22,40,.45), 0 12px 24px -12px rgba(10,22,40,.25);
+  --shadow-md:0 14px 30px -14px rgba(10,22,40,.28);
+  --max:1180px;
+  --gutter:clamp(16px, 4vw, 40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:800}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-700)}
+.kicker::before{content:"";width:14px;height:16px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.dark .kicker{color:var(--amber)}
+.h2{font-size:clamp(30px,4.2vw,46px);margin-top:12px;max-width:22ch}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:60ch;margin-top:16px}
+.dark .lede{color:#B9C4D4}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn-amber{background:var(--amber);color:var(--navy-900);box-shadow:0 10px 24px -10px rgba(246,178,27,.7)}
+.btn-amber:hover{background:#FFC43A;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(246,178,27,.8)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--white);transform:translateY(-2px)}
+.btn-navy{background:var(--navy-800);color:var(--white)}
+.btn-navy:hover{background:var(--navy-700);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--navy-800);border-color:var(--navy-800)}
+.btn-outline:hover{background:var(--navy-800);color:var(--white);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,29,51,.92);backdrop-filter:saturate(160%) blur(10px);-webkit-backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--white)}
+.logo svg{height:36px;width:auto}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#D6DEEA;text-decoration:none;font-weight:600;font-size:15px;transition:color .15s}
+.nav-links a:hover{color:var(--amber)}
+.nav .btn{padding:10px 16px;font-size:14px}
+@media (max-width:860px){.nav-links{display:none}}
+@media (max-width:400px){.nav .wrap{gap:10px}.nav .btn{padding:9px 11px;font-size:13px}.nav .logo svg{height:30px}}
+@media (max-width:345px){.nav .wrap{gap:8px}.nav .btn{padding:8px 9px;font-size:12px}.nav .logo svg{height:26px}}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(160deg,var(--navy-700) 0%,var(--navy-800) 38%,var(--navy-950) 100%);color:var(--white);overflow:hidden;isolation:isolate}
+.hero .honey{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:1;pointer-events:none}
+.hero .glow{position:absolute;z-index:-1;width:70vw;height:70vw;max-width:900px;max-height:900px;right:-20vw;top:-25vw;border-radius:50%;background:radial-gradient(closest-side,rgba(246,178,27,.22),rgba(246,178,27,0));pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(64px,9vw,120px)}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px 7px 9px;border-radius:999px;font-size:13px;font-weight:600;color:#E6ECF5}
+.hero-pill b{display:inline-grid;place-items:center;background:var(--amber);color:var(--navy-900);font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:900;letter-spacing:-.035em;line-height:.98;margin-top:22px}
+.hero h1 .amber{color:var(--amber)}
+.hero h1 .dim{color:#8FA3BF}
+.hero .sub{font-size:clamp(17px,1.5vw,21px);color:#C5D0DF;max-width:52ch;margin-top:22px;line-height:1.55}
+.hero .sub strong{color:var(--white);font-weight:700}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:#AFBDD0;font-weight:500}
+.hero .proof li{display:flex;align-items:center;gap:8px}
+.hero .proof svg{width:16px;height:16px;color:var(--amber)}
+
+/* Sheet mock */
+.mock{position:relative;perspective:1600px}
+.mock .tags{display:contents}
+.mock-win{position:relative;background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;transform:rotateY(-7deg) rotateX(3deg);transform-origin:center;border:1px solid rgba(255,255,255,.2);transition:transform .5s ease}
+.mock:hover .mock-win{transform:rotateY(-3deg) rotateX(1deg)}
+.mock-bar{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:#E9ECF1;border-bottom:1px solid #D5DAE2}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#C9CFD8}
+.mock-bar i:nth-child(1){background:#F26B5B}.mock-bar i:nth-child(2){background:#F6B21B}.mock-bar i:nth-child(3){background:#45C26C}
+.mock-bar span{margin-left:auto;font-size:11px;font-weight:600;color:#5A6B80;letter-spacing:.02em;background:#fff;padding:3px 10px;border-radius:6px;border:1px solid #D5DAE2}
+.mock-fx{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;background:#F8F9FB;border-bottom:1px solid #E1E5EB;font-size:11px;color:#3C4A5E;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mock-fx b{background:#fff;border:1px solid #D5DAE2;padding:2px 8px;border-radius:4px;color:var(--navy-800);font-weight:700}
+.mock-fx em{font-style:normal;color:var(--ink-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock-win img{width:100%}
+.tag{position:absolute;background:var(--navy-900);color:var(--white);font-size:13px;font-weight:600;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12)}
+.tag .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
+.tag-1{left:-28px;top:34%}
+.tag-2{right:-22px;bottom:22%}
+.tag-1 .sw{background:var(--cell-yellow)}
+.tag-2 .sw{background:#fff}
+.tag-2 code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--amber);font-size:12px}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+  .mock-win{transform:none}
+  .mock:hover .mock-win{transform:none}
+  .mock{display:flex;flex-direction:column;gap:12px;max-width:640px}
+  .tag{position:static}
+  .mock .tags{display:flex;flex-wrap:wrap;gap:10px}
+}
+@media (max-width:520px){.tag{font-size:12px;padding:8px 11px}.tag-2 code{font-size:11px}}
+
+/* Trades strip */
+.trades{background:var(--navy-950);color:var(--white);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.trades .wrap{display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.trades .lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.trades ul{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:700;font-size:15px;letter-spacing:.01em;color:#DCE4EF}
+.trades li{display:flex;align-items:center;gap:9px}
+.trades li::before{content:"";width:9px;height:10px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.9}
+.trades .tail{margin-left:auto;font-size:14px;color:#8FA3BF}
+@media (max-width:760px){.trades .tail{margin-left:0}}
+
+/* Sections */
+.section{padding:clamp(64px,8vw,112px) 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#C9C3B5}
+.card .shot{position:relative;aspect-ratio:16/10;background:#E9ECF1;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transform:scale(1.001);transition:transform .5s ease}
+.card:hover .shot img{transform:scale(1.03)}
+.card .shot .num{position:absolute;left:12px;top:12px;width:34px;height:38px;display:grid;place-items:center;background:var(--navy-800);color:var(--amber);font-weight:800;font-size:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1;gap:14px}
+.card h3{font-size:21px;letter-spacing:-.015em}
+.card .file{font-size:12.5px;color:var(--ink-3);font-weight:600;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:4px}
+.bul{display:grid;gap:8px;color:var(--ink-2);font-size:15px}
+.bul li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.bul li::before{content:"";flex:none;margin-top:7px;width:8px;height:9px;background:var(--amber-600);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.price{display:flex;flex-direction:column;line-height:1}
+.price b{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.price span{font-size:12px;color:var(--ink-3);font-weight:600;margin-top:4px}
+.card .btn{padding:12px 18px;font-size:15px}
+details.inside{border-top:1px solid var(--line);margin:0 -22px -20px;padding:0 22px}
+details.inside summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-weight:700;font-size:14px;color:var(--navy-700);user-select:none}
+details.inside summary::-webkit-details-marker{display:none}
+details.inside summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--navy-700);border-bottom:2px solid var(--navy-700);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.inside[open] summary::after{transform:rotate(-135deg)}
+details.inside .in{padding:0 0 20px;font-size:14.5px;color:var(--ink-2)}
+details.inside .in p{margin-bottom:12px}
+details.inside .in ul{display:grid;gap:6px}
+details.inside .in li{padding-left:16px;position:relative}
+details.inside .in li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--navy-700);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card.bundle{background:linear-gradient(160deg,var(--navy-700),var(--navy-900));color:var(--white);border-color:var(--navy-700);grid-column:span 1}
+.card.bundle .honeycell{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.card.bundle .body{position:relative;padding:26px 24px 24px}
+.card.bundle .bul{color:#C9D3E1}
+.card.bundle .bul li::before{background:var(--amber)}
+.card.bundle .price span{color:#AFBDD0}
+.card.bundle .buy{border-top-color:rgba(255,255,255,.18)}
+.card.bundle .save{display:inline-flex;align-self:flex-start;background:var(--amber);color:var(--navy-900);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.card.bundle h3{font-size:26px}
+.card.bundle .stack{display:grid;gap:6px;margin-top:4px}
+.card.bundle .stack span{display:flex;align-items:center;gap:10px;font-size:14px;color:#E1E8F2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:8px 12px;border-radius:8px}
+.card.bundle .stack span::before{content:"";width:10px;height:11px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card.bundle details.inside{border-top-color:rgba(255,255,255,.18)}
+.card.bundle details.inside summary{color:var(--amber)}
+.card.bundle details.inside summary::after{border-color:var(--amber)}
+.card.bundle details.inside .in{color:#C9D3E1}
+.card.bundle details.inside .in li::before{background:var(--amber)}
+.fine{margin-top:28px;font-size:14px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 28px}
+.fine li{display:flex;gap:8px;align-items:center}
+.fine svg{width:16px;height:16px;color:var(--green)}
+
+/* Prompt book feature */
+.pb{margin-top:26px;display:grid;grid-template-columns:1.25fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm,0 1px 2px rgba(16,32,56,.06))}
+.pb .pb-img{background:linear-gradient(135deg,#0B1A2F,#1E3A5F);display:flex;align-items:center}
+.pb .pb-img img{width:100%;height:auto;display:block}
+.pb .pb-body{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.pb .pb-tag{align-self:flex-start;background:var(--amber);color:var(--navy-900);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.pb h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.015em}
+.pb p{color:var(--ink-2);font-size:15.5px}
+.pb .pb-buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.pb .sample{color:var(--navy-700);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.pb{grid-template-columns:1fr}}
+
+/* How it works */
+.how{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;position:relative}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:28px 26px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);transition:transform .22s ease,box-shadow .22s ease}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.step .n{width:54px;height:60px;display:grid;place-items:center;background:var(--navy-800);color:var(--amber);font-weight:900;font-size:22px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:18px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--ink-2);font-size:15.5px}
+.step .meta{margin-top:16px;font-size:13px;font-weight:600;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.step .meta svg{width:15px;height:15px;color:var(--amber-700)}
+
+/* Color system */
+.colors{background:var(--navy-900);color:var(--white)}
+.colors .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:900px){.colors .wrap{grid-template-columns:1fr}}
+.legend{display:grid;gap:14px;margin-top:28px}
+.legend li{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:16px 18px;border-radius:12px}
+.legend .sw{flex:none;width:46px;height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.25);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace}
+.legend .sw.y{background:var(--cell-yellow);color:var(--cell-blue)}
+.legend .sw.w{background:#fff;color:#111}
+.legend .sw.g{background:#fff;color:var(--green)}
+.legend b{display:block;font-size:16px;margin-bottom:2px}
+.legend p{font-size:14.5px;color:#B9C4D4}
+.sheet{background:#fff;color:#111;border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;font-size:13.5px;border:1px solid rgba(255,255,255,.2)}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sheet th,.sheet td{border:1px solid #D5D9E0;padding:8px 10px;text-align:left;height:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet thead th{background:#EEF1F5;color:#5A6B80;font-weight:600;font-size:11px;text-align:center;height:26px;padding:3px}
+.sheet td.rh{background:#EEF1F5;color:#5A6B80;font-size:11px;text-align:center;width:34px;padding:3px;font-weight:600}
+.sheet th.col-a{width:34px}
+.sheet .hdr td{background:var(--navy-700);color:#fff;font-weight:700}
+.sheet td.y{background:var(--cell-yellow);color:var(--cell-blue);text-align:right;font-weight:500}
+.sheet td.y.l{text-align:left}
+.sheet td.f{text-align:right;color:#111;position:relative;cursor:help}
+.sheet td.f.b{font-weight:800}
+.sheet td.g{color:var(--green);text-align:left}
+.sheet td.f[data-fx]:hover::after{content:attr(data-fx);position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;background:var(--navy-900);color:var(--amber);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600}
+.sheet .fxbar{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;background:#F8F9FB;border-bottom:1px solid #E1E5EB;font-size:12px;color:#3C4A5E;font-family:ui-monospace,Menlo,Consolas,monospace}
+.sheet .fxbar b{background:#fff;border:1px solid #D5DAE2;padding:2px 8px;border-radius:4px;color:var(--navy-800)}
+.sheet .fxbar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hint{margin-top:12px;font-size:13px;color:#8FA3BF;display:flex;align-items:center;gap:8px}
+.hint svg{width:14px;height:14px;color:var(--amber)}
+@media (max-width:560px){.sheet{font-size:12px}.sheet th,.sheet td{padding:6px 7px;height:34px}.sheet .cc{display:none}.sheet col:nth-child(4){width:16%!important}.sheet col:nth-child(2){width:30%!important}}
+
+/* Newsletter */
+.alerts{position:relative;background:linear-gradient(135deg,var(--amber) 0%,#F5A500 60%,var(--amber-700) 100%);color:var(--navy-900);overflow:hidden}
+.alerts .honey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.alerts .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+@media (max-width:900px){.alerts .wrap{grid-template-columns:1fr}}
+.alerts .kicker{color:var(--navy-800)}
+.alerts .kicker::before{background:var(--navy-800)}
+.alerts h2{font-size:clamp(32px,4.6vw,54px);max-width:14ch}
+.alerts .lede{color:#3A2E05;max-width:48ch}
+.alerts .free{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--navy-900);color:var(--amber);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:7px}
+.alerts .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.alerts .chips span{background:rgba(14,29,51,.1);border:1px solid rgba(14,29,51,.22);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.form-card{background:var(--white);color:var(--ink);border-radius:16px;padding:28px;box-shadow:var(--shadow-lg)}
+.form-card h3{font-size:22px;margin-bottom:6px}
+.form-card .sub{font-size:14.5px;color:var(--ink-2);margin-bottom:20px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+.field input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);border-radius:10px;background:#FBFAF7;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field input:focus{outline:none;border-color:var(--navy-700);box-shadow:0 0 0 4px rgba(30,58,95,.15);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 130px;gap:12px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.form-card .btn{width:100%;margin-top:4px}
+.form-card .note{margin-top:14px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.form-msg{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;font-size:15px;font-weight:600}
+.form-msg.ok{display:block;background:#E8F6EC;color:#13582B;border:1px solid #BFE3CA}
+.form-msg.err{display:block;background:#FDECEA;color:#8B2A20;border:1px solid #F5C6C0}
+.form-done{display:none;text-align:center;padding:24px 8px}
+.form-done svg{width:56px;height:56px;color:var(--green);margin:0 auto 12px}
+.form-done h3{font-size:24px}
+.form-done p{color:var(--ink-2);margin-top:8px;font-size:15px}
+
+/* FAQ */
+.faq-list{margin-top:36px;border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.01em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy-800);background-image:linear-gradient(var(--amber),var(--amber)),linear-gradient(var(--amber),var(--amber));background-size:12px 2px,2px 12px;background-position:center;background-repeat:no-repeat;transition:transform .2s}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list .a{padding:0 0 24px;color:var(--ink-2);max-width:72ch;font-size:16px}
+.faq-list .a p+p{margin-top:10px}
+.faq-list a{color:var(--navy-700);font-weight:600}
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr}}
+.faq-side{position:sticky;top:92px}
+.faq-side .contact{margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:15px;color:var(--ink-2)}
+.faq-side .contact b{display:block;color:var(--ink);margin-bottom:6px}
+.faq-side .contact a{color:var(--navy-700);font-weight:700;text-decoration:none;word-break:break-all}
+@media (max-width:900px){.faq-side{position:static}}
+
+/* Legal */
+.legal{background:var(--white);border-top:1px solid var(--line)}
+.legal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+@media (max-width:860px){.legal .wrap{grid-template-columns:1fr}}
+.legal h2{font-size:24px;margin-bottom:14px}
+.legal h3{font-size:15px;margin:18px 0 6px;letter-spacing:0}
+.legal p{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.legal p+p{margin-top:8px}
+.legal .upd{font-size:12.5px;color:var(--ink-3);margin-top:16px}
+
+/* Footer */
+footer{background:var(--navy-950);color:#AFBDD0;padding:52px 0 32px}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+@media (max-width:760px){footer .top{grid-template-columns:1fr}}
+footer .logo svg{height:40px}
+footer p{font-size:14.5px;margin-top:14px;max-width:46ch}
+footer h4{color:var(--white);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+footer ul{display:grid;gap:9px;font-size:15px}
+footer a{color:#D6DEEA;text-decoration:none}
+footer a:hover{color:var(--amber)}
+footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:24px;font-size:13.5px}
+footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .btn,.card,.step,.mock-win,.card .shot img{transition:none}
+}
+</style>
+<style>
+.art{padding:clamp(28px,5vw,64px) 0}
+.art .col{max-width:780px}
+.art .crumb{font-size:14px;color:var(--ink-3);margin-bottom:18px}.art .crumb a{color:var(--navy-700);font-weight:600;text-decoration:none}
+.art h1{font-size:clamp(29px,4.2vw,44px);letter-spacing:-.02em;line-height:1.1;margin-top:12px}
+.art .meta{font-size:14px;color:var(--ink-3);margin-top:14px}
+.art .body{margin-top:22px;color:var(--ink-2);font-size:17px;line-height:1.65}
+.art .body p{margin-top:16px}
+.art .body h2{font-size:clamp(22px,2.6vw,27px);color:var(--ink);margin-top:42px;line-height:1.2}
+.art .body h3{font-size:19px;color:var(--ink);margin-top:28px;line-height:1.25;letter-spacing:-.01em}
+.art .body ul,.art .body ol{margin-top:14px;padding-left:24px;display:grid;gap:9px}
+.art .body ul{list-style:disc}.art .body ol{list-style:decimal}
+.art .body li::marker{color:var(--amber-700);font-weight:700}
+.art .body a{color:var(--navy-700);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+.art .body strong{color:var(--ink)}
+.art .tbl{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.art table.wide{min-width:760px}
+.art .swipe{display:none}
+@media (max-width:820px){.art .swipe{display:block;font-size:13px;color:var(--ink-3);margin-top:8px}}
+.art th,.art td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.art tbody tr:last-child td{border-bottom:0}
+.art thead th{background:var(--navy-800);color:var(--white);font-size:13px;font-weight:700;letter-spacing:.01em}
+.art .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.art tr.tot td{font-weight:800;color:var(--ink);background:var(--paper)}
+.art code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--ink)}
+.art .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--amber);padding:12px 16px;border-radius:8px;color:var(--ink);overflow-x:auto}
+.art .cta{margin-top:40px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow-md)}
+.art .cta h2{font-size:21px;margin:0}
+.art .cta p{margin-top:8px;font-size:15.5px;color:var(--ink-2)}
+.art .cta .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:16px}
+.art .cta .more{color:var(--navy-700);font-weight:700;font-size:14.5px}
+.art .src{font-size:14.5px}
+.art .disc{margin-top:22px;color:var(--ink-3);font-size:14px}
+.art .others{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.art .others a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--white);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.art .others a span{display:block;font-weight:500;color:var(--ink-3);font-size:13px;margin-top:3px}
+.art .glist{display:grid;gap:14px;margin-top:28px}
+.art .glist a{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);text-decoration:none;color:var(--ink)}
+.art .glist a:hover{border-color:#C9C3B5;box-shadow:var(--shadow-md)}
+.art .glist b{display:block;font-size:19px;letter-spacing:-.01em;line-height:1.25;margin-top:6px}
+.art .glist span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:6px}
+.art .glist i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-700)}
+.rv{opacity:1!important;transform:none!important}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6B21B"/><stop offset="1" stop-color="#D98E00"/></linearGradient>
+    <linearGradient id="g-navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A5F"/><stop offset="1" stop-color="#12263F"/></linearGradient>
+    <linearGradient id="g-navy-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4C78"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 240 240">
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="url(#g-navy)"/>
+      <polygon points="86,70 110,84 110,112 86,126 62,112 62,84" fill="url(#g-amber)"/>
+      <polygon points="154,70 178,84 178,112 154,126 130,112 130,84" fill="url(#g-amber)"/>
+      <polygon points="86,114 110,128 110,156 86,170 62,156 62,128" fill="url(#g-amber)"/>
+      <polygon points="154,114 178,128 178,156 154,170 130,156 130,128" fill="url(#g-amber)"/>
+      <rect x="100" y="110" width="40" height="20" fill="url(#g-amber)"/>
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#2C4C78" stroke-width="3"/>
+    </symbol>
+    <symbol id="mark-dark" viewBox="0 0 240 240">
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="url(#g-navy-light)"/>
+      <polygon points="86,70 110,84 110,112 86,126 62,112 62,84" fill="url(#g-amber)"/>
+      <polygon points="154,70 178,84 178,112 154,126 130,112 130,84" fill="url(#g-amber)"/>
+      <polygon points="86,114 110,128 110,156 86,170 62,156 62,128" fill="url(#g-amber)"/>
+      <polygon points="154,114 178,128 178,156 154,170 130,156 130,128" fill="url(#g-amber)"/>
+      <rect x="100" y="110" width="40" height="20" fill="url(#g-amber)"/>
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#5C7CA8" stroke-width="3"/>
+    </symbol>
+    <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(1.6)">
+      <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L56 80 L56 112 M28 64 L0 80 L0 112" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </pattern>
+    <symbol id="chk" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/#top" aria-label="Hive10000 home">
+      <svg viewBox="0 0 1200 320" role="img" aria-label="Hive10000, Tools for the Trades">
+        <use href="#mark-dark" x="60" y="40" width="240" height="240"/>
+        <text x="330" y="178" font-family="Inter Display, Inter, Arial, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#FFFFFF">HIVE<tspan fill="#F6B21B">10000</tspan></text>
+        <text x="336" y="238" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="9" fill="#8FA3BF">TOOLS FOR THE TRADES</text>
+      </svg>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/#templates">Templates</a>
+      <a href="/#prompts">Prompt book</a>
+      <a href="/#how">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-amber" href="https://hive10000.gumroad.com/l/jegjor">Get the Office Pack, $59</a>
+  </div>
+</header>
+<main><article class="art"><div class="wrap"><div class="col">
+<div class="crumb"><a href="/">Hive10000</a> / <a href="/guides/">Guides</a></div>
+<span class="kicker">Job costing</span>
+<h1>Estimate versus actual: how to cost a job in a spreadsheet</h1>
+<div class="meta">Published December 3, 2026. For small trades contractors and subcontractors.</div>
+<div class="body">
+<p>On a fixed-price job the price is settled the day the contract is signed. The cost is not. Job costing means keeping the estimated cost and the actual cost side by side, category by category, so you can see where a job made money and where it lost it.</p>
+<p>It is easy to skip. Sal Alfano wrote in 2004: "Most remodelers working with fixed-price contracts pay attention to costs just long enough to price and sell the job." Paul Eldrenkamp, founder of the Boston-area remodeling firm Byggmeister, gives the reason not to skip it. The only way to produce consistently accurate estimates, he writes in the Journal of Light Construction, "is to compare estimated costs with actual costs on a regular basis".</p>
+<p>This guide sets up that comparison in a spreadsheet and follows one job from estimate to final numbers. The job is the same fictional kitchen remodel used in the guides <a href="/guides/change-order-log-what-to-record.html">What goes in a change order log</a> and <a href="/guides/how-to-price-a-change-order.html">How to price a change order</a>.</p>
+
+<h2>Compare cost with cost, not cost with price</h2>
+<p>The number to compare against is your estimated cost, before markup. The contract price has overhead and profit on top of it. Set actual cost beside the price and nearly every job looks fine, because the markup covers the overrun. In the example below the job finished $8,528.00 under its contract price and still ran $1,520.00 over its estimate.</p>
+<p>If your estimate shows only prices, take the markup back out first. The guide <a href="/guides/markup-vs-margin-on-a-bid.html">Markup versus margin on a bid</a> has the formulas.</p>
+
+<h2>Use the same categories on both sides</h2>
+<p>An estimate built room by room cannot be checked against receipts sorted by supplier. Pick one list of categories and use it for the estimate and for every cost you log. A short list that covers a small job:</p>
+<div class="tbl"><table>
+<thead><tr><th>Category</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><td><strong>Materials</strong></td><td>Everything bought for this job, with delivery and sales tax.</td></tr>
+<tr><td><strong>Labor</strong></td><td>Your own crew's hours on this job, at the burdened hourly cost.</td></tr>
+<tr><td><strong>Equipment</strong></td><td>Rentals for this job.</td></tr>
+<tr><td><strong>Subcontractors</strong></td><td>Their invoices for this job.</td></tr>
+<tr><td><strong>Permits</strong></td><td>Permit and inspection fees.</td></tr>
+<tr><td><strong>Other</strong></td><td>Dump fees, a portable toilet, anything else bought for this job alone.</td></tr>
+</tbody></table></div>
+<p>The chart of accounts published by the National Association of Home Builders in 2016 gives remodelers and builders a similar set of accounts for construction costs: direct labor, labor burden, building material, trade contractors, rental equipment, other direct construction costs and professional design fees.</p>
+<p>More detail can come later. Eldrenkamp writes, "Sooner or later, you'll want to use line-item job codes" that split a job into phases. A contractor who is just starting, he says, can treat all of a job's expenses as one category. A handful of categories sits between the two and is enough to show which kind of cost went wrong.</p>
+
+<h2>What belongs on the job sheet</h2>
+<p>A job cost is a cost you can tie to one job. Everything else stays off the job sheet. The NAHB chart has a name for the construction costs that cannot be pinned to a job, indirect construction costs, and describes them as "necessary costs of building that cannot be directly or easily attributed to a specific house or job." The work truck and the small tools are costs of that kind. The office, liability insurance and the hours you spend running the company are general overhead. The markup pays for all of them.</p>
+<p>Two costs belong on the sheet and are often left off.</p>
+<ul>
+<li><strong>Crew hours that are not production.</strong> Alfano wrote that most estimators "assume that eight hours on the jobsite for a field crew are eight productive hours." Setup, cleanup and runs to the supplier are paid hours on this job. Log them to the job. If actual hours keep running past the estimate, these are often the hours the estimate left out.</li>
+<li><strong>Your own hours on the tools.</strong> Eldrenkamp: "Frequently, the hardest cost to track and to assign to projects is the cost of the owner's time." His answer is that an owner who works on a job charges that time to the job, and keeps a timecard to do it.</li>
+</ul>
+
+<h2>Log costs as they arrive</h2>
+<p>The actual side comes from a cost log: one row for every bill, receipt and week of timecards.</p>
+<div class="tbl"><table>
+<thead><tr><th>Column</th><th>What to enter</th></tr></thead>
+<tbody>
+<tr><td><strong>Date</strong></td><td>The date on the bill or the end of the pay week.</td></tr>
+<tr><td><strong>Job</strong></td><td>One job per row. Split a receipt that covers two jobs.</td></tr>
+<tr><td><strong>Vendor or employee</strong></td><td>Who was paid.</td></tr>
+<tr><td><strong>Description</strong></td><td>What it was for.</td></tr>
+<tr><td><strong>Category</strong></td><td>One of the categories in the estimate, spelled the same way.</td></tr>
+<tr><td><strong>Amount</strong></td><td>The cost to you. For labor, hours x burdened hourly cost.</td></tr>
+</tbody></table></div>
+<p>Three rules keep the log honest.</p>
+<ul>
+<li><strong>Price labor at what it costs you.</strong> Judith Miller, a consultant to remodelers, writes in Pro Remodeler that the labor rates in an estimate "should include all payroll taxes and other costs associated with maintaining employees". The guide <a href="/guides/labor-burden-small-crew.html">Labor burden for a small crew</a> shows how to get that rate. Use the same rate in the estimate and in the log, so that a labor variance is a difference in hours.</li>
+<li><strong>Enter a cost when the bill arrives, not when you pay it.</strong> A job is not under budget because a supplier has not been paid yet.</li>
+<li><strong>Enter it every week.</strong> Miller says job costs should be analyzed "at least after every payroll". Les Cunningham, who spent 15 years running his own remodeling company, has job cost reports go to the lead carpenters before each weekly production meeting.</li>
+</ul>
+
+<h2>Add approved change orders to the estimate</h2>
+<p>A change order brings cost that was not in the estimate and price that was not in the contract. If the cost goes into the log and the estimate stays as it was, the job shows an overrun the client has already agreed to pay for.</p>
+<p>Miller: "Change orders must be estimated as well, both for hard costs and marked-up sales price, then used to adjust project cost." When a change order is approved, add its cost to the estimate, category by category, and add its price to the contract. A credit comes off both. A pending change order changes neither.</p>
+
+<h2>Read the variance</h2>
+<p>Cunningham describes a job cost report as three columns for each phase of a project: "one for the estimated bid, one for the actual produced number, and the last for the variance between the two."</p>
+<ul>
+<li><strong>Variance in dollars</strong> = estimate - actual</li>
+<li><strong>Variance as a percent</strong> = variance / estimate</li>
+</ul>
+<p>Figured this way a negative number means the category is over. Some people subtract the other way around. Either works if every sheet does it the same way and the heading says which.</p>
+<p>Read it by category, not only at the total. Miller: "Looking at the bottom line won't tell you where the job is making money and where it's losing money."</p>
+
+<h2>During the job: percent spent against percent complete</h2>
+<p>Midway through a job every category still shows money left, so the variance by itself says little. Set percent spent beside percent complete.</p>
+<p>In the example job, at the end of the third week the crew has logged 108 hours. At $58.00 an hour that is $6,264.00 of a $10,324.00 labor budget, or 60.7% spent. The lead carpenter judges the crew's work to be about 55% done. Spending is ahead of progress. If 108 hours bought 55% of the work, the job is heading toward about 196 hours against a budget of 178.</p>
+<p>That is the week to find out why, while there are still hours left to manage. At the end of the job the same number is only a lesson for the next estimate.</p>
+
+<h2>A worked example</h2>
+<p>The kitchen remodel had an original contract of $48,500.00, priced at a 25% markup on an estimated cost of $38,800.00. Labor was estimated at 170 hours at $58.00, the burdened hourly cost in this example.</p>
+
+<h3>Step 1: the estimate at cost, with change orders</h3>
+<p>Three change orders were approved during the job. A fourth, shown as pending in the change order log guide, was declined in this example and never entered the numbers.</p>
+<ul>
+<li><strong>001, add four recessed lights.</strong> Price $1,180.00. Cost $944.00, all of it the electrician.</li>
+<li><strong>002, replace rotted subfloor.</strong> Price $1,460.00. Cost $1,168.00: $870.00 labor (15 hours), $258.00 materials and a $40.00 dump fee.</li>
+<li><strong>003, delete the tile backsplash.</strong> Price -$900.00. Cost -$720.00: $314.00 of materials and $406.00 of labor (7 hours) come out.</li>
+</ul>
+<p>By category, the three change orders take $56.00 off materials and add $464.00 to labor, $944.00 to subcontractors and $40.00 to other costs.</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Category</th><th class="n">Original</th><th class="n">Revised</th></tr></thead>
+<tbody>
+<tr><td>Materials</td><td class="n">$14,200.00</td><td class="n">$14,144.00</td></tr>
+<tr><td>Labor</td><td class="n">$9,860.00</td><td class="n">$10,324.00</td></tr>
+<tr><td>Equipment</td><td class="n">$420.00</td><td class="n">$420.00</td></tr>
+<tr><td>Subs</td><td class="n">$12,900.00</td><td class="n">$13,844.00</td></tr>
+<tr><td>Permits</td><td class="n">$640.00</td><td class="n">$640.00</td></tr>
+<tr><td>Other</td><td class="n">$780.00</td><td class="n">$820.00</td></tr>
+<tr class="tot"><td>Total</td><td class="n">$38,800.00</td><td class="n">$40,192.00</td></tr>
+</tbody></table></div>
+<p>The change orders add $1,392.00 of cost and $1,740.00 of price. The revised contract is $50,240.00, and the labor budget is now 178 hours.</p>
+
+<h3>Step 2: actual cost at the end of the job</h3>
+<p>The Estimate column is the revised estimate from step 1.</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Category</th><th class="n">Estimate</th><th class="n">Actual</th></tr></thead>
+<tbody>
+<tr><td>Materials</td><td class="n">$14,144.00</td><td class="n">$14,590.00</td></tr>
+<tr><td>Labor</td><td class="n">$10,324.00</td><td class="n">$11,368.00</td></tr>
+<tr><td>Equipment</td><td class="n">$420.00</td><td class="n">$365.00</td></tr>
+<tr><td>Subs</td><td class="n">$13,844.00</td><td class="n">$13,844.00</td></tr>
+<tr><td>Permits</td><td class="n">$640.00</td><td class="n">$640.00</td></tr>
+<tr><td>Other</td><td class="n">$820.00</td><td class="n">$905.00</td></tr>
+<tr class="tot"><td>Total</td><td class="n">$40,192.00</td><td class="n">$41,712.00</td></tr>
+</tbody></table></div>
+<p>Variance is estimate minus actual, so a negative number is over.</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Category</th><th class="n">Variance</th><th class="n">Percent</th></tr></thead>
+<tbody>
+<tr><td>Materials</td><td class="n">-$446.00</td><td class="n">-3.2%</td></tr>
+<tr><td>Labor</td><td class="n">-$1,044.00</td><td class="n">-10.1%</td></tr>
+<tr><td>Equipment</td><td class="n">$55.00</td><td class="n">13.1%</td></tr>
+<tr><td>Subs</td><td class="n">$0.00</td><td class="n">0.0%</td></tr>
+<tr><td>Permits</td><td class="n">$0.00</td><td class="n">0.0%</td></tr>
+<tr><td>Other</td><td class="n">-$85.00</td><td class="n">-10.4%</td></tr>
+<tr class="tot"><td>Total</td><td class="n">-$1,520.00</td><td class="n">-3.8%</td></tr>
+</tbody></table></div>
+<p>The job ran $1,520.00 over its estimated cost, or 3.8%. Labor is $1,044.00 of that: 196 hours against 178, which is 18 hours at $58.00. Materials ran $446.00 over. Subcontractors and permits came in on the number.</p>
+
+<h3>Step 3: what it did to the profit</h3>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th></th><th class="n">Estimated</th><th class="n">Actual</th></tr></thead>
+<tbody>
+<tr><td>Revised contract</td><td class="n">$50,240.00</td><td class="n">$50,240.00</td></tr>
+<tr><td>Cost</td><td class="n">$40,192.00</td><td class="n">$41,712.00</td></tr>
+<tr class="tot"><td>Gross profit</td><td class="n">$10,048.00</td><td class="n">$8,528.00</td></tr>
+<tr><td>Gross margin</td><td class="n">20.0%</td><td class="n">17.0%</td></tr>
+</tbody></table></div>
+<p>The price did not move, so every dollar of overrun came out of gross profit. Gross profit is what pays overhead before anything is left for you.</p>
+
+<h3>The same job read three ways</h3>
+<ul>
+<li><strong>Actual cost against the contract price.</strong> $41,712.00 against $50,240.00 leaves $8,528.00. The job looks fine, and the $1,520.00 is invisible.</li>
+<li><strong>Actual cost against the original estimate.</strong> $41,712.00 against $38,800.00 is $2,912.00 over, or 7.5%. The job looks worse than it was, because $1,392.00 of that is change order work the client paid for.</li>
+<li><strong>Actual cost against the revised estimate.</strong> $1,520.00 over, or 3.8%. This is the number to act on.</li>
+</ul>
+
+<h2>What to do with what you find</h2>
+<p>Eldrenkamp's advice on the gaps between estimate and actual: "Cherish those discrepancies." He goes on: "Don't ignore them or try to explain them away; confront them and deal with them."</p>
+<ul>
+<li><strong>Start with labor hours.</strong> Cunningham writes: "The typical error that most estimators make is miscalculating the time it takes to complete a task." He adds: "We find that 80% of errors are due to an incorrect estimate, and 20% are due to production errors." He gives no data behind the two figures, so take them as one consultant's experience. They do set the order of the questions: first ask whether the estimate allowed enough hours, then ask what happened on site. In the example the crew ran 18 hours past a 178-hour budget. If the next two kitchens do the same, the estimate is short on hours and the fix is in the estimate.</li>
+<li><strong>Look for materials the estimate forgot.</strong> Kyle Hunt, in the Journal of Light Construction, says to look for material costs "you forgot to include in your estimate." He adds: "Twenty dollars here and $30 there add up to a lot over the course of the year." Go down the materials rows in the cost log and mark each purchase that had no line in the estimate.</li>
+<li><strong>Trust the lines that held.</strong> Eldrenkamp notes that subcontractor prices and special-order items are easy to estimate accurately, and that together they can be half to two-thirds of a project's cost. In the example the subcontractor line came in exactly. Spend your checking time on labor and on stock materials.</li>
+<li><strong>Set a target.</strong> Eldrenkamp gives his own company's. Its goal, he writes, "is for actual costs to be within 2 percent of estimated costs (including change orders)." The example job missed its estimate by 3.8%.</li>
+</ul>
+
+<h2>Checklist</h2>
+<ol>
+<li>Write the estimate at cost, before markup, by category.</li>
+<li>Use the same categories for the estimate and for every cost you log.</li>
+<li>Keep overhead off the job sheet. Put crew setup and cleanup hours, and your own hours on the tools, on it.</li>
+<li>Log labor at the burdened hourly cost, the same rate the estimate used.</li>
+<li>Enter bills when they arrive and timecards every pay week.</li>
+<li>Add each approved change order to the estimate and to the contract. Leave pending ones out.</li>
+<li>Figure variance in dollars and as a percent, for each category and for the total.</li>
+<li>During the job, compare percent spent with percent complete.</li>
+<li>At the end, compare actual cost with the revised estimate, not with the price and not with the original estimate.</li>
+<li>Carry what you learn into the next estimate.</li>
+</ol>
+</div>
+<div class="cta"><h2>Job Costing Tracker</h2>
+<p>The Job Costing Tracker gives each job its own sheet: the estimate by category (materials, labor, equipment, subcontractors, permits, other), a cost log that feeds the actuals, and variance, percent spent and projected cost at completion worked out for you. A dashboard lists every job with a budget status in red, amber or green. Excel workbook, no macros, one-time purchase.</p>
+<div class="row"><div class="price"><b>$19</b><span>one-time</span></div><a class="btn btn-navy" href="https://hive10000.gumroad.com/l/hzhpaf">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="more" href="/job-costing-tracker-template.html">See what is in the workbook</a></div></div>
+<div class="body"><h2>Sources</h2>
+<ul class="src">
+<li><a href="https://www.jlconline.com/business/job-costing-for-survival_o/">Paul Eldrenkamp, Job-Costing for Survival</a>, Journal of Light Construction (the page shows no publication date)</li>
+<li><a href="https://www.jlconline.com/remodeling/tracking-expenses-with-job-cost-report">Les Cunningham, Tracking expenses with job cost report</a>, on the Journal of Light Construction website (April 30, 2007)</li>
+<li><a href="https://www.jlconline.com/business/operations/dont-ignore-job-costing">Sal Alfano, Don't Ignore Job Costing</a>, on the Journal of Light Construction website (June 8, 2004)</li>
+<li><a href="https://www.jlconline.com/business/where-did-the-money-go_o/">Kyle Hunt, Where Did the Money Go?</a>, Journal of Light Construction (September 24, 2018)</li>
+<li><a href="https://proremodeler.com/cost-complete-protect-your-remodeling-business%E2%80%99-gross-profit">Judith Miller, Cost to Complete: Protect Your Remodeling Business' Gross Profit</a>, Pro Remodeler (August 6, 2015)</li>
+<li><a href="https://www.nahb.org/-/media/NAHB/nahb-community/docs/member-benefits/knowledge/biztools/nahb-chart-of-accounts-2016.pdf">NAHB Chart of Accounts 2016</a>, National Association of Home Builders, accounts 1440 and 3810 to 3870</li>
+<li>The example job, names, rates and amounts are fictional.</li>
+</ul>
+</div>
+<p class="disc">This guide was written with the assistance of AI tools and checked against the sources listed. Rates and rules change; confirm any figure before relying on it. Not accounting, legal or tax advice.</p>
+<div class="body"><h2>More guides</h2></div><div class="others"><a href="/guides/labor-burden-small-crew.html">Labor burden for a small crew: what to include and a worked example<span>Guide</span></a><a href="/guides/markup-vs-margin-on-a-bid.html">Markup versus margin on a bid, with the two formulas side by side<span>Guide</span></a><a href="/guides/change-order-log-what-to-record.html">What goes in a change order log, with a filled-in example<span>Guide</span></a><a href="/guides/how-to-price-a-change-order.html">How to price a change order: cost, markup and schedule days<span>Guide</span></a></div>
+</div></div></article></main>
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="/#top" aria-label="Hive10000 home">
+          <svg viewBox="0 0 1200 320" role="img" aria-label="Hive10000, Tools for the Trades">
+            <use href="#mark-dark" x="60" y="40" width="240" height="240"/>
+            <text x="330" y="178" font-family="Inter Display, Inter, Arial, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#FFFFFF">HIVE<tspan fill="#F6B21B">10000</tspan></text>
+            <text x="336" y="238" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="9" fill="#8FA3BF">TOOLS FOR THE TRADES</text>
+          </svg>
+        </a>
+        <p>Practical, no-subscription tools built for small trades contractors, subcontractors and the people who run crews.</p>
+        <p class="disc">Templates were built with the assistance of AI tools and reviewed for formula accuracy. Sample data is fictional.</p>
+      </div>
+      <div>
+        <h4>Templates</h4>
+        <ul>
+          <li><a href="https://hive10000.gumroad.com/l/rlfmhv">Estimate &amp; Bid Sheet</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/hzhpaf">Job Costing Tracker</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/oavzfx">Change Order Log</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/fhhice">Invoice &amp; Payment Tracker</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/vzowr">Weekly Crew Schedule</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/jegjor">Contractor Office Pack, $59</a></li>
+          <li><a href="/free-change-order-form-excel.html">Free change order form</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="mailto:admin@hive10000.com">admin@hive10000.com</a></li>
+          <li>Tampa Bay, Florida</li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#privacy">Privacy Policy</a></li>
+          <li><a href="/#terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 Hive10000. All rights reserved.</span>
+      <span>Tools for the Trades</span>
+    </div>
+  </div>
+</footer>
+</body></html>
