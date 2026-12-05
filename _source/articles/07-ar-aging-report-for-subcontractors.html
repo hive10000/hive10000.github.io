@@ -1,0 +1,192 @@
+<!--META
+{"order": 7,
+ "slug": "ar-aging-report-for-subcontractors",
+ "kicker": "Getting paid",
+ "h1": "AR aging for a subcontractor: buckets, days past due and who to call first",
+ "title": "AR Aging for Subcontractors: Buckets, Days Past Due, Who to Call First | Hive10000",
+ "desc": "How a subcontractor builds and reads an accounts receivable aging report: due dates, days past due, the five buckets, retainage, and a worked example that ends in a call list.",
+ "card": "Due date, days past due and the five buckets, worked on eight open invoices. Why retainage stays out of the buckets, why a lien deadline can outrank an older balance, and the call list that comes out of it.",
+ "date": "2026-12-05",
+ "product": "invoice-payment-tracker-template",
+ "cta": "The Invoice &amp; Payment Tracker is a 100-row invoice register. Enter each invoice with its date, terms, gross amount, retainage percent and payments received; the workbook computes due date, retainage held, net amount due, balance, days past due and the aging bucket (Current, 1-30, 31-60, 61-90, 90+) from an as-of date you can freeze for month-end. An AR Summary totals the buckets and each client, and a lien-notice reminder column counts a number of days you set from the invoice date."}
+META-->
+<p>An accounts receivable (AR) aging report is a list of every invoice you have not been paid for, sorted by how late it is. Kristina Russo, writing for the accounting software company NetSuite, defines it this way: "AR aging is a way of categorizing unpaid customer receivables according to the length of time the debt is past due."</p>
+<p>A subcontractor needs one more than most businesses do, because the wait is long. Billd, a finance company that serves subcontractors, surveyed "more than 600 subcontractors, suppliers, and general contractors nationwide" for its 2026 National Subcontractor Market Report. Its respondents said "they wait an average of 51 days to be paid after submitting a pay application, while general contractors estimate that payment is sent in just 35 days".</p>
+<p>This guide builds the report from eight open invoices, then turns it into a list of calls. The subcontractor, the clients and the amounts are fictional.</p>
+
+<h2>The arithmetic for one invoice</h2>
+<p>Each open invoice needs five facts: the invoice date, the payment terms in days, the gross amount, the retainage percent and the payments received so far. Everything else is worked out from those and from the date of the report, called the as-of date.</p>
+<ul>
+<li><strong>Due date</strong> = invoice date + terms</li>
+<li><strong>Retainage held</strong> = gross amount x retainage percent</li>
+<li><strong>Net amount due</strong> = gross amount - retainage held</li>
+<li><strong>Balance</strong> = net amount due - payments received</li>
+<li><strong>Days past due</strong> = as-of date - due date</li>
+</ul>
+<p>Xero's guide to the report states the last line the same way: "Days past due equals today's date minus the due date."</p>
+<p>Take invoice 1041 in the example. It is dated July 20, the terms are net 30, the gross amount is $12,400.00, retainage is 10% and $5,000.00 has been received. The report is run as of November 30.</p>
+<ul>
+<li>Due date: July 20 + 30 days = August 19</li>
+<li>Retainage held: $12,400.00 x 10% = $1,240.00</li>
+<li>Net amount due: $12,400.00 - $1,240.00 = $11,160.00</li>
+<li>Balance: $11,160.00 - $5,000.00 = $6,160.00</li>
+<li>Days past due: August 19 to November 30 = 103 days</li>
+</ul>
+
+<h2>The five buckets</h2>
+<p>The balance of each invoice goes into one column, called a bucket, according to its days past due. Xero's guide gives the usual set: "Follow a standard aging schedule: current, 1 to 30, 31 to 60, 61 to 90, and 90+ days".</p>
+<div class="tbl"><table>
+<thead><tr><th>Bucket</th><th>Days past due</th></tr></thead>
+<tbody>
+<tr><td><strong>Current</strong></td><td>0 or less. The invoice is not due yet, or is due today.</td></tr>
+<tr><td><strong>1-30</strong></td><td>1 to 30</td></tr>
+<tr><td><strong>31-60</strong></td><td>31 to 60</td></tr>
+<tr><td><strong>61-90</strong></td><td>61 to 90</td></tr>
+<tr><td><strong>90+</strong></td><td>91 or more</td></tr>
+</tbody></table></div>
+<p>Invoice 1041, at 103 days, goes in 90+.</p>
+
+<h2>Know which date your report counts from</h2>
+<p>The formulas above count from the due date. Not every report does. Sage Intacct's help page for its aging report has a setting for it: "Set and display the date you are basing the report on: AR sales invoice date, due date, or the GL posting date." Siteline, which sells billing software to subcontractors, says in its help center: "By default, aging data in Siteline is calculated based on the date that marks the end of the billing period."</p>
+<p>The choice moves invoices between buckets. Invoice 1055 in the example is dated September 25 on net 45 terms. On November 30 it is 66 days old and 21 days past due. Counted from the invoice date it sits in the 61-90 column beside an invoice that really is 78 days late. Counted from the due date it sits in 1-30, which is where a collection call would put it.</p>
+<p>Before you read anyone's aging report, including one from your own accounting software, find out which date it counts from. If your clients are on different terms, count from the due date.</p>
+
+<h2>Keep retainage out of the buckets</h2>
+<p>Retainage is money you have earned that the contract lets the client hold until later, often until the work is complete. It is owed to you. It is not late.</p>
+<p>If retainage is left inside the invoice balance, every invoice on a long job ends up in the 90+ column and the column stops meaning anything. Siteline's article on prioritizing an aging report puts the rule this way: "Keep retainage visible as money owed, but separate from currently collectible A/R until it is billable and due under the contract."</p>
+<p>That is why the arithmetic above subtracts retainage held before it works out the balance. Total the retainage in its own column. When the contract makes it due, bill it and age it like any other invoice.</p>
+
+<h2>The example: eight open invoices on November 30</h2>
+<p>An electrical subcontractor has eight unpaid invoices with four clients: three builders and one property owner.</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Invoice, client</th><th>Dated, terms</th><th class="n">Gross</th></tr></thead>
+<tbody>
+<tr><td>1041 Builder A</td><td>Jul 20, net 30</td><td class="n">$12,400.00</td></tr>
+<tr><td>1048 Builder B</td><td>Aug 14, net 30</td><td class="n">$3,850.00</td></tr>
+<tr><td>1052 Builder A</td><td>Sep 8, net 30</td><td class="n">$9,600.00</td></tr>
+<tr><td>1055 Builder C</td><td>Sep 25, net 45</td><td class="n">$18,200.00</td></tr>
+<tr><td>1058 Owner D</td><td>Oct 6, net 15</td><td class="n">$1,275.00</td></tr>
+<tr><td>1061 Builder B</td><td>Oct 19, net 30</td><td class="n">$6,300.00</td></tr>
+<tr><td>1064 Builder C</td><td>Nov 6, net 45</td><td class="n">$14,750.00</td></tr>
+<tr><td>1067 Builder A</td><td>Nov 16, net 30</td><td class="n">$7,900.00</td></tr>
+<tr class="tot"><td>Total</td><td></td><td class="n">$74,275.00</td></tr>
+</tbody></table></div>
+<p>Builder A holds 10% retainage and Builder C holds 5%. Builder B and Owner D hold none. Two payments have come in: $5,000.00 against invoice 1041 and $2,000.00 against invoice 1061.</p>
+<p>Run each invoice through the five formulas as of November 30:</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Invoice</th><th>Due, days past due</th><th class="n">Balance</th></tr></thead>
+<tbody>
+<tr><td>1041 A</td><td>Aug 19, 103 days</td><td class="n">$6,160.00</td></tr>
+<tr><td>1048 B</td><td>Sep 13, 78 days</td><td class="n">$3,850.00</td></tr>
+<tr><td>1052 A</td><td>Oct 8, 53 days</td><td class="n">$8,640.00</td></tr>
+<tr><td>1055 C</td><td>Nov 9, 21 days</td><td class="n">$17,290.00</td></tr>
+<tr><td>1058 D</td><td>Oct 21, 40 days</td><td class="n">$1,275.00</td></tr>
+<tr><td>1061 B</td><td>Nov 18, 12 days</td><td class="n">$4,300.00</td></tr>
+<tr><td>1064 C</td><td>Dec 21, not due</td><td class="n">$14,012.50</td></tr>
+<tr><td>1067 A</td><td>Dec 16, not due</td><td class="n">$7,110.00</td></tr>
+<tr class="tot"><td>Total</td><td></td><td class="n">$62,637.50</td></tr>
+</tbody></table></div>
+<p>The gross total of $74,275.00 less $4,637.50 of retainage held and $7,000.00 of payments leaves $62,637.50 open. Now sort the balances into buckets:</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Bucket</th><th>Invoices</th><th class="n">Balance</th></tr></thead>
+<tbody>
+<tr><td>Current</td><td>1064, 1067</td><td class="n">$21,122.50</td></tr>
+<tr><td>1-30</td><td>1055, 1061</td><td class="n">$21,590.00</td></tr>
+<tr><td>31-60</td><td>1052, 1058</td><td class="n">$9,915.00</td></tr>
+<tr><td>61-90</td><td>1048</td><td class="n">$3,850.00</td></tr>
+<tr><td>90+</td><td>1041</td><td class="n">$6,160.00</td></tr>
+<tr class="tot"><td>Total</td><td></td><td class="n">$62,637.50</td></tr>
+</tbody></table></div>
+<p>And total the same balances by client:</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Client</th><th class="n">Past due</th><th class="n">Total open</th></tr></thead>
+<tbody>
+<tr><td>Builder A</td><td class="n">$14,800.00</td><td class="n">$21,910.00</td></tr>
+<tr><td>Builder B</td><td class="n">$8,150.00</td><td class="n">$8,150.00</td></tr>
+<tr><td>Builder C</td><td class="n">$17,290.00</td><td class="n">$31,302.50</td></tr>
+<tr><td>Owner D</td><td class="n">$1,275.00</td><td class="n">$1,275.00</td></tr>
+<tr class="tot"><td>Total</td><td class="n">$41,515.00</td><td class="n">$62,637.50</td></tr>
+</tbody></table></div>
+
+<h2>What the report says</h2>
+<p>Three numbers sum it up.</p>
+<ul>
+<li><strong>Past due:</strong> $41,515.00 of the $62,637.50 open, or 66.3%. Two thirds of what this shop is owed should already be in the bank.</li>
+<li><strong>More than 60 days past due:</strong> $10,010.00, or 16.0%. Older balances are harder to collect, so this is the number to watch.</li>
+<li><strong>Retainage held:</strong> $4,637.50. Owed, not yet due, and not in any bucket.</li>
+</ul>
+<p>Write the same three numbers down every month on the same day. One report is a snapshot. Whether the past due share is rising or falling is what tells you if collection is working.</p>
+
+<h2>Who to call first</h2>
+<p>The general rule for any business is age and size. Xero's guide says: "Focus on the largest balances in the 61 to 90 and 90+ day buckets first." Construction adds three things to that rule.</p>
+<h3>1. A lien deadline can outrank an older balance</h3>
+<p>Many states give a contractor the right to claim a lien on the property for unpaid work, and that right ends on a date set by state law. The date is often counted from the work, such as the first or last day you furnished labor or materials, and not from the invoice. Siteline's article says: "Lien deadlines don't necessarily follow the same timeline as collections."</p>
+<p>Florida is one example. Its statute on recording a claim of lien says the claim may be recorded "not later than 90 days after the final furnishing of the labor or services or materials by the lienor". Nothing in that sentence refers to an invoice date or a due date.</p>
+<p>Now look at invoice 1048. Suppose the last day of work on that job was August 12, two days before the invoice was written. On November 30 the invoice is 78 days past due and sits in the 61-90 column, which looks like it has time left. But 90 days after August 12 is November 10. Under a rule worded like Florida's, the last day to record a lien was 20 days ago, on a day when the aging report still showed the invoice in the 31-60 column.</p>
+<p>An aging report cannot show this, because it does not know when the work ended. Keep the last day of work for each job beside its invoices, and learn the notice and lien dates that apply in your state before you need them. Other states use different counts and different starting events, and some require a written notice early in the job. A construction attorney in your state can tell you which apply to you.</p>
+<p>If your tracker counts a reminder from the invoice date, remember that the legal count started earlier, on a day of work. Set the reminder short enough to cover that gap.</p>
+<p>Missed deadlines are common. Siteline's 2026 report on subcontractor billing is based on a May 2026 survey of 492 construction finance and operations professionals. Contractor magazine reported one of its results: "56% of respondents said they had missed a critical mechanic's lien deadline during the past two years".</p>
+<h3>2. Add up the client, not only the invoice</h3>
+<p>Siteline's article again: "Five smaller balances with the same GC or on the same project can add up to significant exposure."</p>
+<p>In the example the oldest invoice, 1041, has a balance of $6,160.00. But Builder A also owes $8,640.00 on invoice 1052, so $14,800.00 is past due from one client, and another $7,110.00 comes due on December 16. That is one call about three invoices, and it is a bigger problem than the 90+ column alone shows.</p>
+<h3>3. Late and expected is different from late and unexplained</h3>
+<p>The same article: "Contractual terms tell you when payment is due, but payment history tells you what typically happens."</p>
+<p>Invoice 1055 is the largest balance on the report at $17,290.00, and it is 21 days past due. If Builder C has paid every earlier invoice about three weeks after the due date, this one is late and expected: confirm it has been approved and ask for the payment date. If Builder C has always paid on time, 21 days late is a change, and the invoice moves up the list.</p>
+<h3>The call list for November 30</h3>
+<ol>
+<li><strong>Builder B, invoices 1048 and 1061, $8,150.00 past due.</strong> Not the oldest and not the largest. It goes first because the work behind invoice 1048 ended 110 days ago. Check the notice and lien dates for that job, then call.</li>
+<li><strong>Builder A, invoices 1041 and 1052, $14,800.00 past due.</strong> Ask what the $5,000.00 payment on invoice 1041 was meant to cover and what is holding up the rest. You are still working for this client, so settle it before invoice 1067 comes due.</li>
+<li><strong>Builder C, invoice 1055, $17,290.00.</strong> Confirm the invoice is approved and get a date.</li>
+<li><strong>Owner D, invoice 1058, $1,275.00.</strong> Small, 40 days late, one call.</li>
+</ol>
+
+<h2>Before you call, find out what is holding the payment</h2>
+<p>An invoice is not always late because the client is slow. Siteline's article lists what else to check: "A missing waiver, expired compliance document, rejected pay app, incomplete backup, unresolved change order, or an outstanding approval may be what's actually holding things up."</p>
+<p>Look at the invoice the way the client's office sees it. Was it sent to the right person? Did the lien waiver and the insurance certificate go with it? Does it bill for a change that was never signed? An unsigned change is one of the easiest of these to prevent; the guide <a href="/guides/change-order-log-what-to-record.html">What goes in a change order log</a> covers how to track them.</p>
+<p>If the holdup is yours, fix it and send the invoice again. A reminder will not move an invoice that the client's office has rejected.</p>
+
+<h2>Make the call and write down what was said</h2>
+<p>Call. Jim Olsztynski, a trade magazine editor, wrote in a 2001 column for Roofing Contractor: "Phone calls are more effective than letters." He also wrote: "Make phone calls or send out reminders twice a month rather than every 30 days."</p>
+<p>For every invoice you call about, write down four things beside it:</p>
+<ul>
+<li>Who you spoke to and the date</li>
+<li>What is holding the payment, in their words</li>
+<li>The date they said it would be paid, and the amount</li>
+<li>The date you will look at it again</li>
+</ul>
+<p>A promised date turns an unexplained invoice into an expected one. When that date passes with no payment, the invoice goes back to the top of the list.</p>
+<p>Run the report on the same day every week. Siteline's article advises: "Review your A/R aging report at least weekly to stay on top of past-due balances and changing payment expectations."</p>
+
+<h2>When an invoice will not be collected</h2>
+<p>Some balances are never paid. Do not delete the invoice. Mark it as written off, with the date and the reason, so it leaves the aging total but stays in the record of that client.</p>
+<p>Whether a written-off invoice lowers your taxes depends on how you report income. The IRS says: "Generally, to deduct a bad debt, you must have previously included the amount in your income or loaned out your cash." A contractor on the cash method reports income when the money arrives, so an unpaid invoice was never counted as income. Ask your accountant which method you are on and what, if anything, you can deduct.</p>
+
+<h2>Checklist</h2>
+<ol>
+<li>List every open invoice with its date, terms, gross amount, retainage percent and payments received.</li>
+<li>Work out the due date, retainage held, net amount due and balance for each one.</li>
+<li>Pick an as-of date and count days past due from the due date.</li>
+<li>Put each balance in its bucket: Current, 1-30, 31-60, 61-90 or 90+.</li>
+<li>Total retainage held separately. Keep it out of the buckets until it is due.</li>
+<li>Total the balances by bucket and by client.</li>
+<li>Write down the past due share and the share more than 60 days past due, and compare them with last month.</li>
+<li>Check each past due job against the notice and lien dates that apply to it.</li>
+<li>For each past due invoice, find out what is holding the payment before you call.</li>
+<li>Call, starting with the jobs where a deadline is running, then the oldest unexplained balances and the clients who owe the most.</li>
+<li>Write down who you spoke to, the promised date and the day you will check again.</li>
+<li>Run the report again next week.</li>
+</ol>
+<!--SOURCES-->
+<ul class="src">
+<li><a href="https://www.netsuite.com/portal/resource/articles/accounting/accounts-receivable-aging.shtml">Kristina Russo, Accounts Receivable Aging Defined</a>, NetSuite (October 21, 2022)</li>
+<li><a href="https://www.xero.com/us/guides/accounts-receivable-aging-report/">Michelle Ives, Accounts receivable aging report: How to use it to get paid faster</a>, Xero (July 3, 2026)</li>
+<li><a href="https://www.intacct.com/ia/docs/en_AU/help_action/Accounts_Receivable/AR_reports/customer-aging-report.htm">Sage Intacct, Customer Aging report</a>, product help (last modified November 5, 2026)</li>
+<li><a href="https://support.siteline.com/en/articles/14556009-a-r-aging-report">Siteline Help Center, A/R Aging Report</a> (April 10, 2026)</li>
+<li><a href="https://www.siteline.com/blog/what-to-chase-first-ways-to-prioritize-your-a-r-aging-report">Bradley LaFave, What to Chase First: 5 Ways to Prioritize Your A/R Aging Report</a>, Siteline (September 10, 2026, updated September 16, 2026). Siteline sells billing software to subcontractors.</li>
+<li><a href="https://www.contractormag.com/management/news/55403190/subcontractors-are-still-financing-their-own-jobs-2026-survey-finds">Subcontractors are Still Financing Their Own Jobs, 2026 Survey Finds</a>, Contractor magazine (September 4, 2026), reporting on Siteline's report The State of Subcontractor Billing in 2026. The article says it was written with the help of generative AI tools and edited by the magazine's staff.</li>
+<li><a href="https://billd.com/blog/billds-sixth-annual-national-subcontractor-market-report-reveals-the-playbook-behind-the-industrys-fastest-growing-subcontractors/">Billd's Sixth Annual National Subcontractor Market Report Reveals the Playbook Behind the Industry's Fastest-Growing Subcontractors</a>, Billd press release (June 23, 2026). Billd is a finance company that serves subcontractors.</li>
+<li><a href="https://m.flsenate.gov/statutes/713.08">Section 713.08, Claim of lien</a>, 2026 Florida Statutes, subsection (5), on the Florida Senate website</li>
+<li><a href="https://www.roofingcontractor.com/articles/83917-tips-for-collecting-your-money">Jim Olsztynski, Tips for Collecting Your Money</a>, Roofing Contractor (April 30, 2001)</li>
+<li><a href="https://www.irs.gov/taxtopics/tc453">IRS, Topic no. 453, Bad debt deduction</a> (page last reviewed or updated November 9, 2026)</li>
+<li>The subcontractor, clients, invoices and amounts in the example are fictional. The lien example shows how one state's wording is counted and is not advice about any job.</li>
+</ul>
