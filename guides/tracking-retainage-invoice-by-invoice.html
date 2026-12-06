@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking Retainage Invoice by Invoice: Held, Due and Billed | Hive10000</title>
+<meta name="description" content="How a subcontractor tracks retainage: the amount held on each invoice, a ledger by job, the release terms beside it, and a worked example that finds retainage nobody billed and bills it.">
+<link rel="canonical" href="https://hive10000.com/guides/tracking-retainage-invoice-by-invoice.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Hive10000"><meta property="og:title" content="Tracking Retainage Invoice by Invoice: Held, Due and Billed | Hive10000"><meta property="og:description" content="How a subcontractor tracks retainage: the amount held on each invoice, a ledger by job, the release terms beside it, and a worked example that finds retainage nobody billed and bills it."><meta property="og:url" content="https://hive10000.com/guides/tracking-retainage-invoice-by-invoice.html"><meta property="og:image" content="https://hive10000.com/assets/p-invoice.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12263F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpolygon points='120,0 224,60 224,180 120,240 16,180 16,60' fill='%231E3A5F'/%3E%3Cpolygon points='86,70 110,84 110,112 86,126 62,112 62,84' fill='%23F6B21B'/%3E%3Cpolygon points='154,70 178,84 178,112 154,126 130,112 130,84' fill='%23F6B21B'/%3E%3Cpolygon points='86,114 110,128 110,156 86,170 62,156 62,128' fill='%23F6B21B'/%3E%3Cpolygon points='154,114 178,128 178,156 154,170 130,156 130,128' fill='%23F6B21B'/%3E%3Crect x='100' y='110' width='40' height='20' fill='%23F6B21B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tracking retainage invoice by invoice: what is held, when it is due and how to bill it", "description": "How a subcontractor tracks retainage: the amount held on each invoice, a ledger by job, the release terms beside it, and a worked example that finds retainage nobody billed and bills it.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Hive10000", "url": "https://hive10000.com/"}, "publisher": {"@type": "Organization", "name": "Hive10000", "url": "https://hive10000.com/"}, "mainEntityOfPage": "https://hive10000.com/guides/tracking-retainage-invoice-by-invoice.html", "image": "https://hive10000.com/assets/p-invoice.jpg"}</script>
+<style>
+:root{
+  --navy-950:#0A1628;
+  --navy-900:#0E1D33;
+  --navy-800:#12263F;
+  --navy-700:#1E3A5F;
+  --navy-600:#2C4C78;
+  --amber:#F6B21B;
+  --amber-600:#E09B10;
+  --amber-700:#D98E00;
+  --paper:#F7F5EF;
+  --paper-2:#EFEBE1;
+  --white:#FFFFFF;
+  --ink:#14213D;
+  --ink-2:#3C4A5E;
+  --ink-3:#5A6B80;
+  --line:#DCD8CE;
+  --cell-yellow:#FFF7CC;
+  --cell-blue:#1F45D1;
+  --green:#157A3A;
+  --red:#C0392B;
+  --radius:14px;
+  --shadow-lg:0 30px 60px -20px rgba(10,22,40,.45), 0 12px 24px -12px rgba(10,22,40,.25);
+  --shadow-md:0 14px 30px -14px rgba(10,22,40,.28);
+  --max:1180px;
+  --gutter:clamp(16px, 4vw, 40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:800}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-700)}
+.kicker::before{content:"";width:14px;height:16px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.dark .kicker{color:var(--amber)}
+.h2{font-size:clamp(30px,4.2vw,46px);margin-top:12px;max-width:22ch}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:60ch;margin-top:16px}
+.dark .lede{color:#B9C4D4}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn-amber{background:var(--amber);color:var(--navy-900);box-shadow:0 10px 24px -10px rgba(246,178,27,.7)}
+.btn-amber:hover{background:#FFC43A;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(246,178,27,.8)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--white);transform:translateY(-2px)}
+.btn-navy{background:var(--navy-800);color:var(--white)}
+.btn-navy:hover{background:var(--navy-700);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--navy-800);border-color:var(--navy-800)}
+.btn-outline:hover{background:var(--navy-800);color:var(--white);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,29,51,.92);backdrop-filter:saturate(160%) blur(10px);-webkit-backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--white)}
+.logo svg{height:36px;width:auto}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#D6DEEA;text-decoration:none;font-weight:600;font-size:15px;transition:color .15s}
+.nav-links a:hover{color:var(--amber)}
+.nav .btn{padding:10px 16px;font-size:14px}
+@media (max-width:860px){.nav-links{display:none}}
+@media (max-width:400px){.nav .wrap{gap:10px}.nav .btn{padding:9px 11px;font-size:13px}.nav .logo svg{height:30px}}
+@media (max-width:345px){.nav .wrap{gap:8px}.nav .btn{padding:8px 9px;font-size:12px}.nav .logo svg{height:26px}}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(160deg,var(--navy-700) 0%,var(--navy-800) 38%,var(--navy-950) 100%);color:var(--white);overflow:hidden;isolation:isolate}
+.hero .honey{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:1;pointer-events:none}
+.hero .glow{position:absolute;z-index:-1;width:70vw;height:70vw;max-width:900px;max-height:900px;right:-20vw;top:-25vw;border-radius:50%;background:radial-gradient(closest-side,rgba(246,178,27,.22),rgba(246,178,27,0));pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(64px,9vw,120px)}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px 7px 9px;border-radius:999px;font-size:13px;font-weight:600;color:#E6ECF5}
+.hero-pill b{display:inline-grid;place-items:center;background:var(--amber);color:var(--navy-900);font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:900;letter-spacing:-.035em;line-height:.98;margin-top:22px}
+.hero h1 .amber{color:var(--amber)}
+.hero h1 .dim{color:#8FA3BF}
+.hero .sub{font-size:clamp(17px,1.5vw,21px);color:#C5D0DF;max-width:52ch;margin-top:22px;line-height:1.55}
+.hero .sub strong{color:var(--white);font-weight:700}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:#AFBDD0;font-weight:500}
+.hero .proof li{display:flex;align-items:center;gap:8px}
+.hero .proof svg{width:16px;height:16px;color:var(--amber)}
+
+/* Sheet mock */
+.mock{position:relative;perspective:1600px}
+.mock .tags{display:contents}
+.mock-win{position:relative;background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;transform:rotateY(-7deg) rotateX(3deg);transform-origin:center;border:1px solid rgba(255,255,255,.2);transition:transform .5s ease}
+.mock:hover .mock-win{transform:rotateY(-3deg) rotateX(1deg)}
+.mock-bar{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:#E9ECF1;border-bottom:1px solid #D5DAE2}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#C9CFD8}
+.mock-bar i:nth-child(1){background:#F26B5B}.mock-bar i:nth-child(2){background:#F6B21B}.mock-bar i:nth-child(3){background:#45C26C}
+.mock-bar span{margin-left:auto;font-size:11px;font-weight:600;color:#5A6B80;letter-spacing:.02em;background:#fff;padding:3px 10px;border-radius:6px;border:1px solid #D5DAE2}
+.mock-fx{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;background:#F8F9FB;border-bottom:1px solid #E1E5EB;font-size:11px;color:#3C4A5E;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mock-fx b{background:#fff;border:1px solid #D5DAE2;padding:2px 8px;border-radius:4px;color:var(--navy-800);font-weight:700}
+.mock-fx em{font-style:normal;color:var(--ink-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock-win img{width:100%}
+.tag{position:absolute;background:var(--navy-900);color:var(--white);font-size:13px;font-weight:600;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12)}
+.tag .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
+.tag-1{left:-28px;top:34%}
+.tag-2{right:-22px;bottom:22%}
+.tag-1 .sw{background:var(--cell-yellow)}
+.tag-2 .sw{background:#fff}
+.tag-2 code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--amber);font-size:12px}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+  .mock-win{transform:none}
+  .mock:hover .mock-win{transform:none}
+  .mock{display:flex;flex-direction:column;gap:12px;max-width:640px}
+  .tag{position:static}
+  .mock .tags{display:flex;flex-wrap:wrap;gap:10px}
+}
+@media (max-width:520px){.tag{font-size:12px;padding:8px 11px}.tag-2 code{font-size:11px}}
+
+/* Trades strip */
+.trades{background:var(--navy-950);color:var(--white);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.trades .wrap{display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.trades .lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.trades ul{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:700;font-size:15px;letter-spacing:.01em;color:#DCE4EF}
+.trades li{display:flex;align-items:center;gap:9px}
+.trades li::before{content:"";width:9px;height:10px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.9}
+.trades .tail{margin-left:auto;font-size:14px;color:#8FA3BF}
+@media (max-width:760px){.trades .tail{margin-left:0}}
+
+/* Sections */
+.section{padding:clamp(64px,8vw,112px) 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#C9C3B5}
+.card .shot{position:relative;aspect-ratio:16/10;background:#E9ECF1;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transform:scale(1.001);transition:transform .5s ease}
+.card:hover .shot img{transform:scale(1.03)}
+.card .shot .num{position:absolute;left:12px;top:12px;width:34px;height:38px;display:grid;place-items:center;background:var(--navy-800);color:var(--amber);font-weight:800;font-size:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1;gap:14px}
+.card h3{font-size:21px;letter-spacing:-.015em}
+.card .file{font-size:12.5px;color:var(--ink-3);font-weight:600;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:4px}
+.bul{display:grid;gap:8px;color:var(--ink-2);font-size:15px}
+.bul li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.bul li::before{content:"";flex:none;margin-top:7px;width:8px;height:9px;background:var(--amber-600);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.price{display:flex;flex-direction:column;line-height:1}
+.price b{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.price span{font-size:12px;color:var(--ink-3);font-weight:600;margin-top:4px}
+.card .btn{padding:12px 18px;font-size:15px}
+details.inside{border-top:1px solid var(--line);margin:0 -22px -20px;padding:0 22px}
+details.inside summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-weight:700;font-size:14px;color:var(--navy-700);user-select:none}
+details.inside summary::-webkit-details-marker{display:none}
+details.inside summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--navy-700);border-bottom:2px solid var(--navy-700);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.inside[open] summary::after{transform:rotate(-135deg)}
+details.inside .in{padding:0 0 20px;font-size:14.5px;color:var(--ink-2)}
+details.inside .in p{margin-bottom:12px}
+details.inside .in ul{display:grid;gap:6px}
+details.inside .in li{padding-left:16px;position:relative}
+details.inside .in li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--navy-700);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card.bundle{background:linear-gradient(160deg,var(--navy-700),var(--navy-900));color:var(--white);border-color:var(--navy-700);grid-column:span 1}
+.card.bundle .honeycell{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.card.bundle .body{position:relative;padding:26px 24px 24px}
+.card.bundle .bul{color:#C9D3E1}
+.card.bundle .bul li::before{background:var(--amber)}
+.card.bundle .price span{color:#AFBDD0}
+.card.bundle .buy{border-top-color:rgba(255,255,255,.18)}
+.card.bundle .save{display:inline-flex;align-self:flex-start;background:var(--amber);color:var(--navy-900);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.card.bundle h3{font-size:26px}
+.card.bundle .stack{display:grid;gap:6px;margin-top:4px}
+.card.bundle .stack span{display:flex;align-items:center;gap:10px;font-size:14px;color:#E1E8F2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:8px 12px;border-radius:8px}
+.card.bundle .stack span::before{content:"";width:10px;height:11px;background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card.bundle details.inside{border-top-color:rgba(255,255,255,.18)}
+.card.bundle details.inside summary{color:var(--amber)}
+.card.bundle details.inside summary::after{border-color:var(--amber)}
+.card.bundle details.inside .in{color:#C9D3E1}
+.card.bundle details.inside .in li::before{background:var(--amber)}
+.fine{margin-top:28px;font-size:14px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 28px}
+.fine li{display:flex;gap:8px;align-items:center}
+.fine svg{width:16px;height:16px;color:var(--green)}
+
+/* Prompt book feature */
+.pb{margin-top:26px;display:grid;grid-template-columns:1.25fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm,0 1px 2px rgba(16,32,56,.06))}
+.pb .pb-img{background:linear-gradient(135deg,#0B1A2F,#1E3A5F);display:flex;align-items:center}
+.pb .pb-img img{width:100%;height:auto;display:block}
+.pb .pb-body{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.pb .pb-tag{align-self:flex-start;background:var(--amber);color:var(--navy-900);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.pb h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.015em}
+.pb p{color:var(--ink-2);font-size:15.5px}
+.pb .pb-buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.pb .sample{color:var(--navy-700);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.pb{grid-template-columns:1fr}}
+
+/* How it works */
+.how{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;position:relative}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:28px 26px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);transition:transform .22s ease,box-shadow .22s ease}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.step .n{width:54px;height:60px;display:grid;place-items:center;background:var(--navy-800);color:var(--amber);font-weight:900;font-size:22px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:18px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--ink-2);font-size:15.5px}
+.step .meta{margin-top:16px;font-size:13px;font-weight:600;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.step .meta svg{width:15px;height:15px;color:var(--amber-700)}
+
+/* Color system */
+.colors{background:var(--navy-900);color:var(--white)}
+.colors .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:900px){.colors .wrap{grid-template-columns:1fr}}
+.legend{display:grid;gap:14px;margin-top:28px}
+.legend li{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:16px 18px;border-radius:12px}
+.legend .sw{flex:none;width:46px;height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.25);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace}
+.legend .sw.y{background:var(--cell-yellow);color:var(--cell-blue)}
+.legend .sw.w{background:#fff;color:#111}
+.legend .sw.g{background:#fff;color:var(--green)}
+.legend b{display:block;font-size:16px;margin-bottom:2px}
+.legend p{font-size:14.5px;color:#B9C4D4}
+.sheet{background:#fff;color:#111;border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;font-size:13.5px;border:1px solid rgba(255,255,255,.2)}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sheet th,.sheet td{border:1px solid #D5D9E0;padding:8px 10px;text-align:left;height:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet thead th{background:#EEF1F5;color:#5A6B80;font-weight:600;font-size:11px;text-align:center;height:26px;padding:3px}
+.sheet td.rh{background:#EEF1F5;color:#5A6B80;font-size:11px;text-align:center;width:34px;padding:3px;font-weight:600}
+.sheet th.col-a{width:34px}
+.sheet .hdr td{background:var(--navy-700);color:#fff;font-weight:700}
+.sheet td.y{background:var(--cell-yellow);color:var(--cell-blue);text-align:right;font-weight:500}
+.sheet td.y.l{text-align:left}
+.sheet td.f{text-align:right;color:#111;position:relative;cursor:help}
+.sheet td.f.b{font-weight:800}
+.sheet td.g{color:var(--green);text-align:left}
+.sheet td.f[data-fx]:hover::after{content:attr(data-fx);position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;background:var(--navy-900);color:var(--amber);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600}
+.sheet .fxbar{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;background:#F8F9FB;border-bottom:1px solid #E1E5EB;font-size:12px;color:#3C4A5E;font-family:ui-monospace,Menlo,Consolas,monospace}
+.sheet .fxbar b{background:#fff;border:1px solid #D5DAE2;padding:2px 8px;border-radius:4px;color:var(--navy-800)}
+.sheet .fxbar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hint{margin-top:12px;font-size:13px;color:#8FA3BF;display:flex;align-items:center;gap:8px}
+.hint svg{width:14px;height:14px;color:var(--amber)}
+@media (max-width:560px){.sheet{font-size:12px}.sheet th,.sheet td{padding:6px 7px;height:34px}.sheet .cc{display:none}.sheet col:nth-child(4){width:16%!important}.sheet col:nth-child(2){width:30%!important}}
+
+/* Newsletter */
+.alerts{position:relative;background:linear-gradient(135deg,var(--amber) 0%,#F5A500 60%,var(--amber-700) 100%);color:var(--navy-900);overflow:hidden}
+.alerts .honey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.alerts .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+@media (max-width:900px){.alerts .wrap{grid-template-columns:1fr}}
+.alerts .kicker{color:var(--navy-800)}
+.alerts .kicker::before{background:var(--navy-800)}
+.alerts h2{font-size:clamp(32px,4.6vw,54px);max-width:14ch}
+.alerts .lede{color:#3A2E05;max-width:48ch}
+.alerts .free{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--navy-900);color:var(--amber);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:7px}
+.alerts .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.alerts .chips span{background:rgba(14,29,51,.1);border:1px solid rgba(14,29,51,.22);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.form-card{background:var(--white);color:var(--ink);border-radius:16px;padding:28px;box-shadow:var(--shadow-lg)}
+.form-card h3{font-size:22px;margin-bottom:6px}
+.form-card .sub{font-size:14.5px;color:var(--ink-2);margin-bottom:20px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+.field input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);border-radius:10px;background:#FBFAF7;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field input:focus{outline:none;border-color:var(--navy-700);box-shadow:0 0 0 4px rgba(30,58,95,.15);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 130px;gap:12px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.form-card .btn{width:100%;margin-top:4px}
+.form-card .note{margin-top:14px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.form-msg{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;font-size:15px;font-weight:600}
+.form-msg.ok{display:block;background:#E8F6EC;color:#13582B;border:1px solid #BFE3CA}
+.form-msg.err{display:block;background:#FDECEA;color:#8B2A20;border:1px solid #F5C6C0}
+.form-done{display:none;text-align:center;padding:24px 8px}
+.form-done svg{width:56px;height:56px;color:var(--green);margin:0 auto 12px}
+.form-done h3{font-size:24px}
+.form-done p{color:var(--ink-2);margin-top:8px;font-size:15px}
+
+/* FAQ */
+.faq-list{margin-top:36px;border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.01em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy-800);background-image:linear-gradient(var(--amber),var(--amber)),linear-gradient(var(--amber),var(--amber));background-size:12px 2px,2px 12px;background-position:center;background-repeat:no-repeat;transition:transform .2s}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list .a{padding:0 0 24px;color:var(--ink-2);max-width:72ch;font-size:16px}
+.faq-list .a p+p{margin-top:10px}
+.faq-list a{color:var(--navy-700);font-weight:600}
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr}}
+.faq-side{position:sticky;top:92px}
+.faq-side .contact{margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:15px;color:var(--ink-2)}
+.faq-side .contact b{display:block;color:var(--ink);margin-bottom:6px}
+.faq-side .contact a{color:var(--navy-700);font-weight:700;text-decoration:none;word-break:break-all}
+@media (max-width:900px){.faq-side{position:static}}
+
+/* Legal */
+.legal{background:var(--white);border-top:1px solid var(--line)}
+.legal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+@media (max-width:860px){.legal .wrap{grid-template-columns:1fr}}
+.legal h2{font-size:24px;margin-bottom:14px}
+.legal h3{font-size:15px;margin:18px 0 6px;letter-spacing:0}
+.legal p{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.legal p+p{margin-top:8px}
+.legal .upd{font-size:12.5px;color:var(--ink-3);margin-top:16px}
+
+/* Footer */
+footer{background:var(--navy-950);color:#AFBDD0;padding:52px 0 32px}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+@media (max-width:760px){footer .top{grid-template-columns:1fr}}
+footer .logo svg{height:40px}
+footer p{font-size:14.5px;margin-top:14px;max-width:46ch}
+footer h4{color:var(--white);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+footer ul{display:grid;gap:9px;font-size:15px}
+footer a{color:#D6DEEA;text-decoration:none}
+footer a:hover{color:var(--amber)}
+footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:24px;font-size:13.5px}
+footer .disc{font-size:13px;color:#8FA3BF;max-width:70ch;margin-top:14px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .btn,.card,.step,.mock-win,.card .shot img{transition:none}
+}
+</style>
+<style>
+.art{padding:clamp(28px,5vw,64px) 0}
+.art .col{max-width:780px}
+.art .crumb{font-size:14px;color:var(--ink-3);margin-bottom:18px}.art .crumb a{color:var(--navy-700);font-weight:600;text-decoration:none}
+.art h1{font-size:clamp(29px,4.2vw,44px);letter-spacing:-.02em;line-height:1.1;margin-top:12px}
+.art .meta{font-size:14px;color:var(--ink-3);margin-top:14px}
+.art .body{margin-top:22px;color:var(--ink-2);font-size:17px;line-height:1.65}
+.art .body p{margin-top:16px}
+.art .body h2{font-size:clamp(22px,2.6vw,27px);color:var(--ink);margin-top:42px;line-height:1.2}
+.art .body h3{font-size:19px;color:var(--ink);margin-top:28px;line-height:1.25;letter-spacing:-.01em}
+.art .body ul,.art .body ol{margin-top:14px;padding-left:24px;display:grid;gap:9px}
+.art .body ul{list-style:disc}.art .body ol{list-style:decimal}
+.art .body li::marker{color:var(--amber-700);font-weight:700}
+.art .body a{color:var(--navy-700);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+.art .body strong{color:var(--ink)}
+.art .tbl{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.art table.wide{min-width:760px}
+.art .swipe{display:none}
+@media (max-width:820px){.art .swipe{display:block;font-size:13px;color:var(--ink-3);margin-top:8px}}
+.art th,.art td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.art tbody tr:last-child td{border-bottom:0}
+.art thead th{background:var(--navy-800);color:var(--white);font-size:13px;font-weight:700;letter-spacing:.01em}
+.art .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.art tr.tot td{font-weight:800;color:var(--ink);background:var(--paper)}
+.art code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--ink)}
+.art .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--amber);padding:12px 16px;border-radius:8px;color:var(--ink);overflow-x:auto}
+.art .cta{margin-top:40px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow-md)}
+.art .cta h2{font-size:21px;margin:0}
+.art .cta p{margin-top:8px;font-size:15.5px;color:var(--ink-2)}
+.art .cta .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:16px}
+.art .cta .more{color:var(--navy-700);font-weight:700;font-size:14.5px}
+.art .src{font-size:14.5px}
+.art .disc{margin-top:22px;color:var(--ink-3);font-size:14px}
+.art .others{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.art .others a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--white);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.art .others a span{display:block;font-weight:500;color:var(--ink-3);font-size:13px;margin-top:3px}
+.art .glist{display:grid;gap:14px;margin-top:28px}
+.art .glist a{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);text-decoration:none;color:var(--ink)}
+.art .glist a:hover{border-color:#C9C3B5;box-shadow:var(--shadow-md)}
+.art .glist b{display:block;font-size:19px;letter-spacing:-.01em;line-height:1.25;margin-top:6px}
+.art .glist span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:6px}
+.art .glist i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-700)}
+.rv{opacity:1!important;transform:none!important}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6B21B"/><stop offset="1" stop-color="#D98E00"/></linearGradient>
+    <linearGradient id="g-navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A5F"/><stop offset="1" stop-color="#12263F"/></linearGradient>
+    <linearGradient id="g-navy-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4C78"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 240 240">
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="url(#g-navy)"/>
+      <polygon points="86,70 110,84 110,112 86,126 62,112 62,84" fill="url(#g-amber)"/>
+      <polygon points="154,70 178,84 178,112 154,126 130,112 130,84" fill="url(#g-amber)"/>
+      <polygon points="86,114 110,128 110,156 86,170 62,156 62,128" fill="url(#g-amber)"/>
+      <polygon points="154,114 178,128 178,156 154,170 130,156 130,128" fill="url(#g-amber)"/>
+      <rect x="100" y="110" width="40" height="20" fill="url(#g-amber)"/>
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#2C4C78" stroke-width="3"/>
+    </symbol>
+    <symbol id="mark-dark" viewBox="0 0 240 240">
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="url(#g-navy-light)"/>
+      <polygon points="86,70 110,84 110,112 86,126 62,112 62,84" fill="url(#g-amber)"/>
+      <polygon points="154,70 178,84 178,112 154,126 130,112 130,84" fill="url(#g-amber)"/>
+      <polygon points="86,114 110,128 110,156 86,170 62,156 62,128" fill="url(#g-amber)"/>
+      <polygon points="154,114 178,128 178,156 154,170 130,156 130,128" fill="url(#g-amber)"/>
+      <rect x="100" y="110" width="40" height="20" fill="url(#g-amber)"/>
+      <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#5C7CA8" stroke-width="3"/>
+    </symbol>
+    <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(1.6)">
+      <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L56 80 L56 112 M28 64 L0 80 L0 112" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </pattern>
+    <symbol id="chk" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/#top" aria-label="Hive10000 home">
+      <svg viewBox="0 0 1200 320" role="img" aria-label="Hive10000, Tools for the Trades">
+        <use href="#mark-dark" x="60" y="40" width="240" height="240"/>
+        <text x="330" y="178" font-family="Inter Display, Inter, Arial, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#FFFFFF">HIVE<tspan fill="#F6B21B">10000</tspan></text>
+        <text x="336" y="238" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="9" fill="#8FA3BF">TOOLS FOR THE TRADES</text>
+      </svg>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/#templates">Templates</a>
+      <a href="/#prompts">Prompt book</a>
+      <a href="/#how">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-amber" href="https://hive10000.gumroad.com/l/jegjor">Get the Office Pack, $59</a>
+  </div>
+</header>
+<main><article class="art"><div class="wrap"><div class="col">
+<div class="crumb"><a href="/">Hive10000</a> / <a href="/guides/">Guides</a></div>
+<span class="kicker">Getting paid</span>
+<h1>Tracking retainage invoice by invoice: what is held, when it is due and how to bill it</h1>
+<div class="meta">Published December 6, 2026. For small trades contractors and subcontractors.</div>
+<div class="body">
+<p>Retainage is the part of each payment that a client holds back until the job is finished. JR Suralta, writing for Fit Small Business, defines it this way: "Retainage in construction is the portion of each progress payment, often 5% to 10%, that a project owner or general contractor (GC) holds back until the work is substantially or fully complete."</p>
+<p>It is money you have earned, and you will wait for it. Siteline's 2026 report on subcontractor billing is based on a May 2026 survey of 492 construction finance and operations professionals. Contractor magazine reported what it found on retainage: "43% of subcontractors reported waiting more than 90 days to collect final payment and retainage, compared with 15% of general contractors." The article goes on: "Nearly one in five subcontractors waits six months or more."</p>
+<p>Money that is owed for half a year and sits on no open invoice is easy to lose track of. This guide sets up a retainage ledger with one line per invoice and works it on three jobs. It uses the electrical subcontractor from the guide <a href="/guides/ar-aging-report-for-subcontractors.html">AR aging for a subcontractor</a>. The subcontractor, the clients and the amounts are fictional.</p>
+
+<h2>Why it is held, and how much</h2>
+<p>Suralta gives the reason: "Retainage is money the paying party withholds from each progress payment as security that the work will be finished and any defects corrected." It passes down the chain of contracts: "The project owner withholds retainage from the GC, and the GC withholds retainage from its subcontractors, usually at the same percentage or less."</p>
+<p>Usually, not always. Claire Wilson, co-founder and chief executive of Siteline, which sells billing software to subcontractors, writes: "It's not uncommon for general contractors (GCs) to withhold more from their subs than the owner is withholding from them."</p>
+<p>The percentage comes from your contract. On some kinds of work the law sets a limit. Three examples, as the rules read in December 2026:</p>
+<ul>
+<li><strong>Federal construction contracts.</strong> The Federal Acquisition Regulation lets the government hold back part of a progress payment when satisfactory progress has not been achieved. It says: "The amount of retainage withheld shall not exceed 10 percent of the approved estimated amount". The same section says: "Retainage should not be used as a substitute for good contract management". This is the rule between the government and its contractor.</li>
+<li><strong>Florida public work.</strong> Section 255.078 of the Florida Statutes says that on a contract for construction services "a public entity may withhold from each progress payment made to the contractor an amount not exceeding 5 percent of the payment as retainage". The section does not apply when the total cost in the contract is $200,000 or less, and it does not cover private jobs.</li>
+<li><strong>California private work.</strong> Section 8811 of the California Civil Code covers contracts for private work entered into on or after January 1, 2026. Retention held by an owner, a direct contractor or a subcontractor "shall not exceed 5 percent of the payment." The limit does not apply on a residential project that is not mixed-use and does not exceed four stories, and there is an exception that turns on a required bond.</li>
+</ul>
+<p>These are three rules out of many. States differ, and public and private work often differ inside one state. Read the retainage clause in every contract you sign, and ask a construction attorney in your state which limits apply to you.</p>
+
+<h2>The arithmetic for one invoice</h2>
+<p>Bill the full amount of the work and show retainage as a deduction.</p>
+<ul>
+<li><strong>Retainage held</strong> = gross amount x retainage percent</li>
+<li><strong>Net amount due</strong> = gross amount - retainage held</li>
+</ul>
+<p>Take invoice 1052 in the example. The gross amount is $9,600.00 and Builder A holds 10%.</p>
+<ul>
+<li>Retainage held: $9,600.00 x 10% = $960.00</li>
+<li>Net amount due: $9,600.00 - $960.00 = $8,640.00</li>
+</ul>
+<p>Do not bill only the net amount. Suralta's example is a bill with $5,000 held from it: "If you bill only the $45,000 net amount, your books will understate the revenue you earned, and you'll have no record of the $5,000 you still need to collect."</p>
+<p>Record the percent on every invoice, not once for the job. The rate can change while the job runs. Florida's public work statute, for one, does not stop a public entity from "incrementally reducing the rate of retainage pursuant to a schedule provided for in the contract". If your contract lowers the rate partway through, the invoices before and after the change carry different percents, and only a record kept by invoice adds up to the right total.</p>
+<p>Then compare your figure with what the client held. The approved pay application or the payment stub shows it. If the two differ, find out why before you send the next invoice.</p>
+
+<h2>Why the aging report cannot do this job</h2>
+<p>An accounts receivable aging report lists open invoices by how late they are. Retainage is kept out of its columns on purpose, because retainage is owed and is not late. Suralta describes what happens when it is left in: "Otherwise, a $20,000 retainage balance looks like a customer who is months past due."</p>
+<p>That rule has a cost. An invoice that is paid in full, less retainage, has no balance left, so it drops off the aging report, and the retainage held on it drops off with it. When every invoice on a job has been paid, the job is gone from the report while the client still holds your money.</p>
+<p>Hayley Null, writing for the accounting software company NetSuite in 2023, names the result: "Busy project managers can easily forget to send an invoice for retainage owed or neglect to pay retainage due." Suralta lists it among the common mistakes: "Retainage often comes due months after the crew leaves the site. Without a schedule, nobody sends the release invoice."</p>
+<p>So retainage needs a list of its own. Suralta calls it a retainage schedule: "A retainage schedule lists every job with an open retainage balance, so nothing slips through after your crew moves to the next project."</p>
+
+<h2>The retainage ledger</h2>
+<p>Keep one line for every invoice that had retainage held from it, whether the invoice has been paid or not. Each line needs:</p>
+<ul>
+<li>The job and the client</li>
+<li>The invoice number and date</li>
+<li>The gross amount</li>
+<li>The retainage percent</li>
+<li><strong>Retainage held</strong> = gross amount x retainage percent</li>
+<li><strong>Retainage billed</strong>, which stays at zero until you bill it</li>
+<li><strong>Still held</strong> = retainage held - retainage billed</li>
+</ul>
+<p>Then keep three facts for each job beside its invoices:</p>
+<ul>
+<li>The release terms from the contract: what event makes the retainage due and what documents you must hand in</li>
+<li>The last day you worked on the job</li>
+<li>The date the release event happened, left blank until it does</li>
+</ul>
+<p>Wilson describes what the list is for: "Your team needs a way to see what's being held across every job, when each balance becomes eligible for release, and anything standing between you and billing it."</p>
+
+<h2>The example: three jobs on November 30</h2>
+<p>The aging report in the earlier guide had eight open invoices. Five of them had retainage held: three on a job for Builder A at 10% and two on a job for Builder C at 5%. That report showed $4,637.50 of retainage.</p>
+<p>The ledger has those five invoices and three more. They belong to an earlier job for Builder A that the shop finished in June. All three were paid in full, less 10%, so the aging report has no line for them.</p>
+<ul>
+<li><strong>Job 1:</strong> Builder A, the earlier job, finished. Retainage 10%.</li>
+<li><strong>Job 2:</strong> Builder A, the current job. Retainage 10%.</li>
+<li><strong>Job 3:</strong> Builder C, the current job. Retainage 5%.</li>
+</ul>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Invoice, job</th><th class="n">Gross</th><th class="n">Held</th></tr></thead>
+<tbody>
+<tr><td>1012 Job 1, paid</td><td class="n">$9,400.00</td><td class="n">$940.00</td></tr>
+<tr><td>1020 Job 1, paid</td><td class="n">$7,800.00</td><td class="n">$780.00</td></tr>
+<tr><td>1027 Job 1, paid</td><td class="n">$4,300.00</td><td class="n">$430.00</td></tr>
+<tr><td>1041 Job 2, open</td><td class="n">$12,400.00</td><td class="n">$1,240.00</td></tr>
+<tr><td>1052 Job 2, open</td><td class="n">$9,600.00</td><td class="n">$960.00</td></tr>
+<tr><td>1067 Job 2, open</td><td class="n">$7,900.00</td><td class="n">$790.00</td></tr>
+<tr><td>1055 Job 3, open</td><td class="n">$18,200.00</td><td class="n">$910.00</td></tr>
+<tr><td>1064 Job 3, open</td><td class="n">$14,750.00</td><td class="n">$737.50</td></tr>
+<tr class="tot"><td>Total</td><td class="n">$84,350.00</td><td class="n">$6,787.50</td></tr>
+</tbody></table></div>
+<p>Nothing has been billed yet, so the whole $6,787.50 is still held. Total it by job:</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th>Job</th><th class="n">Billed</th><th class="n">Still held</th></tr></thead>
+<tbody>
+<tr><td>Job 1, Builder A</td><td class="n">$21,500.00</td><td class="n">$2,150.00</td></tr>
+<tr><td>Job 2, Builder A</td><td class="n">$29,900.00</td><td class="n">$2,990.00</td></tr>
+<tr><td>Job 3, Builder C</td><td class="n">$32,950.00</td><td class="n">$1,647.50</td></tr>
+<tr class="tot"><td>Total</td><td class="n">$84,350.00</td><td class="n">$6,787.50</td></tr>
+</tbody></table></div>
+<p>The aging report said $4,637.50. The ledger says $6,787.50. The difference, $2,150.00, is Job 1.</p>
+<p>Add the two reports together to see everything the shop is owed: $62,637.50 on open invoices plus $6,787.50 of retainage is $69,425.00. Retainage is 9.8% of it.</p>
+
+<h2>When is each balance due?</h2>
+<p>The amount held is half of the ledger. The other half is the release terms. In this example both builders' contracts release retainage when the builder's whole project is substantially complete, not when the electrical work is done.</p>
+<ul>
+<li><strong>Job 1.</strong> The shop's last day of work was June 12. Builder A's project reached substantial completion on September 25. The $2,150.00 has been billable since that day.</li>
+<li><strong>Job 2.</strong> The project is still under way. The $2,990.00 is not due.</li>
+<li><strong>Job 3.</strong> The project is still under way. The $1,647.50 is not due.</li>
+</ul>
+<p>On November 30 the Job 1 retainage has been billable for 66 days, and nobody has billed it. There was no open invoice, so there was no line on the aging report, so nobody called. Wilson describes how this happens: "The money may sit for months after you've finished your scope because the release is tied to final approvals further upstream."</p>
+<p>Look at what that sum is. The shop billed $21,500.00 on Job 1. If it priced the job to keep 10% after all costs, its profit on the job is $2,150.00, which is the amount still sitting with the builder 171 days after the last day of work. Siteline's announcement of its report makes the same point: "Because the amount withheld is often the entire margin on a job, a sub can finish the work and still wait half a year to see its profit while fronting the costs of the next one."</p>
+
+<h2>Bill it</h2>
+<p>Retainage that has been released by the contract still has to be asked for. Suralta's instruction: "Once you meet the release conditions, send a release invoice or final pay application for the retainage balance, and attach the documents the contract requires."</p>
+<p>On November 30 the shop writes invoice 1070 to Builder A for the retainage on Job 1: $2,150.00, net 30, with no retainage held from it. It is due December 30.</p>
+<p>Two records change. In the ledger, the three Job 1 lines now show their retainage as billed and nothing still held. In the aging report, invoice 1070 appears in the Current column.</p>
+<div class="tbl"><table style="font-size:14px">
+<thead><tr><th></th><th class="n">Before</th><th class="n">After</th></tr></thead>
+<tbody>
+<tr><td>Retainage still held</td><td class="n">$6,787.50</td><td class="n">$4,637.50</td></tr>
+<tr><td>Open invoices</td><td class="n">$62,637.50</td><td class="n">$64,787.50</td></tr>
+<tr class="tot"><td>Total owed</td><td class="n">$69,425.00</td><td class="n">$69,425.00</td></tr>
+</tbody></table></div>
+<p>The total has not moved. $2,150.00 has gone from a list nobody was reading to the report somebody works every week. If it is unpaid on December 31 it is one day past due, and it ages and gets called about like any other invoice. Builder A is already on the call list from the earlier guide, with $14,800.00 past due on Job 2, so this is one more item for the same call.</p>
+<p>Send the paperwork with the invoice. Suralta warns: "A missing lien waiver or warranty letter can hold up the entire retainage balance." List what the contract asks for at closeout and gather it as the job winds down. Read a final lien waiver before you sign it. If it says you have been paid in full and the retainage has not arrived, ask a construction attorney before you sign.</p>
+
+<h2>Lien deadlines do not wait for retainage</h2>
+<p>Wilson again: "Lien and notice deadlines also need to stay visible throughout that wait; a long retainage timeline doesn't stop those clocks from running."</p>
+<p>The earlier guide quoted Florida's statute on recording a claim of lien: "not later than 90 days after the final furnishing of the labor or services or materials by the lienor". Count it on Job 1. The last day of work was June 12, and 90 days after June 12 is September 10. The builder's project reached substantial completion on September 25. Under a rule worded like Florida's, the last day to record a lien came 15 days before the retainage could be billed at all.</p>
+<p>That is why the last day of work sits in the ledger beside the release terms. Other states count differently and from different events. Learn the notice and lien dates that apply to each job while the job is still running, and ask a construction attorney in your state when the money is large.</p>
+
+<h2>Before you sign the next contract</h2>
+<p>Wilson's summary: "Once you sign, managing retainage well comes down to knowing exactly what you're owed and what needs to happen to collect it." Both of those are in the contract before the job starts. Find five things in it and write them at the top of the job's section of the ledger:</p>
+<ul>
+<li>The retainage percent</li>
+<li>Whether the percent drops during the job, and when</li>
+<li>The event that releases it: your work being done, or the whole project</li>
+<li>The documents you must hand in to be paid</li>
+<li>How many days the client has to pay once you bill it</li>
+</ul>
+
+<h2>Checklist</h2>
+<ol>
+<li>Read the retainage clause: the percent, any change in it, the release event and the documents.</li>
+<li>Bill the gross amount and show retainage as a deduction.</li>
+<li>Record the percent and the amount held on every invoice, and compare it with what the client held.</li>
+<li>Keep a ledger line for every invoice with retainage, paid or not.</li>
+<li>Total the retainage still held by job.</li>
+<li>Beside each job, keep the release terms, the last day of work and the date of the release event.</li>
+<li>Every month, check each job for its release event and compare the total still held with last month.</li>
+<li>When retainage is released, bill it as its own invoice and attach the closeout documents.</li>
+<li>Mark it as billed in the ledger and age the new invoice from its due date.</li>
+<li>Check the notice and lien dates for each job. They run on their own count.</li>
+<li>Call about a late retainage invoice the way you call about any other.</li>
+</ol>
+</div>
+<div class="cta"><h2>Invoice &amp; Payment Tracker</h2>
+<p>The Invoice &amp; Payment Tracker is a 100-row invoice register with filters and column totals. Enter each invoice with its date, terms, gross amount, retainage percent and payments received; the workbook computes due date, retainage held, net amount due, balance, days past due and the aging bucket (Current, 1-30, 31-60, 61-90, 90+). The retainage percent is set per invoice, and an AR Summary totals the buckets and each client. Excel workbook, no macros, one-time purchase.</p>
+<div class="row"><div class="price"><b>$19</b><span>one-time</span></div><a class="btn btn-navy" href="https://hive10000.gumroad.com/l/fhhice">Buy now <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="more" href="/invoice-payment-tracker-template.html">See what is in the workbook</a></div></div>
+<div class="body"><h2>Sources</h2>
+<ul class="src">
+<li><a href="https://fitsmallbusiness.com/accounting/retainage-in-construction/">JR Suralta, Retainage in Construction: How to Track, Bill &amp; Record It</a>, Fit Small Business (no date shown on the page; read December 6, 2026)</li>
+<li><a href="https://www.contractormag.com/management/news/55403190/subcontractors-are-still-financing-their-own-jobs-2026-survey-finds">Subcontractors are Still Financing Their Own Jobs, 2026 Survey Finds</a>, Contractor magazine (September 4, 2026), reporting on Siteline's report The State of Subcontractor Billing in 2026. The article says it was written with the help of generative AI tools and edited by the magazine's staff.</li>
+<li><a href="https://www.siteline.com/blog/theres-good-news-about-retainage">Claire Wilson, Believe It or Not, There's Good News About Retainage</a>, Siteline (September 1, 2026). Siteline sells billing software to subcontractors.</li>
+<li><a href="https://www.siteline.com/blog/92-percent-of-subcontractors-floated-payroll-last-year-new-siteline-report-finds">92% of Subcontractors Floated Payroll Last Year, New Siteline Report Finds</a>, Siteline (August 13, 2026, updated August 18, 2026)</li>
+<li><a href="https://www.netsuite.com/portal/resource/articles/financial-management/protect-your-construction-business-profitability-with-retainage.shtml">Hayley Null, Protect Your Construction Business' Profitability with Retainage</a>, NetSuite (January 23, 2023)</li>
+<li><a href="https://www.acquisition.gov/far/32.103">Federal Acquisition Regulation 32.103, Progress payments under construction contracts</a>, on acquisition.gov (FAC 2026-01, effective March 13, 2026)</li>
+<li><a href="https://m.flsenate.gov/statutes/255.078">Section 255.078, Public construction retainage</a>, 2026 Florida Statutes, subsections (1), (2) and (6), on the Florida Senate website</li>
+<li><a href="https://california.public.law/codes/civil_code_section_8811">California Civil Code section 8811</a>, read on the public.law website, and <a href="https://legiscan.com/CA/text/SB61/2025">Senate Bill 61, Chapter 49, Statutes of 2025</a>, the bill that wrote it, read on LegiScan. California's own legislative website was not read.</li>
+<li><a href="https://m.flsenate.gov/statutes/713.08">Section 713.08, Claim of lien</a>, 2026 Florida Statutes, subsection (5), on the Florida Senate website</li>
+<li>The subcontractor, clients, jobs, invoices and amounts in the example are fictional. The lien example shows how one state's wording is counted and is not advice about any job.</li>
+</ul>
+</div>
+<p class="disc">This guide was written with the assistance of AI tools and checked against the sources listed. Rates and rules change; confirm any figure before relying on it. Not accounting, legal or tax advice.</p>
+<div class="body"><h2>More guides</h2></div><div class="others"><a href="/guides/labor-burden-small-crew.html">Labor burden for a small crew: what to include and a worked example<span>Guide</span></a><a href="/guides/markup-vs-margin-on-a-bid.html">Markup versus margin on a bid, with the two formulas side by side<span>Guide</span></a><a href="/guides/change-order-log-what-to-record.html">What goes in a change order log, with a filled-in example<span>Guide</span></a><a href="/guides/how-to-price-a-change-order.html">How to price a change order: cost, markup and schedule days<span>Guide</span></a><a href="/guides/estimate-vs-actual-job-costing.html">Estimate versus actual: how to cost a job in a spreadsheet<span>Guide</span></a><a href="/guides/projected-cost-at-completion.html">Projected cost at completion: how to forecast a job&#x27;s final cost<span>Guide</span></a><a href="/guides/ar-aging-report-for-subcontractors.html">AR aging for a subcontractor: buckets, days past due and who to call first<span>Guide</span></a></div>
+</div></div></article></main>
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="/#top" aria-label="Hive10000 home">
+          <svg viewBox="0 0 1200 320" role="img" aria-label="Hive10000, Tools for the Trades">
+            <use href="#mark-dark" x="60" y="40" width="240" height="240"/>
+            <text x="330" y="178" font-family="Inter Display, Inter, Arial, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#FFFFFF">HIVE<tspan fill="#F6B21B">10000</tspan></text>
+            <text x="336" y="238" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="9" fill="#8FA3BF">TOOLS FOR THE TRADES</text>
+          </svg>
+        </a>
+        <p>Practical, no-subscription tools built for small trades contractors, subcontractors and the people who run crews.</p>
+        <p class="disc">Templates were built with the assistance of AI tools and reviewed for formula accuracy. Sample data is fictional.</p>
+      </div>
+      <div>
+        <h4>Templates</h4>
+        <ul>
+          <li><a href="https://hive10000.gumroad.com/l/rlfmhv">Estimate &amp; Bid Sheet</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/hzhpaf">Job Costing Tracker</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/oavzfx">Change Order Log</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/fhhice">Invoice &amp; Payment Tracker</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/vzowr">Weekly Crew Schedule</a></li>
+          <li><a href="https://hive10000.gumroad.com/l/jegjor">Contractor Office Pack, $59</a></li>
+          <li><a href="/free-change-order-form-excel.html">Free change order form</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="mailto:admin@hive10000.com">admin@hive10000.com</a></li>
+          <li>Tampa Bay, Florida</li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#privacy">Privacy Policy</a></li>
+          <li><a href="/#terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 Hive10000. All rights reserved.</span>
+      <span>Tools for the Trades</span>
+    </div>
+  </div>
+</footer>
+</body></html>
