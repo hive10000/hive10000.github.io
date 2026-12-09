@@ -9,8 +9,11 @@ for f in os.listdir(os.path.join(HERE,'assets')): shutil.copy(os.path.join(HERE,
 shutil.copy(os.path.join(HERE,'prompts-sample.pdf'),os.path.join(DIST,'prompts-sample.pdf'))
 if os.path.isdir(os.path.join(HERE,'downloads')): shutil.copytree(os.path.join(HERE,'downloads'),os.path.join(DIST,'downloads'))  # free files, served at /downloads/
 
-def inline(s): # home page keeps images inline so it stays one self-contained file
-    return re.sub(r"\{\{IMG:([\w-]+)\}\}",lambda m:"data:image/jpeg;base64,"+base64.b64encode(open(os.path.join(HERE,'assets',m.group(1)+'.jpg'),'rb').read()).decode(),s)
+def inline(s): # the home page loads its pictures from /assets/, the same files the product pages use. Until 2026-12-09 they were stored inside the page as base64 text, which made index.html a 780 KB file.
+    def one(m):
+        assert os.path.isfile(os.path.join(HERE,'assets',m.group(1)+'.jpg')),m.group(1)
+        return '/assets/'+m.group(1)+'.jpg'
+    return re.sub(r"\{\{IMG:([\w-]+)\}\}",one,s)
 
 style=re.search(r'<style>.*?</style>',src,re.S).group(0)
 sprite=re.search(r'<body>\s*(.*?)<header class="nav">',src,re.S).group(1)
@@ -223,6 +226,7 @@ ARTICLE_CSS='''<style>
 .art tbody tr:last-child td{border-bottom:0}
 .art thead th{background:var(--navy-800);color:var(--white);font-size:13px;font-weight:700;letter-spacing:.01em}
 .art .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:480px){.art th,.art td{padding:9px 8px}.art thead th.n{white-space:normal}}
 .art tr.tot td{font-weight:800;color:var(--ink);background:var(--paper)}
 .art code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--ink)}
 .art .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--amber);padding:12px 16px;border-radius:8px;color:var(--ink);overflow-x:auto}
