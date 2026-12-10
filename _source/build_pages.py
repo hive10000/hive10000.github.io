@@ -67,6 +67,7 @@ if os.path.isdir(ADIR):
 # Free downloads. Each file in free/ starts with a META block like an article. The body has three parts:
 # intro (beside the picture), then <!--BODY-->, then the main text, then <!--SOURCES--> and the sources list.
 # The file itself lives in downloads/ and its picture in assets/. The product field names the paid workbook it leads to.
+# Two optional META fields: fine (the third line under the download button; default "Prints on one US Letter page") and noun (the word after "This" in the notice at the foot of the page; default "form").
 FREE=[]
 FDIR=os.path.join(HERE,'free')
 if os.path.isdir(FDIR):
@@ -335,7 +336,7 @@ for x in FREE:
 <h1>{html.escape(x['h1'])}</h1>
 <div class="file">{x['fileline']}</div>
 <div class="buybox"><div class="price"><b>Free</b><span>no email</span></div><a class="btn btn-navy" href="/downloads/{x['file']}" download>Download the Excel file <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-<ul class="fine"><li><svg aria-hidden="true"><use href="#chk"/></svg>Direct download, no sign-up</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Prints on one US Letter page</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Standard .xlsx, no macros</li></ul>
+<ul class="fine"><li><svg aria-hidden="true"><use href="#chk"/></svg>Direct download, no sign-up</li><li><svg aria-hidden="true"><use href="#chk"/></svg>{x.get('fine','Prints on one US Letter page')}</li><li><svg aria-hidden="true"><use href="#chk"/></svg>Standard .xlsx, no macros</li></ul>
 <div class="copy">{intro.strip()}</div>
 </div></div>
 </div></section>
@@ -349,7 +350,7 @@ for x in FREE:
 <div class="body"><h2>Sources</h2>
 {sources.strip()}
 </div>
-<p class="disc">{FREE_DISC}</p>
+<p class="disc">{FREE_DISC.replace('This form','This '+x.get('noun','form'))}</p>
 {'<div class="body"><h2>Guides</h2></div><div class="others">'+rel+'</div>' if rel else ''}
 </div></div></article></main>
 {footer_p}
